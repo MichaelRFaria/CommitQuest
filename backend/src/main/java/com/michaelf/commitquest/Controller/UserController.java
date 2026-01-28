@@ -1,5 +1,7 @@
-package com.michaelf.commitquest;
+package com.michaelf.commitquest.Controller;
 
+import com.michaelf.commitquest.Entity.User;
+import com.michaelf.commitquest.Repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
