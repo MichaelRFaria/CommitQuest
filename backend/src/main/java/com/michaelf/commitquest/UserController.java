@@ -21,7 +21,7 @@ public class UserController {
     }
 
     @GetMapping("/api/users/{id}")
-    public ResponseEntity<User> getUser(@PathVariable Integer id) {
+    public ResponseEntity<User> getUser(@PathVariable Long id) {
         Optional<User> optUserInDb = this.userRepository.findById(id);
 
         if (optUserInDb.isPresent()) {
@@ -39,7 +39,7 @@ public class UserController {
     }
 
     @PutMapping("/api/users/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Integer id, @RequestBody User newUser) {
+    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User newUser) {
         Optional<User> optUserInDb = this.userRepository.findById(id);
 
         if (optUserInDb.isPresent()) {
@@ -52,7 +52,7 @@ public class UserController {
     }
 
     @DeleteMapping("/api/users/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         if (this.userRepository.existsById(id)) {
             this.userRepository.deleteById(id);
             return ResponseEntity.ok().build();
