@@ -47,6 +47,7 @@ public class UserController {
         if (optUserInDb.isPresent()) {
             User userInDb = optUserInDb.get();
             userInDb.setGithubUsername(newUser.getGithubUsername());
+            userInDb.setAvatarUrl(newUser.getAvatarUrl());
             return ResponseEntity.ok(this.userRepository.save(userInDb));
         } else {
             return ResponseEntity.notFound().build();
