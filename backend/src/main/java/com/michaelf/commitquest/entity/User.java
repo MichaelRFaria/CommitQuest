@@ -1,4 +1,4 @@
-package com.michaelf.commitquest.Entity;
+package com.michaelf.commitquest.entity;
 
 import jakarta.persistence.*;
 

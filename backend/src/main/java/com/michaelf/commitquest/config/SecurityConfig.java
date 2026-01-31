@@ -1,4 +1,4 @@
-package com.michaelf.commitquest;
+package com.michaelf.commitquest.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

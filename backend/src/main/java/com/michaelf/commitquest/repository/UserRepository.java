@@ -1,6 +1,6 @@
-package com.michaelf.commitquest.Repository;
+package com.michaelf.commitquest.repository;
 
-import com.michaelf.commitquest.Entity.User;
+import com.michaelf.commitquest.entity.User;
 import org.springframework.data.repository.CrudRepository;
 
 public interface UserRepository extends CrudRepository<User, Long> {}

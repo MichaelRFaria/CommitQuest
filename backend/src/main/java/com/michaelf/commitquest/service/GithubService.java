@@ -1,6 +1,6 @@
-package com.michaelf.commitquest.Service;
+package com.michaelf.commitquest.service;
 
-import com.michaelf.commitquest.Entity.User;
+import com.michaelf.commitquest.entity.User;
 import org.springframework.stereotype.Service;
 
 
