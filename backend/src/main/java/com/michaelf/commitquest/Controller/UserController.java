@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/api/users")
 public class UserController {
 
     private final UserRepository userRepository;
@@ -17,12 +18,12 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    @GetMapping("/api/users")
+    @GetMapping
     public Iterable<User> getAllUsers() {
         return this.userRepository.findAll();
     }
 
-    @GetMapping("/api/users/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<User> getUser(@PathVariable Long id) {
         Optional<User> optUserInDb = this.userRepository.findById(id);
 
@@ -34,13 +35,13 @@ public class UserController {
 
     }
 
-    @PostMapping("/api/users")
+    @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
         return ResponseEntity.status(HttpStatus.CREATED).body(this.userRepository.save(user));
         // Failing to save causes a runtime exception, which Spring catches and handles (throws HTTP 500 code).
     }
 
-    @PutMapping("/api/users/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User newUser) {
         Optional<User> optUserInDb = this.userRepository.findById(id);
 
@@ -54,7 +55,7 @@ public class UserController {
         }
     }
 
-    @DeleteMapping("/api/users/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         if (this.userRepository.existsById(id)) {
             this.userRepository.deleteById(id);
