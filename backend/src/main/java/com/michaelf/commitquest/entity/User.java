@@ -13,7 +13,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long githubId;
+    private String githubId;
 
     private String githubUsername;
 
@@ -27,7 +27,7 @@ public class User {
     protected User() {
     }
 
-    public User(Long githubId, String githubUsername, String avatarUrl) {
+    public User(String githubId, String githubUsername, String avatarUrl) {
         this.githubId = githubId;
         this.githubUsername = githubUsername;
         this.avatarUrl = avatarUrl;
@@ -40,7 +40,7 @@ public class User {
     }
 
 
-    public Long getGithubId() {
+    public String getGithubId() {
         return githubId;
     }
 
