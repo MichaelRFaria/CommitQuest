@@ -4,6 +4,8 @@ import com.michaelf.commitquest.entity.User;
 import com.michaelf.commitquest.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -30,9 +32,20 @@ public class UserController {
         if (optUserInDb.isPresent()) {
             return ResponseEntity.ok(optUserInDb.get());
         } else {
-            return  ResponseEntity.notFound().build();
+            return ResponseEntity.notFound().build();
         }
+    }
 
+    @GetMapping("/me")
+    public ResponseEntity<User> getCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
+        String githubId = principal.getAttribute("id").toString();
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
+
+        if (optUserInDb.isPresent()) {
+            return ResponseEntity.ok(optUserInDb.get());
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping

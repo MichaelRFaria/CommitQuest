@@ -16,7 +16,7 @@ public class SecurityConfig {
                         (auth -> auth.requestMatchers("/api/auth/**").permitAll()
                                 .anyRequest().authenticated())
                 .oauth2Login
-                        (oauth -> oauth.defaultSuccessUrl("/api/auth/login-success",true));
+                        (oauth -> oauth.defaultSuccessUrl("http://localhost:3000/",true));
         return http.build();
     }
 }
