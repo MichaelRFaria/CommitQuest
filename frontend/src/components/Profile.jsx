@@ -6,16 +6,12 @@ export default function Profile() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    const fetchUser = async () => {
-        const result = await getCurrentUser();
-        setUser(result);
-    };
-
     useEffect(() => {
-        fetchUser();
-        setLoading(false);
+        getCurrentUser().then(user => {
+            setUser(user);
+            setLoading(false);
+        })
     }, []);
-
 
     return (
         <div>
@@ -24,7 +20,7 @@ export default function Profile() {
             ) : (!user) ? (
                 <div>
                     <p>Please log in:</p>
-                    <a href={"/oauth2/authorization/github"}>Login with Github</a>
+                    <a href={"http://localhost:8080/oauth2/authorization/github"}>Login with Github</a>
                 </div>
             ) : <div>
                 <p>{user.id}</p>
