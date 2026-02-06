@@ -18,7 +18,8 @@ public class GithubService {
         this.userRepository = userRepository;
     }
 
-    public User processGithubUser(@AuthenticationPrincipal OAuth2User principal) {
+    // Gets the GitHub user and creates a User in the database, if one does not exist.
+    public void processGithubUser(@AuthenticationPrincipal OAuth2User principal) {
         String githubId = principal.getAttribute("id").toString();
         String githubUsername = principal.getAttribute("login").toString();
         String avatarURL = principal.getAttribute("avatar_url").toString();
@@ -28,11 +29,9 @@ public class GithubService {
 
         Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
 
-        if (optUserInDb.isPresent()) {
-            return optUserInDb.get();
-        } else {
+        if (optUserInDb.isEmpty()) {
             User user = new User(githubId, githubUsername, avatarURL);
-            return this.userRepository.save(user);
+            this.userRepository.save(user);
         }
     }
 }
