@@ -1,13 +1,18 @@
-import logo from './assets/logo.svg';
+import React from "react";
+import {BrowserRouter, Route, Routes} from "react-router-dom";
+import Dashboard from "./components/Dashboard";
+import Home from "./components/Home";
 import './styles/App.css';
-import Profile from "./components/Profile";
 
 function App() {
-  return (
-    <div className="App">
-      <Profile/>
-    </div>
-  );
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home/>}/>
+                <Route path="/dashboard" element={<Dashboard/>}/>
+            </Routes>
+        </BrowserRouter>
+    );
 }
 
 export default App;
