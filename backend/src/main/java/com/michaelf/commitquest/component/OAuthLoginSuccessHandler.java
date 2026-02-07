@@ -1,4 +1,4 @@
-package com.michaelf.commitquest;
+package com.michaelf.commitquest.component;
 
 import com.michaelf.commitquest.service.GithubService;
 import jakarta.servlet.ServletException;
