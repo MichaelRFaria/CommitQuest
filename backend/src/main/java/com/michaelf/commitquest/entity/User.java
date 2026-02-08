@@ -3,6 +3,7 @@ package com.michaelf.commitquest.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 // fixes reserved name issue
@@ -22,6 +23,9 @@ public class User {
     private Integer totalPoints;
 
     private LocalDate createdAt;
+
+    @OneToMany(mappedBy="userId")
+    private List<GithubRepository> repos;
 
     // Hibernate no-args constructor requirement
     protected User() {
@@ -71,5 +75,9 @@ public class User {
 
     public LocalDate getCreatedAt() {
         return createdAt;
+    }
+
+    public List<GithubRepository> getRepos() {
+        return repos;
     }
 }
