@@ -4,6 +4,7 @@ import com.michaelf.commitquest.entity.GithubRepository;
 import com.michaelf.commitquest.entity.User;
 import com.michaelf.commitquest.repository.GithubRepositoryRepository;
 import com.michaelf.commitquest.repository.UserRepository;
+import com.michaelf.commitquest.util.GithubRepoJsonToObj;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -65,15 +66,19 @@ public class GithubService {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization","Bearer " + accessToken);
         HttpEntity<String> entity = new HttpEntity<>(headers);
-        ResponseEntity<List<Map<String, Object>>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<Map<String, Object>>>() {});
+        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<GithubRepoJsonToObj>>() {});
 
-        List<Map<String, Object>> repos = response.getBody();
+        List<GithubRepoJsonToObj> repos = response.getBody();
 
-        for (Map<String, Object> repo : repos) {
-            System.out.println(repo.get("id"));
-            System.out.println(repo.get("name"));
-            System.out.println(repo.get("owner"));
-            System.out.println(repo.get("created_at"));
+        OAuth2User principal = ((OAuth2AuthenticationToken) authentication).getPrincipal();
+        String githubId = principal.getAttribute("id").toString();
+        User currentUser = userRepository.findByGithubId(githubId).orElseThrow();
+
+        for (GithubRepoJsonToObj jsonRepo : repos) {
+            if (githubRepositoryRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
+                GithubRepository repo = new GithubRepository(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
+                githubRepositoryRepository.save(repo);
+            }
         }
     }
 }

@@ -24,7 +24,7 @@ public class User {
 
     private LocalDate createdAt;
 
-    @OneToMany(mappedBy="userId")
+    @OneToMany(mappedBy="user")
     private List<GithubRepository> repos;
 
     // Hibernate no-args constructor requirement

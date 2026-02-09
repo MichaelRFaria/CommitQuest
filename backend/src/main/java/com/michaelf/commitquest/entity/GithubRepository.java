@@ -20,8 +20,8 @@ public class GithubRepository {
     private String githubOwnerName;
 
     @ManyToOne
-    @JoinColumn(name="githubId")
-    private User userId;
+    @JoinColumn(name="user_id")
+    private User user;
 
     private LocalDate createdAt;
 
@@ -29,11 +29,12 @@ public class GithubRepository {
     protected GithubRepository() {
     }
 
-    public GithubRepository(String githubRepoId, String githubRepoName, String githubOwnerName) {
+    public GithubRepository(String githubRepoId, String githubRepoName, String githubOwnerName, User user, String createdAt) {
         this.githubRepoId = githubRepoId;
         this.githubRepoName = githubRepoName;
         this.githubOwnerName = githubOwnerName;
-        this.createdAt = LocalDate.now();
+        this.user = user;
+        this.createdAt = LocalDate.parse(createdAt.substring(0,10));
     }
 
     public Long getId() {
@@ -60,8 +61,8 @@ public class GithubRepository {
         this.githubOwnerName = githubOwnerName;
     }
 
-    public User getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
     public LocalDate getCreatedAt() {
