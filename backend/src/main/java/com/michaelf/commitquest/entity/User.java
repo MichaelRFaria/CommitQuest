@@ -14,15 +14,15 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String githubId;
+    private String github_id;
 
-    private String githubUsername;
+    private String github_username;
 
-    private String avatarUrl;
+    private String avatar_url;
 
-    private Integer totalPoints;
+    private Integer total_points;
 
-    private LocalDate createdAt;
+    private LocalDate created_at;
 
     @OneToMany(mappedBy="user")
     private List<GithubRepository> repos;
@@ -31,12 +31,12 @@ public class User {
     protected User() {
     }
 
-    public User(String githubId, String githubUsername, String avatarUrl) {
-        this.githubId = githubId;
-        this.githubUsername = githubUsername;
-        this.avatarUrl = avatarUrl;
-        this.totalPoints = 0;
-        this.createdAt = LocalDate.now();
+    public User(String github_id, String github_username, String avatar_url) {
+        this.github_id = github_id;
+        this.github_username = github_username;
+        this.avatar_url = avatar_url;
+        this.total_points = 0;
+        this.created_at = LocalDate.now();
     }
 
     public Long getId() {
@@ -45,36 +45,36 @@ public class User {
 
 
     public String getGithubId() {
-        return githubId;
+        return github_id;
     }
 
 
     public String getGithubUsername() {
-        return githubUsername;
+        return github_username;
     }
 
-    public void setGithubUsername(String githubUsername) {
-        this.githubUsername = githubUsername;
+    public void setGithubUsername(String github_username) {
+        this.github_username = github_username;
     }
 
     public String getAvatarUrl() {
-        return avatarUrl;
+        return avatar_url;
     }
 
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setAvatarUrl(String avatar_url) {
+        this.avatar_url = avatar_url;
     }
 
     public Integer getTotalPoints() {
-        return totalPoints;
+        return total_points;
     }
 
-    public void setTotalPoints(Integer totalPoints) {
-        this.totalPoints = totalPoints;
+    public void setTotalPoints(Integer total_points) {
+        this.total_points = total_points;
     }
 
     public LocalDate getCreatedAt() {
-        return createdAt;
+        return created_at;
     }
 
     public List<GithubRepository> getRepos() {

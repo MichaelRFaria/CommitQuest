@@ -13,28 +13,28 @@ public class GithubRepository {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String githubRepoId;
+    private String github_repo_id;
 
-    private String githubRepoName;
+    private String github_repo_name;
 
-    private String githubOwnerName;
+    private String github_owner_name;
 
     @ManyToOne
     @JoinColumn(name="user_id")
     private User user;
 
-    private LocalDate createdAt;
+    private LocalDate created_at;
 
     // Hibernate no-args constructor requirement
     protected GithubRepository() {
     }
 
-    public GithubRepository(String githubRepoId, String githubRepoName, String githubOwnerName, User user, String createdAt) {
-        this.githubRepoId = githubRepoId;
-        this.githubRepoName = githubRepoName;
-        this.githubOwnerName = githubOwnerName;
+    public GithubRepository(String github_repo_id, String github_repo_name, String github_owner_name, User user, String created_at) {
+        this.github_repo_id = github_repo_id;
+        this.github_repo_name = github_repo_name;
+        this.github_owner_name = github_owner_name;
         this.user = user;
-        this.createdAt = LocalDate.parse(createdAt.substring(0,10));
+        this.created_at = LocalDate.parse(created_at.substring(0,10));
     }
 
     public Long getId() {
@@ -42,23 +42,23 @@ public class GithubRepository {
     }
 
     public String getGithubRepoId() {
-        return githubRepoId;
+        return github_repo_id;
     }
 
     public String getGithubRepoName() {
-        return githubRepoName;
+        return github_repo_name;
     }
 
-    public void setGithubRepoName(String githubRepoName) {
-        this.githubRepoName = githubRepoName;
+    public void setGithubRepoName(String github_repo_name) {
+        this.github_repo_name = github_repo_name;
     }
 
     public String getGithubOwnerName() {
-        return githubOwnerName;
+        return github_owner_name;
     }
 
-    public void setGithubOwnerName(String githubOwnerName) {
-        this.githubOwnerName = githubOwnerName;
+    public void setGithubOwnerName(String github_owner_name) {
+        this.github_owner_name = github_owner_name;
     }
 
     public User getUser() {
@@ -66,6 +66,6 @@ public class GithubRepository {
     }
 
     public LocalDate getCreatedAt() {
-        return createdAt;
+        return created_at;
     }
 }
