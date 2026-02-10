@@ -1,8 +1,8 @@
 package com.michaelf.commitquest.service;
 
-import com.michaelf.commitquest.entity.GithubRepository;
+import com.michaelf.commitquest.entity.GithubRepo;
 import com.michaelf.commitquest.entity.User;
-import com.michaelf.commitquest.repository.GithubRepositoryRepository;
+import com.michaelf.commitquest.repository.GithubRepoRepository;
 import com.michaelf.commitquest.repository.UserRepository;
 import com.michaelf.commitquest.util.GithubRepoJsonToObj;
 import org.springframework.core.ParameterizedTypeReference;
@@ -15,13 +15,11 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
-import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 
@@ -29,13 +27,13 @@ import java.util.Optional;
 public class GithubService {
 
     private final UserRepository userRepository;
-    private final GithubRepositoryRepository githubRepositoryRepository;
+    private final GithubRepoRepository githubRepoRepository;
     private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
     private final RestTemplate restTemplate;
 
-    public GithubService(UserRepository userRepository, GithubRepositoryRepository githubRepositoryRepository, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
+    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
         this.userRepository = userRepository;
-        this.githubRepositoryRepository = githubRepositoryRepository;
+        this.githubRepoRepository = githubRepoRepository;
         this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
         this.restTemplate = new RestTemplate();
     }
@@ -75,9 +73,9 @@ public class GithubService {
         User currentUser = userRepository.findByGithubId(githubId).orElseThrow();
 
         for (GithubRepoJsonToObj jsonRepo : repos) {
-            if (githubRepositoryRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
-                GithubRepository repo = new GithubRepository(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
-                githubRepositoryRepository.save(repo);
+            if (githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
+                GithubRepo repo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
+                githubRepoRepository.save(repo);
             }
         }
     }

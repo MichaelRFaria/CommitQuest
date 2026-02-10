@@ -7,7 +7,7 @@ import java.time.LocalDate;
 @Entity
 // fixes reserved name issue
 @Table(name = "repos")
-public class GithubRepository {
+public class GithubRepo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,10 +26,10 @@ public class GithubRepository {
     private LocalDate created_at;
 
     // Hibernate no-args constructor requirement
-    protected GithubRepository() {
+    protected GithubRepo() {
     }
 
-    public GithubRepository(String github_repo_id, String github_repo_name, String github_owner_name, User user, String created_at) {
+    public GithubRepo(String github_repo_id, String github_repo_name, String github_owner_name, User user, String created_at) {
         this.github_repo_id = github_repo_id;
         this.github_repo_name = github_repo_name;
         this.github_owner_name = github_owner_name;

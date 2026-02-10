@@ -25,7 +25,7 @@ public class User {
     private LocalDate created_at;
 
     @OneToMany(mappedBy="user")
-    private List<GithubRepository> repos;
+    private List<GithubRepo> repos;
 
     // Hibernate no-args constructor requirement
     protected User() {
@@ -77,7 +77,7 @@ public class User {
         return created_at;
     }
 
-    public List<GithubRepository> getRepos() {
+    public List<GithubRepo> getRepos() {
         return repos;
     }
 }
