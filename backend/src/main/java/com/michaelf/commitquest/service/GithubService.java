@@ -62,9 +62,10 @@ public class GithubService {
 
         String url = "https://api.github.com/user/repos";
         HttpHeaders headers = new HttpHeaders();
-        headers.set("Authorization","Bearer " + accessToken);
+        headers.set("Authorization", "Bearer " + accessToken);
         HttpEntity<String> entity = new HttpEntity<>(headers);
-        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<GithubRepoJsonToObj>>() {});
+        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<GithubRepoJsonToObj>>() {
+        });
 
         List<GithubRepoJsonToObj> repos = response.getBody();
 

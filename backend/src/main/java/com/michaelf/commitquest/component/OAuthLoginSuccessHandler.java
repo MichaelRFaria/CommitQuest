@@ -1,11 +1,9 @@
 package com.michaelf.commitquest.component;
 
 import com.michaelf.commitquest.service.GithubService;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
@@ -23,8 +21,8 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
     }
 
     @Override
-    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
-        // On successful authentication, process the git
+    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
+        // On successful authentication, process the user's GitHub account
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();
         githubService.processGithubUser(principal);
         githubService.processGithubRepositories(authentication);
