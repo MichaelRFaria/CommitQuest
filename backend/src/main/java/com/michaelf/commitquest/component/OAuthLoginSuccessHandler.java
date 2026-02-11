@@ -26,6 +26,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();
         githubService.processGithubUser(principal);
         githubService.processGithubRepositories(authentication);
+        githubService.processGithubCommits(authentication);
         response.sendRedirect("http://localhost:3000");
     }
 }
