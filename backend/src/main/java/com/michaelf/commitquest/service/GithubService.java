@@ -134,7 +134,9 @@ public class GithubService {
         List<GithubCommitJsonToObj> commits = response.getBody();
 
         for (GithubCommitJsonToObj commit : commits) {
-            processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
+            if (commitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
+                processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
+            }
         }
     }
 
