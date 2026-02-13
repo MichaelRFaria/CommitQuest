@@ -27,7 +27,7 @@ public class GithubRepo {
     private LocalDate createdAt;
 
     @OneToMany(mappedBy = "repo")
-    private List<Commit> commits;
+    private List<GithubCommit> commits;
 
     // Hibernate no-args constructor requirement
     protected GithubRepo() {

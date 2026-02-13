@@ -1,9 +1,9 @@
 package com.michaelf.commitquest.service;
 
-import com.michaelf.commitquest.entity.Commit;
+import com.michaelf.commitquest.entity.GithubCommit;
 import com.michaelf.commitquest.entity.GithubRepo;
 import com.michaelf.commitquest.entity.User;
-import com.michaelf.commitquest.repository.CommitRepository;
+import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.GithubRepoRepository;
 import com.michaelf.commitquest.repository.UserRepository;
 import com.michaelf.commitquest.util.GithubCommitDetailedJsonToObj;
@@ -32,14 +32,14 @@ public class GithubService {
 
     private final UserRepository userRepository;
     private final GithubRepoRepository githubRepoRepository;
-    private final CommitRepository commitRepository;
+    private final GithubCommitRepository githubCommitRepository;
     private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
     private final RestTemplate restTemplate;
 
-    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, CommitRepository commitRepository, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
+    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
         this.userRepository = userRepository;
         this.githubRepoRepository = githubRepoRepository;
-        this.commitRepository = commitRepository;
+        this.githubCommitRepository = githubCommitRepository;
         this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
         this.restTemplate = new RestTemplate();
     }
@@ -125,7 +125,7 @@ public class GithubService {
             url = extractNextURL(url, response.getHeaders());
 
             for (GithubCommitJsonToObj commit : commits) {
-                if (commitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
+                if (githubCommitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
                     processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
                 }
             }
@@ -143,21 +143,21 @@ public class GithubService {
 
         GithubCommitDetailedJsonToObj jsonCommit = response.getBody();
 
-        if (commitRepository.findByGithubCommitId(jsonCommit.getGithubCommitId()).isEmpty()) {
-            Commit commit = constructCommit(repo, currentUser, jsonCommit);
-            commitRepository.save(commit);
+        if (githubCommitRepository.findByGithubCommitId(jsonCommit.getGithubCommitId()).isEmpty()) {
+            GithubCommit commit = constructCommit(repo, currentUser, jsonCommit);
+            githubCommitRepository.save(commit);
         }
     }
 
-    // helper method to make construction of a Commit entity more readable
-    private static Commit constructCommit(GithubRepo repo, User currentUser, GithubCommitDetailedJsonToObj jsonCommit) {
+    // helper method to make construction of a GithubCommit entity more readable
+    private static GithubCommit constructCommit(GithubRepo repo, User currentUser, GithubCommitDetailedJsonToObj jsonCommit) {
         String commitId = jsonCommit.getGithubCommitId();
         Integer additions = jsonCommit.getStats().getAdditions();
         Integer deletions = jsonCommit.getStats().getDeletions();
         Integer pointsAwarded = 0; // todo pointsAwarded parameter should be a method call to the point calculating method
         String commitDate = jsonCommit.getCommit().getCommitter().getCommittedAt();
 
-        return new Commit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
+        return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
     }
 
     // helper method to extract the next page from the GitHub API's paginated response

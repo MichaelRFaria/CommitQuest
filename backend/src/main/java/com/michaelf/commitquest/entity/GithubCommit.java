@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "commits")
-public class Commit {
+public class GithubCommit {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,10 +28,10 @@ public class Commit {
 
     private LocalDate committedAt;
 
-    protected Commit() {
+    protected GithubCommit() {
     }
 
-    public Commit(String githubCommitId, Integer additions, Integer deletions, Integer pointsAwarded, GithubRepo repo, String githubOwnerName, String committedAt) {
+    public GithubCommit(String githubCommitId, Integer additions, Integer deletions, Integer pointsAwarded, GithubRepo repo, String githubOwnerName, String committedAt) {
         this.githubCommitId = githubCommitId;
         this.additions = additions;
         this.deletions = deletions;
