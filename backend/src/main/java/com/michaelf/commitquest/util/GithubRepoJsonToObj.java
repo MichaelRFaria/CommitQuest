@@ -25,16 +25,8 @@ public class GithubRepoJsonToObj {
             return githubOwnerName;
         }
 
-        public void setGithubOwnerName(String githubOwnerName) {
-            this.githubOwnerName = githubOwnerName;
-        }
-
         public String getUserId() {
             return userId;
-        }
-
-        public void setUserId(String userId) {
-            this.userId = userId;
         }
     }
 
@@ -45,31 +37,15 @@ public class GithubRepoJsonToObj {
         return githubRepoId;
     }
 
-    public void setGithubRepoId(String githubRepoId) {
-        this.githubRepoId = githubRepoId;
-    }
-
     public String getGithubRepoName() {
         return githubRepoName;
-    }
-
-    public void setGithubRepoName(String githubRepoName) {
-        this.githubRepoName = githubRepoName;
     }
 
     public Owner getOwner() {
         return owner;
     }
 
-    public void setOwner(Owner owner) {
-        this.owner = owner;
-    }
-
     public String getCreatedAt() {
         return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
     }
 }
