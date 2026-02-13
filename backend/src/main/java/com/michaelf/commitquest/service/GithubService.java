@@ -49,9 +49,6 @@ public class GithubService {
         String githubId = principal.getAttribute("id").toString();
         String githubUsername = principal.getAttribute("login").toString();
         String avatarURL = principal.getAttribute("avatar_url").toString();
-        System.out.println(githubId);
-        System.out.println(githubUsername);
-        System.out.println(avatarURL);
 
         Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
 
@@ -61,6 +58,7 @@ public class GithubService {
         }
     }
 
+    // method to get all repos from the logged-in user
     public void processGithubRepositories(Authentication authentication) {
         OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient("github", authentication.getName());
 
@@ -70,7 +68,7 @@ public class GithubService {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", "Bearer " + accessToken);
         HttpEntity<String> entity = new HttpEntity<>(headers);
-        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<GithubRepoJsonToObj>>() {
+        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
         });
 
         List<GithubRepoJsonToObj> repos = response.getBody();
@@ -87,10 +85,10 @@ public class GithubService {
         }
     }
 
+    // method that starts the process to retrieve all commits from all of a user's repos
     public void processGithubCommits(Authentication authentication) {
-        System.out.println("Starting processing of all commits");
+        //System.out.println("Starting processing of all commits");
         OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient("github", authentication.getName());
-
         String accessToken = client.getAccessToken().getTokenValue();
 
         OAuth2User principal = ((OAuth2AuthenticationToken) authentication).getPrincipal();
@@ -102,33 +100,17 @@ public class GithubService {
         for (GithubRepo repo : repos) {
             processGithubCommitsInRepo(repo, currentUser, accessToken);
         }
-
-//        String url = "https://api.github.com/repos" + currentUser.getGithubUsername() + "";
-//        HttpHeaders headers = new HttpHeaders();
-//        headers.set("Authorization", "Bearer " + accessToken);
-//        HttpEntity<String> entity = new HttpEntity<>(headers);
-//        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<GithubRepoJsonToObj>>() {
-//        });
-//
-//        List<GithubRepoJsonToObj> repos = response.getBody();
-//
-//
-//        for (GithubRepoJsonToObj jsonRepo : repos) {
-//            if (githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
-//                GithubRepo repo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
-//                githubRepoRepository.save(repo);
-//            }
-//        }
     }
 
+    // method to get SHA signatures from all commits in a given repo
     public void processGithubCommitsInRepo(GithubRepo repo, User currentUser, String accessToken) {
-        System.out.println("Starting processing of commits in " + repo.getGithubRepoName());
-
+        //System.out.println("Starting processing of commits in " + repo.getGithubRepoName());
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits";
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", "Bearer " + accessToken);
         HttpEntity<String> entity = new HttpEntity<>(headers);
-        ResponseEntity<List<GithubCommitJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<GithubCommitJsonToObj>>() {
+
+        ResponseEntity<List<GithubCommitJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
         });
 
         List<GithubCommitJsonToObj> commits = response.getBody();
@@ -140,9 +122,9 @@ public class GithubService {
         }
     }
 
+    // method that given a GitHub repo and commit will retrieve detailed commit information
     public void processGithubCommitInRepo(String sha, GithubRepo repo, User currentUser, String accessToken) {
-        System.out.println("Starting processing commit with sha :" + sha);
-
+        //System.out.println("Starting processing commit with sha :" + sha);
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits/" + sha;
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", "Bearer " + accessToken);
@@ -152,9 +134,19 @@ public class GithubService {
         GithubCommitDetailedJsonToObj jsonCommit = response.getBody();
 
         if (commitRepository.findByGithubCommitId(jsonCommit.getGithubCommitId()).isEmpty()) {
-            // todo pointsAwarded parameter should be a method call to the point calculating method
-            Commit commit = new Commit(jsonCommit.getGithubCommitId(), jsonCommit.getStats().getAdditions(), jsonCommit.getStats().getDeletions(), 0, repo, currentUser.getGithubUsername(), jsonCommit.getCommit().getCommitter().getCommittedAt());
+            Commit commit = constructCommit(repo, currentUser, jsonCommit);
             commitRepository.save(commit);
         }
+    }
+
+    // helper method to make construction of a Commit entity more readable
+    private static Commit constructCommit(GithubRepo repo, User currentUser, GithubCommitDetailedJsonToObj jsonCommit) {
+        String commitId = jsonCommit.getGithubCommitId();
+        Integer additions = jsonCommit.getStats().getAdditions();
+        Integer deletions = jsonCommit.getStats().getDeletions();
+        Integer pointsAwarded = 0; // todo pointsAwarded parameter should be a method call to the point calculating method
+        String commitDate = jsonCommit.getCommit().getCommitter().getCommittedAt();
+
+        return new Commit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
     }
 }
