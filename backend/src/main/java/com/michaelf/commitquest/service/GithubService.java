@@ -64,30 +64,34 @@ public class GithubService {
 
         String accessToken = client.getAccessToken().getTokenValue();
 
-        String url = "https://api.github.com/user/repos";
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Authorization", "Bearer " + accessToken);
-        HttpEntity<String> entity = new HttpEntity<>(headers);
-        ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
-        });
-
-        List<GithubRepoJsonToObj> repos = response.getBody();
-
         OAuth2User principal = ((OAuth2AuthenticationToken) authentication).getPrincipal();
         String githubId = principal.getAttribute("id").toString();
         User currentUser = userRepository.findByGithubId(githubId).orElseThrow();
 
-        for (GithubRepoJsonToObj jsonRepo : repos) {
-            if (githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
-                GithubRepo repo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
-                githubRepoRepository.save(repo);
+        String url = "https://api.github.com/user/repos?per_page=100";
+        while (url != null) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + accessToken);
+            HttpEntity<String> entity = new HttpEntity<>(headers);
+            ResponseEntity<List<GithubRepoJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
+            });
+
+            List<GithubRepoJsonToObj> repos = response.getBody();
+
+            url = extractNextURL(url, response.getHeaders());
+
+            for (GithubRepoJsonToObj jsonRepo : repos) {
+                if (githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
+                    GithubRepo repo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
+                    githubRepoRepository.save(repo);
+                }
             }
         }
     }
 
     // method that starts the process to retrieve all commits from all of a user's repos
     public void processGithubCommits(Authentication authentication) {
-        //System.out.println("Starting processing of all commits");
+        System.out.println("Starting processing of all commits");
         OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient("github", authentication.getName());
         String accessToken = client.getAccessToken().getTokenValue();
 
@@ -100,31 +104,37 @@ public class GithubService {
         for (GithubRepo repo : repos) {
             processGithubCommitsInRepo(repo, currentUser, accessToken);
         }
+
+        System.out.println("Finished processing of all commits");
     }
 
     // method to get SHA signatures from all commits in a given repo
     public void processGithubCommitsInRepo(GithubRepo repo, User currentUser, String accessToken) {
-        //System.out.println("Starting processing of commits in " + repo.getGithubRepoName());
-        String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits";
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Authorization", "Bearer " + accessToken);
-        HttpEntity<String> entity = new HttpEntity<>(headers);
+        System.out.println("Starting processing of commits in " + repo.getGithubRepoName());
+        String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits?per_page=100";
+        while (url != null) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + accessToken);
+            HttpEntity<String> entity = new HttpEntity<>(headers);
 
-        ResponseEntity<List<GithubCommitJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
-        });
+            ResponseEntity<List<GithubCommitJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
+            });
 
-        List<GithubCommitJsonToObj> commits = response.getBody();
+            List<GithubCommitJsonToObj> commits = response.getBody();
 
-        for (GithubCommitJsonToObj commit : commits) {
-            if (commitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
-                processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
+            url = extractNextURL(url, response.getHeaders());
+
+            for (GithubCommitJsonToObj commit : commits) {
+                if (commitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
+                    processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
+                }
             }
         }
     }
 
     // method that given a GitHub repo and commit will retrieve detailed commit information
     public void processGithubCommitInRepo(String sha, GithubRepo repo, User currentUser, String accessToken) {
-        //System.out.println("Starting processing commit with sha :" + sha);
+        System.out.println("Starting processing commit with sha :" + sha);
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits/" + sha;
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", "Bearer " + accessToken);
@@ -148,5 +158,24 @@ public class GithubService {
         String commitDate = jsonCommit.getCommit().getCommitter().getCommittedAt();
 
         return new Commit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
+    }
+
+    // helper method to extract the next page from the GitHub API's paginated response
+    private String extractNextURL(String url, HttpHeaders headers) {
+        List<String> links = headers.get("link");
+
+        if (links == null) {
+            return url = null;
+        }
+
+        for (String link : links) {
+            if (link.contains("rel=\"next\"")) {
+                int linkEnd = link.indexOf('>');
+                url = link.substring(1, linkEnd);
+            } else {
+                url = null;
+            }
+        }
+        return url;
     }
 }
