@@ -1,5 +1,6 @@
 package com.michaelf.commitquest.component;
 
+import com.michaelf.commitquest.service.AsyncService;
 import com.michaelf.commitquest.service.GithubService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,18 +16,19 @@ import java.io.IOException;
 public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
 
     private final GithubService githubService;
+    private final AsyncService asyncService;
 
-    public OAuthLoginSuccessHandler(GithubService githubService) {
+    public OAuthLoginSuccessHandler(GithubService githubService, AsyncService asyncService) {
         this.githubService = githubService;
+        this.asyncService = asyncService;
     }
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
-        // On successful authentication, process the user's GitHub account
+        // On successful authentication, process the user's GitHub account, repositories and commits
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();
         githubService.processGithubUser(principal);
-        githubService.processGithubRepositories(authentication);
-        githubService.processGithubCommits(authentication);
+        asyncService.syncGithubData(authentication);
         response.sendRedirect("http://localhost:3000");
     }
 }
