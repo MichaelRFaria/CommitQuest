@@ -23,6 +23,7 @@ import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -157,12 +158,16 @@ public class GithubService {
         Integer additions = jsonCommit.getStats().getAdditions();
         Integer deletions = jsonCommit.getStats().getDeletions();
         Integer pointsAwarded = pointsService.calculateCommitPoints(currentUser, additions, deletions);
-        String commitDate = jsonCommit.getCommit().getCommitter().getCommittedAt();
+        String commitDateStr = jsonCommit.getCommit().getCommitter().getCommittedAt();
+        LocalDate commitDateLD = LocalDate.parse(commitDateStr.substring(0, 10));
+        Boolean isScoring = commitDateLD.isAfter(currentUser.getCreatedAt());
 
-        currentUser.addTotalPoints(pointsAwarded);
-        userRepository.save(currentUser);
+        if (isScoring) {
+            currentUser.addTotalPoints(pointsAwarded);
+            userRepository.save(currentUser);
+        }
 
-        return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
+        return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDateLD, isScoring);
     }
 
     // helper method to extract the next page from the GitHub API's paginated response

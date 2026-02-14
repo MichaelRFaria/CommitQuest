@@ -1,6 +1,7 @@
 package com.michaelf.commitquest.entity;
 
 import jakarta.persistence.*;
+import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 
@@ -28,17 +29,20 @@ public class GithubCommit {
 
     private LocalDate committedAt;
 
+    private boolean isScoring;
+
     protected GithubCommit() {
     }
 
-    public GithubCommit(String githubCommitId, Integer additions, Integer deletions, Integer pointsAwarded, GithubRepo repo, String githubOwnerName, String committedAt) {
+    public GithubCommit(String githubCommitId, Integer additions, Integer deletions, Integer pointsAwarded, GithubRepo repo, String githubOwnerName, LocalDate committedAt, Boolean isScoring) {
         this.githubCommitId = githubCommitId;
         this.additions = additions;
         this.deletions = deletions;
         this.pointsAwarded = pointsAwarded;
         this.repo = repo;
         this.githubOwnerName = githubOwnerName;
-        this.committedAt = LocalDate.parse(committedAt.substring(0, 10));
+        this.committedAt = committedAt;
+        this.isScoring = isScoring;
     }
 
     public Long getId() {
@@ -75,5 +79,9 @@ public class GithubCommit {
 
     public void setGithubOwnerName(String githubOwnerName) {
         this.githubOwnerName = githubOwnerName;
+    }
+
+    public boolean isScoring() {
+        return isScoring;
     }
 }
