@@ -159,6 +159,9 @@ public class GithubService {
         Integer pointsAwarded = pointsService.calculateCommitPoints(currentUser, additions, deletions);
         String commitDate = jsonCommit.getCommit().getCommitter().getCommittedAt();
 
+        currentUser.addTotalPoints(pointsAwarded);
+        userRepository.save(currentUser);
+
         return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
     }
 

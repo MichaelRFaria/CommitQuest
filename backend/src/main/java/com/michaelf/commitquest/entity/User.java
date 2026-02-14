@@ -73,6 +73,10 @@ public class User {
         this.totalPoints = totalPoints;
     }
 
+    public void addTotalPoints(Integer points) {
+        this.totalPoints += points;
+    }
+
     public LocalDate getCreatedAt() {
         return createdAt;
     }
