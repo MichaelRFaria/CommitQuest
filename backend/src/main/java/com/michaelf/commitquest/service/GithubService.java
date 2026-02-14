@@ -33,13 +33,15 @@ public class GithubService {
     private final UserRepository userRepository;
     private final GithubRepoRepository githubRepoRepository;
     private final GithubCommitRepository githubCommitRepository;
+    private final PointsService pointsService;
     private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
     private final RestTemplate restTemplate;
 
-    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
+    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, PointsService pointsService, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
         this.userRepository = userRepository;
         this.githubRepoRepository = githubRepoRepository;
         this.githubCommitRepository = githubCommitRepository;
+        this.pointsService = pointsService;
         this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
         this.restTemplate = new RestTemplate();
     }
@@ -109,7 +111,7 @@ public class GithubService {
     }
 
     // method to get SHA signatures from all commits in a given repo
-    public void processGithubCommitsInRepo(GithubRepo repo, User currentUser, String accessToken) {
+    private void processGithubCommitsInRepo(GithubRepo repo, User currentUser, String accessToken) {
         System.out.println("Starting processing of commits in " + repo.getGithubRepoName());
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits?per_page=100";
         while (url != null) {
@@ -133,7 +135,7 @@ public class GithubService {
     }
 
     // method that given a GitHub repo and commit will retrieve detailed commit information
-    public void processGithubCommitInRepo(String sha, GithubRepo repo, User currentUser, String accessToken) {
+    private void processGithubCommitInRepo(String sha, GithubRepo repo, User currentUser, String accessToken) {
         System.out.println("Starting processing commit with sha :" + sha);
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits/" + sha;
         HttpHeaders headers = new HttpHeaders();
@@ -150,11 +152,11 @@ public class GithubService {
     }
 
     // helper method to make construction of a GithubCommit entity more readable
-    private static GithubCommit constructCommit(GithubRepo repo, User currentUser, GithubCommitDetailedJsonToObj jsonCommit) {
+    private GithubCommit constructCommit(GithubRepo repo, User currentUser, GithubCommitDetailedJsonToObj jsonCommit) {
         String commitId = jsonCommit.getGithubCommitId();
         Integer additions = jsonCommit.getStats().getAdditions();
         Integer deletions = jsonCommit.getStats().getDeletions();
-        Integer pointsAwarded = 0; // todo pointsAwarded parameter should be a method call to the point calculating method
+        Integer pointsAwarded = pointsService.calculateCommitPoints(currentUser, additions, deletions);
         String commitDate = jsonCommit.getCommit().getCommitter().getCommittedAt();
 
         return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDate);
