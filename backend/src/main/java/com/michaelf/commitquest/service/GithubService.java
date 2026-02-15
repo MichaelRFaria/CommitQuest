@@ -2,9 +2,11 @@ package com.michaelf.commitquest.service;
 
 import com.michaelf.commitquest.entity.GithubCommit;
 import com.michaelf.commitquest.entity.GithubRepo;
+import com.michaelf.commitquest.entity.Streak;
 import com.michaelf.commitquest.entity.User;
 import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.GithubRepoRepository;
+import com.michaelf.commitquest.repository.StreakRepository;
 import com.michaelf.commitquest.repository.UserRepository;
 import com.michaelf.commitquest.util.GithubCommitDetailedJsonToObj;
 import com.michaelf.commitquest.util.GithubCommitJsonToObj;
@@ -34,14 +36,16 @@ public class GithubService {
     private final UserRepository userRepository;
     private final GithubRepoRepository githubRepoRepository;
     private final GithubCommitRepository githubCommitRepository;
+    private final StreakRepository streakRepository;
     private final PointsService pointsService;
     private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
     private final RestTemplate restTemplate;
 
-    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, PointsService pointsService, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
+    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, StreakRepository streakRepository, PointsService pointsService, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
         this.userRepository = userRepository;
         this.githubRepoRepository = githubRepoRepository;
         this.githubCommitRepository = githubCommitRepository;
+        this.streakRepository = streakRepository;
         this.pointsService = pointsService;
         this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
         this.restTemplate = new RestTemplate();
@@ -58,6 +62,9 @@ public class GithubService {
         if (optUserInDb.isEmpty()) {
             User user = new User(githubId, githubUsername, avatarURL);
             this.userRepository.save(user);
+
+            Streak streak = new Streak(user);
+            this.streakRepository.save(streak);
         }
     }
 
