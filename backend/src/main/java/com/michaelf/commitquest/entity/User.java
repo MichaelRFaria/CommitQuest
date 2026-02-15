@@ -27,6 +27,9 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<GithubRepo> repos;
 
+    @OneToOne(mappedBy="user")
+    private Streak streak;
+
     // Hibernate no-args constructor requirement
     protected User() {
     }
@@ -83,5 +86,9 @@ public class User {
 
     public List<GithubRepo> getRepos() {
         return repos;
+    }
+
+    public Streak getStreak() {
+        return streak;
     }
 }
