@@ -1,0 +1,34 @@
+#dashboardContainer {
+    display: grid;
+    grid-template-columns: 70% 30%;
+    grid-template-rows: 30% 70%;
+
+    gap: 1vw;
+
+    text-align: center;
+    background-color: dodgerblue;
+    padding: 1vw;
+    min-height: 100vh;
+
+}
+
+#dashboardContainer > div {
+    border-radius: 3vw;
+    text-align: center;
+    background-color: white;
+}
+
+#dashboardContainer > #gameProfile {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+#dashboardContainer > #userProfile {
+    grid-column: 2 / -1;
+    grid-row: 1 / 2;
+}
+
+#dashboardContainer > #statistics {
+    grid-column: 1 / -1;
+    grid-row: 2 / -1;
+}

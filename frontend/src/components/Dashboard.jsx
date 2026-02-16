@@ -1,6 +1,8 @@
 import {useEffect, useState} from "react";
 import {getCurrentUser} from "../api/api";
-import Profile from "./Profile";
+import UserProfile from "./UserProfile";
+import GameProfile from "./GameProfile";
+import Statistics from "./Statistics";
 import "../styles/Dashboard.css";
 
 export default function Dashboard() {
@@ -19,6 +21,16 @@ export default function Dashboard() {
     }
 
     return (
-        <Profile user={user}/>
+        <div id="dashboardContainer">
+            <div id="gameProfile">
+                <GameProfile user={user}/>
+            </div>
+            <div id="userProfile">
+                <UserProfile user={user}/>
+            </div>
+            <div id="statistics">
+                <Statistics user={user}/>
+            </div>
+        </div>
     )
 }
