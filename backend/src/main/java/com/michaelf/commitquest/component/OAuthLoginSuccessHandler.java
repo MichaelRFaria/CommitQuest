@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-// This class allows custom logic to run following the authentication process.
+// This class allows custom logic to run following the successful OAuth authentication process.
 @Component
 public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
 
@@ -23,12 +23,13 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
         this.asyncService = asyncService;
     }
 
+    // On successful authentication, process the user's GitHub account, repositories and commits (last two are done in the background)
+    // and redirect them to the index page
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
-        // On successful authentication, process the user's GitHub account, repositories and commits
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();
         githubService.processGithubUser(principal);
         asyncService.syncGithubData(authentication);
-        response.sendRedirect("http://localhost:3000");
+        response.sendRedirect("http://localhost:3000"); // assuming nothing has gone wrong, the router will handle redirecting to the dashboard page
     }
 }

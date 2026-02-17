@@ -5,8 +5,9 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.List;
 
+// database entity for a user
 @Entity
-// fixes reserved name issue
+// user is a reserved name
 @Table(name = "users")
 public class User {
 
@@ -27,7 +28,7 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<GithubRepo> repos;
 
-    @OneToOne(mappedBy="user")
+    @OneToOne(mappedBy = "user")
     private Streak streak;
 
     // Hibernate no-args constructor requirement

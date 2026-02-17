@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
+// controller for handle HTTP requests for users
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -50,8 +51,8 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
+        // No conditional as failing to save causes a runtime exception, which Spring catches and handles (throws HTTP 500 code).
         return ResponseEntity.status(HttpStatus.CREATED).body(this.userRepository.save(user));
-        // Failing to save causes a runtime exception, which Spring catches and handles (throws HTTP 500 code).
     }
 
     @PutMapping("/{id}")

@@ -7,6 +7,7 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.List;
 import java.util.Optional;
 
+// repository that handles database access with the GithubRepo entity
 public interface GithubRepoRepository extends CrudRepository<GithubRepo, Long> {
     Optional<GithubRepo> findByGithubRepoId(String githubRepoId);
 

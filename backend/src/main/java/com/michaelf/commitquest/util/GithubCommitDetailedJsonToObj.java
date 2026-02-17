@@ -2,6 +2,8 @@ package com.michaelf.commitquest.util;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+// Intermediary class to map GitHub API JSON data, from fetching a repository's commit, to an object, before mapping it to the entity.
+
 public class GithubCommitDetailedJsonToObj {
     @JsonProperty("sha")
     private String githubCommitId;
@@ -9,6 +11,7 @@ public class GithubCommitDetailedJsonToObj {
     @JsonProperty("committer")
     private GithubCommitDetailedJsonToObj.Owner owner;
 
+    // handles nested JSON field
     public static class Owner {
         @JsonProperty("login")
         private String githubOwnerUsername;
@@ -21,6 +24,7 @@ public class GithubCommitDetailedJsonToObj {
     @JsonProperty("stats")
     private GithubCommitDetailedJsonToObj.Stats stats;
 
+    // handles nested JSON field
     public static class Stats {
         @JsonProperty("additions")
         private Integer additions;
@@ -40,6 +44,7 @@ public class GithubCommitDetailedJsonToObj {
     @JsonProperty("commit")
     private GithubCommitDetailedJsonToObj.Commit commit;
 
+    // handles nested JSON field
     public static class Commit {
         @JsonProperty("committer")
         private GithubCommitDetailedJsonToObj.Commit.Committer committer;
@@ -48,6 +53,7 @@ public class GithubCommitDetailedJsonToObj {
             return committer;
         }
 
+        // handles nested JSON field
         public static class Committer {
             @JsonProperty("date")
             private String committedAt;

@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Optional;
 
 
+// spring boot service to handle all logic that utilises the OAuth token
 @Service
 public class GithubService {
 
@@ -78,7 +79,7 @@ public class GithubService {
         String githubId = principal.getAttribute("id").toString();
         User currentUser = userRepository.findByGithubId(githubId).orElseThrow();
 
-        String url = "https://api.github.com/user/repos?per_page=100";
+        String url = "https://api.github.com/user/repos?per_page=100"; // we ask for 100 queries for GET requests to reduce amount of API calls
         while (url != null) {
             HttpHeaders headers = new HttpHeaders();
             headers.set("Authorization", "Bearer " + accessToken);
@@ -88,7 +89,7 @@ public class GithubService {
 
             List<GithubRepoJsonToObj> repos = response.getBody();
 
-            url = extractNextURL(url, response.getHeaders());
+            url = extractNextURL(url, response.getHeaders()); // loop invariant - while there is a next page
 
             for (GithubRepoJsonToObj jsonRepo : repos) {
                 if (githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
@@ -132,7 +133,7 @@ public class GithubService {
 
             List<GithubCommitJsonToObj> commits = response.getBody();
 
-            url = extractNextURL(url, response.getHeaders());
+            url = extractNextURL(url, response.getHeaders()); // loop invariant - while there is a next page
 
             for (GithubCommitJsonToObj commit : commits) {
                 if (githubCommitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
@@ -182,15 +183,15 @@ public class GithubService {
         List<String> links = headers.get("link");
 
         if (links == null) {
-            return url = null;
+            return null;
         }
 
         for (String link : links) {
-            if (link.contains("rel=\"next\"")) {
+            if (link.contains("rel=\"next\"")) { // <https://api.github.com/repositories/1300192/issues?page=4>; rel="next"
                 int linkEnd = link.indexOf('>');
-                url = link.substring(1, linkEnd);
+                url = link.substring(1, linkEnd); // https://api.github.com/repositories/1300192/issues?page=4
             } else {
-                url = null;
+                url = null; // otherwise there is no next page
             }
         }
         return url;

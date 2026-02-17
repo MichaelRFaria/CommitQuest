@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
+// spring boot service that handles all logic to calculate points for a commit
 @Service
 public class PointsService {
     private final GithubCommitRepository githubCommitRepository;
@@ -28,9 +29,11 @@ public class PointsService {
         return (int) Math.floor((baseCommitPoints + additionsPoints + deletionsPoints) * dailyScaling * streakMultiplier);
     }
 
+    // method to check if the user still has a streak of commiting, and returns the appropriate multiplier based on the streak length
     private double calculateStreak(User currentUser) {
         Streak streak = streakRepository.findStreakByUser(currentUser);
 
+        // first we check if the streak needs to be incremented or reset
         LocalDate lastCommitDate = streak.getLastCommitDate();
 
         if (lastCommitDate.plusDays(1).equals(LocalDate.now())) { // if last commit date was yesterday, increment streak counter
@@ -45,6 +48,7 @@ public class PointsService {
             streakRepository.save(streak);
         }
 
+        // next we calculate the point multiplier
         int currentStreak = streak.getCurrentStreak();
 
         if (currentStreak <= 3) { // 1-3 days
@@ -58,6 +62,7 @@ public class PointsService {
         }
     }
 
+    // method to check the amount of commits the user has made today, and return an appropriate multiplier
     private double calculateDailyScaling(User currentUser) {
         int commitsToday = githubCommitRepository.countGithubCommitsByCommittedAtEqualsAndGithubOwnerNameEquals(LocalDate.now(), currentUser.getGithubUsername());
 

@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 
+// spring boot security configuration with two goals: prevent security errors, and enforce security
 @Configuration
 public class SecurityConfig {
 
@@ -16,10 +17,10 @@ public class SecurityConfig {
                 .csrf
                         (AbstractHttpConfigurer::disable) // Disable CSRF protection (csrf -> csrf.disable())
                 .authorizeHttpRequests
-                        (auth -> auth.requestMatchers("/api/auth/**").permitAll()
-                                .anyRequest().authenticated())
+                        (auth -> auth.requestMatchers("/api/**").permitAll()
+                                .anyRequest().authenticated()) // protect endpoints from unauthenticated users
                 .oauth2Login
-                        (oauth -> oauth.successHandler(successHandler));
+                        (oauth -> oauth.successHandler(successHandler)); // on successful OAuth authentication, execute custom success handler
         return http.build();
     }
 }

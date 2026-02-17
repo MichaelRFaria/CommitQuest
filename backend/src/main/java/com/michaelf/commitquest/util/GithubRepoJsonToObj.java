@@ -2,8 +2,7 @@ package com.michaelf.commitquest.util;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-// Intermediary class to map GitHub API JSON data fetching a user's repository to an object, before mapping it to the entity.
-// Prevents the GithubRepository entity from being relying on instantiation with JSON data.
+// Intermediary class to map GitHub API JSON data, from fetching a user's repository, to an object, before mapping it to the entity.
 public class GithubRepoJsonToObj {
     @JsonProperty("id")
     private String githubRepoId;
@@ -14,6 +13,7 @@ public class GithubRepoJsonToObj {
     @JsonProperty("owner")
     private Owner owner;
 
+    // handles nested JSON field
     public static class Owner {
         @JsonProperty("login")
         private String githubOwnerName;

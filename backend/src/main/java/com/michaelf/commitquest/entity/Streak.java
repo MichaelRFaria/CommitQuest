@@ -5,8 +5,9 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+// database entity for a streak
 @Entity
-@Table(name="streaks")
+@Table(name = "streaks")
 public class Streak {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,10 +20,13 @@ public class Streak {
     private LocalDate lastCommitDate;
 
     @OneToOne
-    @JoinColumn(name="user_id")
+    @JoinColumn(name = "user_id")
     private User user;
 
-    protected Streak() {}
+    // Hibernate no-args constructor requirement
+    protected Streak() {
+    }
+
     public Streak(User user) {
         this.currentStreak = 0;
         this.longestStreak = 0;

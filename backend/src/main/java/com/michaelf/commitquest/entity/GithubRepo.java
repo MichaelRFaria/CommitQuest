@@ -5,8 +5,8 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.List;
 
+// database entity for a GitHub repository
 @Entity
-// fixes reserved name issue
 @Table(name = "repos")
 public class GithubRepo {
 
@@ -21,7 +21,7 @@ public class GithubRepo {
     private String githubOwnerName;
 
     @ManyToOne
-    @JoinColumn(name="user_id")
+    @JoinColumn(name = "user_id")
     private User user;
 
     private LocalDate createdAt;
@@ -38,7 +38,7 @@ public class GithubRepo {
         this.githubRepoName = githubRepoName;
         this.githubOwnerName = githubOwnerName;
         this.user = user;
-        this.createdAt = LocalDate.parse(createdAt.substring(0,10));
+        this.createdAt = LocalDate.parse(createdAt.substring(0, 10));
     }
 
 

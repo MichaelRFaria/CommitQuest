@@ -5,6 +5,7 @@ import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 
+// database entity for a GitHub commit
 @Entity
 @Table(name = "commits")
 public class GithubCommit {
@@ -12,7 +13,7 @@ public class GithubCommit {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // SHA
+    // SHA hash for the commit
     private String githubCommitId;
 
     private Integer additions;
@@ -29,8 +30,10 @@ public class GithubCommit {
 
     private LocalDate committedAt;
 
+    // commits made before the user's account has been created (on this app) don't count
     private boolean isScoring;
 
+    // Hibernate no-args constructor requirement
     protected GithubCommit() {
     }
 
