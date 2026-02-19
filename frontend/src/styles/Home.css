@@ -1,0 +1,43 @@
+#homeContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    text-align: center;
+}
+
+#homeTitleSection > * {
+    margin: 0;
+}
+
+#homeDescription {
+    width: 50%;
+}
+
+#homeSignInLink {
+    text-decoration: none;
+}
+
+#homeSignInLink button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+
+    background-color: #39e039;
+    border-radius: 1vw;
+    border: 1px white solid;
+    height: 7vh;
+    width: 15vw;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+}
+
+#homeSignInLink img {
+    height: 2rem;
+    width: 2rem;
+}

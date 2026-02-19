@@ -15,12 +15,18 @@ export default function Home() {
     }, []);
 
     return (
-        <div>
-            <h1>CommitQuest</h1>
-            <p>App info here</p>
-            {/*images of app, etc*/}
+        <div id="homeContainer">
+            <div id="homeTitleSection">
+                <h1>CommitQuest</h1>
+                <p>Your journey to consistent coding starts here.</p>
+            </div>
 
-            <a href="http://localhost:8080/oauth2/authorization/github">Login with GitHub</a>
+            <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits, build streaks, and earn
+                points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
+
+            <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github">
+                <button><img src="/assets/github-logo.svg"/>Sign in with GitHub</button>
+            </a>
         </div>
     )
 }
