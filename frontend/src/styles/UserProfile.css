@@ -1,4 +1,21 @@
-img {
-    width: 100px;
-    height: 100px;
+#userProfileContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#userProfileContainer > * {
+    margin: 0.3vh;
+}
+
+#userProfileContainer > #username {
+    margin-bottom: 1vh;
+}
+
+#userProfileContainer > img {
+    width: 30%;
+    height: auto;
+    border-radius: 1rem;
 }
