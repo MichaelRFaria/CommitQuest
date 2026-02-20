@@ -26,9 +26,11 @@
     align-items: center;
     gap: 1vw;
 
-    background-color: #39e039;
+    background-color: #238636;
+    color: white;
+
     border-radius: 1vw;
-    border: 1px white solid;
+    border: 0;
     height: 7vh;
     width: 15vw;
 
