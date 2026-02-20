@@ -3,19 +3,19 @@
     grid-template-columns: 70% 30%;
     grid-template-rows: 30% 70%;
 
-    gap: 1vw;
-
     text-align: center;
-    background-color: dodgerblue;
+    background-color: #010409;
     padding: 1vw;
     min-height: 100vh;
-
 }
 
 #dashboardContainer > div {
-    border-radius: 3vw;
-    text-align: center;
-    background-color: white;
+    border: 1px solid #353c44;
+    border-radius: 2vw;
+
+    margin: 1vh;
+
+    background-color: #0d1117;
 }
 
 #dashboardContainer > #gameProfile {
