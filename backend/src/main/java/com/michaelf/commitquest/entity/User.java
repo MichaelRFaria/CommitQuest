@@ -1,5 +1,6 @@
 package com.michaelf.commitquest.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -26,9 +27,11 @@ public class User {
     private LocalDate createdAt;
 
     @OneToMany(mappedBy = "user")
+    @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
     private List<GithubRepo> repos;
 
     @OneToOne(mappedBy = "user")
+    @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
     private Streak streak;
 
     // Hibernate no-args constructor requirement

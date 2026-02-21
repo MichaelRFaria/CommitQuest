@@ -1,6 +1,7 @@
 package com.michaelf.commitquest.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -21,6 +22,7 @@ public class Streak {
 
     @OneToOne
     @JoinColumn(name = "user_id")
+    @JsonBackReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
     private User user;
 
     // Hibernate no-args constructor requirement
