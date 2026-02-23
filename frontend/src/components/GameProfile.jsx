@@ -9,14 +9,18 @@ import {
 export default function GameProfile({user}) {
     return (
         <>
-            <div id="gameProfileLevelContainer">
-                <h1>Level<br/>{calculatePlayerLevel(user.totalPoints)}</h1>
-                <div id="levelPointsTips">
-                    <p>{calculatePlayerPointsThisLevel(user.totalPoints)}</p>
-                    <p>{calculatePlayerPointsToLevelUp(user.totalPoints)}</p>
+            <div id="gameProfileContainer">
+                <div id="gameProfileLevelContainer">
+                    <h2>Level</h2>
+                    <h1>{calculatePlayerLevel(user.totalPoints)}</h1>
                 </div>
-                <progress id="levelProgressBar" value={calculateProgressBarPercentage(user.totalPoints)} max="100"></progress>
-                <p>Total Points Accumulated:<br/> {user.totalPoints}</p>
+                <div id="levelPointsTips">
+                    <p>{calculatePlayerPointsThisLevel(user.totalPoints)} XP</p>
+                    <p>{calculatePlayerPointsToLevelUp(user.totalPoints)} XP</p>
+                </div>
+                <progress id="levelProgressBar" value={calculateProgressBarPercentage(user.totalPoints)}
+                          max="100"></progress>
+                <p>Lifetime Points Accumulated:<br/> {user.totalPoints}</p>
             </div>
         </>
     )
