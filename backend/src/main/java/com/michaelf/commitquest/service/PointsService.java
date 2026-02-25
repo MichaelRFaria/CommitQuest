@@ -64,7 +64,7 @@ public class PointsService {
 
     // method to check the amount of commits the user has made today, and return an appropriate multiplier
     private double calculateDailyScaling(User currentUser) {
-        int commitsToday = githubCommitRepository.countGithubCommitsByCommittedAtEqualsAndGithubOwnerNameEquals(LocalDate.now(), currentUser.getGithubUsername());
+        int commitsToday = githubCommitRepository.countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate.now(), currentUser);
 
         if (commitsToday <= 5) {
             return 1;

@@ -30,6 +30,10 @@ public class User {
     @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
     private List<GithubRepo> repos;
 
+    @OneToMany(mappedBy = "user")
+    @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
+    private List<GithubCommit> commits;
+
     @OneToOne(mappedBy = "user")
     @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
     private Streak streak;

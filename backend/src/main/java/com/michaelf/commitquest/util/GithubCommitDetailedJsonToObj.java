@@ -8,19 +8,6 @@ public class GithubCommitDetailedJsonToObj {
     @JsonProperty("sha")
     private String githubCommitId;
 
-    @JsonProperty("committer")
-    private GithubCommitDetailedJsonToObj.Owner owner;
-
-    // handles nested JSON field
-    public static class Owner {
-        @JsonProperty("login")
-        private String githubOwnerUsername;
-
-        public String getGithubOwnerUsername() {
-            return githubOwnerUsername;
-        }
-    }
-
     @JsonProperty("stats")
     private GithubCommitDetailedJsonToObj.Stats stats;
 
@@ -66,10 +53,6 @@ public class GithubCommitDetailedJsonToObj {
 
     public String getGithubCommitId() {
         return githubCommitId;
-    }
-
-    public Owner getOwner() {
-        return owner;
     }
 
     public Stats getStats() {

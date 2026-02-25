@@ -1,5 +1,6 @@
 package com.michaelf.commitquest.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import org.springframework.cglib.core.Local;
 
@@ -26,7 +27,11 @@ public class GithubCommit {
     @JoinColumn(name = "github_repo_id")
     private GithubRepo repo;
 
-    private String githubOwnerName;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    @JsonBackReference
+    // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
+    private User user;
 
     private LocalDate committedAt;
 
@@ -37,13 +42,13 @@ public class GithubCommit {
     protected GithubCommit() {
     }
 
-    public GithubCommit(String githubCommitId, Integer additions, Integer deletions, Integer pointsAwarded, GithubRepo repo, String githubOwnerName, LocalDate committedAt, Boolean isScoring) {
+    public GithubCommit(String githubCommitId, Integer additions, Integer deletions, Integer pointsAwarded, GithubRepo repo, User user, LocalDate committedAt, Boolean isScoring) {
         this.githubCommitId = githubCommitId;
         this.additions = additions;
         this.deletions = deletions;
         this.pointsAwarded = pointsAwarded;
         this.repo = repo;
-        this.githubOwnerName = githubOwnerName;
+        this.user = user;
         this.committedAt = committedAt;
         this.isScoring = isScoring;
     }
@@ -76,12 +81,13 @@ public class GithubCommit {
         return repo;
     }
 
-    public String getGithubOwnerName() {
-        return githubOwnerName;
+
+    public User getUser() {
+        return user;
     }
 
-    public void setGithubOwnerName(String githubOwnerName) {
-        this.githubOwnerName = githubOwnerName;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public boolean isScoring() {

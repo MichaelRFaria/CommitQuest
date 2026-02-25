@@ -175,7 +175,7 @@ public class GithubService {
             userRepository.save(currentUser);
         }
 
-        return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser.getGithubUsername(), commitDateLD, isScoring);
+        return new GithubCommit(commitId, additions, deletions, pointsAwarded, repo, currentUser, commitDateLD, isScoring);
     }
 
     // helper method to extract the next page from the GitHub API's paginated response

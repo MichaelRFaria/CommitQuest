@@ -1,6 +1,7 @@
 package com.michaelf.commitquest.repository;
 
 import com.michaelf.commitquest.entity.GithubCommit;
+import com.michaelf.commitquest.entity.User;
 import org.springframework.data.repository.CrudRepository;
 
 import java.time.LocalDate;
@@ -11,5 +12,5 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     Optional<GithubCommit> findByGithubCommitId(String githubCommitId);
 
     // given a date and a name, finds the number of commits by that user on that day
-    Integer countGithubCommitsByCommittedAtEqualsAndGithubOwnerNameEquals(LocalDate date, String name);
+    Integer countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate date, User user);
 }
