@@ -1,16 +1,31 @@
 import {BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer} from 'recharts';
 import "../styles/UserProfile.css";
+import {useEffect, useState} from "react";
+import {getCommitsPerDay, getCurrentUser} from "../api/api";
 
 // ReChart graphs should use inline styling to prevent issues rendering (DOM?)
 export default function Statistics({user}) {
-    const data = [{date: "2026-01-01", commits: 1}, {date: "2026-01-02", commits: 2}]
+    const [commitsPerDay, setCommitsPerDay] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        getCommitsPerDay().then(commitsPerDay => {
+            setCommitsPerDay(commitsPerDay);
+            setLoading(false);
+            //console.log(commitsPerDay);
+        })
+    }, []);
+
+    if (loading) {
+        return <p>Loading</p>
+    }
 
     return (
         <div style={{width: '100%', height: 300}}>
             <ResponsiveContainer>
                 <BarChart
                     responsive
-                    data={data}
+                    data={commitsPerDay}
                     margin={{
                         top: 10,
                         right: 10,

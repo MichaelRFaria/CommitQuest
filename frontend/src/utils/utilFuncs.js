@@ -41,8 +41,6 @@ function calculatePointsNeededForLevel(currentLevel) {
 export function calculatePlayerPointsThisLevel(points) {
     const playerLevel = calculatePlayerLevel(points);
     const pointsNeededForCurrentLevel = calculatePointsNeededForLevel(playerLevel - 1); // counteract Math.ciel in calculatePlayerLevel
-    console.log(playerLevel);
-    console.log(pointsNeededForCurrentLevel)
 
     return points - pointsNeededForCurrentLevel;
 }

@@ -1,0 +1,30 @@
+package com.michaelf.commitquest.controller;
+
+import com.michaelf.commitquest.repository.GithubCommitRepository;
+import com.michaelf.commitquest.service.AnalyticsService;
+import com.michaelf.commitquest.util.CommitsPerDayObj;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.user.OAuth2User;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/analytics")
+public class AnalyticsController {
+
+    public final AnalyticsService analyticsService;
+
+    public AnalyticsController(AnalyticsService analyticsService) {
+        this.analyticsService = analyticsService;
+    }
+
+    @GetMapping("/commits-per-day")
+    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal) {
+        return analyticsService.getCommitsPerDay(principal);
+    }
+    
+    
+}

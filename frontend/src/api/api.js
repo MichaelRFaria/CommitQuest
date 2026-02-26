@@ -12,3 +12,18 @@ export async function getCurrentUser() {
         console.error(error.message);
     }
 }
+
+export async function getCommitsPerDay() {
+    const url = "/api/analytics/commits-per-day";
+
+    try {
+        const response = await fetch(url, {credentials: "include"});
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error(error.message);
+    }
+}
