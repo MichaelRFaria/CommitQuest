@@ -1,18 +1,34 @@
-import {BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer} from 'recharts';
+import {
+    BarChart,
+    Bar,
+    CartesianGrid,
+    XAxis,
+    YAxis,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+    PieChart,
+    Pie
+} from 'recharts';
 import "../styles/UserProfile.css";
 import {useEffect, useState} from "react";
-import {getCommitsPerDay, getCurrentUser} from "../api/api";
+import {getCommitsPerDay, getCommitsPerRepo, getCurrentUser} from "../api/api";
 
 // ReChart graphs should use inline styling to prevent issues rendering (DOM?)
 export default function Statistics({user}) {
-    const [commitsPerDay, setCommitsPerDay] = useState(null);
+    const [commitsPerDay, setCommitsPerDay] = useState([]);
+    const [commitsPerRepo, setCommitsPerRepo] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         getCommitsPerDay().then(commitsPerDay => {
             setCommitsPerDay(commitsPerDay);
+            //console.log(commitsPerDay)
+        })
+        getCommitsPerRepo().then(commitsPerRepo => {
+            setCommitsPerRepo(commitsPerRepo);
+            console.log(commitsPerRepo)
             setLoading(false);
-            //console.log(commitsPerDay);
         })
     }, []);
 
@@ -21,7 +37,7 @@ export default function Statistics({user}) {
     }
 
     return (
-        <div style={{width: '100%', height: 300}}>
+        <div style={{width: '100%', height: 300, display: 'flex'}}>
             <ResponsiveContainer>
                 <BarChart
                     responsive
@@ -40,6 +56,21 @@ export default function Statistics({user}) {
                     <Legend/>
                     <Bar dataKey="commits" name="Commits" fill="#8352df"/>
                 </BarChart>
+            </ResponsiveContainer>
+
+            <ResponsiveContainer>
+                <PieChart
+                    responsive
+                >
+                    <Pie
+                        data={commitsPerRepo}
+                        nameKey="repo"
+                        dataKey="commits"
+                        fill="#8352df"
+                        label
+                    />
+                    <Tooltip/>
+                </PieChart>
             </ResponsiveContainer>
         </div>
     )
