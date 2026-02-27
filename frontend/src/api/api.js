@@ -10,6 +10,10 @@ export async function getCommitsPerRepo() {
     return await fetchUrl("/api/analytics/commits-per-repo");
 }
 
+export async function getPointsPerDay() {
+    return await fetchUrl("/api/analytics/points-per-day");
+}
+
 async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});

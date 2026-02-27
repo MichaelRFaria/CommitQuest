@@ -4,6 +4,7 @@ import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.service.AnalyticsService;
 import com.michaelf.commitquest.util.CommitsPerDayObj;
 import com.michaelf.commitquest.util.CommitsPerRepoObj;
+import com.michaelf.commitquest.util.PointsPerDayObj;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,5 +31,10 @@ public class AnalyticsController {
     @GetMapping("/commits-per-repo")
     public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal) {
         return analyticsService.getCommitsPerRepo(principal);
+    }
+
+    @GetMapping("/points-per-day")
+    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal) {
+        return analyticsService.getPointsPerDay(principal);
     }
 }
