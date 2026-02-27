@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 import {getCurrentUser} from "../api/api";
 import UserProfile from "./UserProfile";
 import GameProfile from "./GameProfile";
@@ -6,13 +7,19 @@ import Statistics from "./Statistics";
 import "../styles/Dashboard.css";
 
 export default function Dashboard() {
+    const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         getCurrentUser().then(user => {
-            setUser(user);
-            setLoading(false);
+            if (!user) {
+                navigate("/");
+                // todo add error message, need to login etc
+            } else {
+                setUser(user);
+                setLoading(false);
+            }
         })
     }, []);
 
