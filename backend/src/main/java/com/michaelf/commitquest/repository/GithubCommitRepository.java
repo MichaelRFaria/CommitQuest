@@ -2,6 +2,7 @@ package com.michaelf.commitquest.repository;
 
 import com.michaelf.commitquest.entity.GithubCommit;
 import com.michaelf.commitquest.entity.User;
+import com.michaelf.commitquest.util.CodePerDayObj;
 import com.michaelf.commitquest.util.CommitsPerDayObj;
 import com.michaelf.commitquest.util.CommitsPerRepoObj;
 import com.michaelf.commitquest.util.PointsPerDayObj;
@@ -25,6 +26,9 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
 
     @NativeQuery("SELECT committed_at, SUM(points_awarded) FROM commits WHERE user_id = ? GROUP BY committed_at ORDER BY committed_at")
     List<PointsPerDayObj> findPointsAwardedByUserGroupByDay(Long user_id);
+
+    @NativeQuery("SELECT committed_at, SUM(additions), SUM(deletions) FROM commits WHERE user_id = ? GROUP BY committed_at ORDER BY committed_at")
+    List<CodePerDayObj> findAdditionsAndDeletionsAwardedByUserGroupByDay(Long user_id);
 
     // given a date and a user, finds the number of commits by that user on that day
     Integer countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate date, User user);

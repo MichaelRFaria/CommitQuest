@@ -14,6 +14,10 @@ export async function getPointsPerDay() {
     return await fetchUrl("/api/analytics/points-per-day");
 }
 
+export async function getCodePerDay() {
+    return await fetchUrl("/api/analytics/code-per-day");
+}
+
 async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});

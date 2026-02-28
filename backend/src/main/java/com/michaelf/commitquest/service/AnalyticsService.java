@@ -3,6 +3,7 @@ package com.michaelf.commitquest.service;
 import com.michaelf.commitquest.entity.User;
 import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.UserRepository;
+import com.michaelf.commitquest.util.CodePerDayObj;
 import com.michaelf.commitquest.util.CommitsPerDayObj;
 import com.michaelf.commitquest.util.CommitsPerRepoObj;
 import com.michaelf.commitquest.util.PointsPerDayObj;
@@ -64,5 +65,19 @@ public class AnalyticsService {
         User userInDb = optUserInDb.get();
 
         return this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId());
+    }
+
+    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal) {
+        String githubId = principal.getAttribute("id").toString();
+
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
+
+        if (optUserInDb.isEmpty()) {
+            return null; // todo error handling
+        }
+
+        User userInDb = optUserInDb.get();
+
+        return this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId());
     }
 }

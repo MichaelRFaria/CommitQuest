@@ -2,6 +2,7 @@ package com.michaelf.commitquest.controller;
 
 import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.service.AnalyticsService;
+import com.michaelf.commitquest.util.CodePerDayObj;
 import com.michaelf.commitquest.util.CommitsPerDayObj;
 import com.michaelf.commitquest.util.CommitsPerRepoObj;
 import com.michaelf.commitquest.util.PointsPerDayObj;
@@ -36,5 +37,10 @@ public class AnalyticsController {
     @GetMapping("/points-per-day")
     public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal) {
         return analyticsService.getPointsPerDay(principal);
+    }
+
+    @GetMapping("/code-per-day")
+    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal) {
+        return analyticsService.getCodePerDay(principal);
     }
 }
