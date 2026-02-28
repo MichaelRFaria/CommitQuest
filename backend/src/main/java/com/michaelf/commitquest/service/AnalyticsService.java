@@ -26,58 +26,36 @@ public class AnalyticsService {
     }
 
     public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal) {
-        String githubId = principal.getAttribute("id").toString();
-
-        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
-
-        if (optUserInDb.isEmpty()) {
-            return null; // todo error handling
-        }
-
-        User userInDb = optUserInDb.get();
+        User userInDb = getUser(principal);
 
         return this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId());
     }
 
     public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal) {
-        String githubId = principal.getAttribute("id").toString();
-
-        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
-
-        if (optUserInDb.isEmpty()) {
-            return null; // todo error handling
-        }
-
-        User userInDb = optUserInDb.get();
+        User userInDb = getUser(principal);
 
         return this.githubCommitRepository.findGithubCommitByUserGroupByRepo(userInDb.getId());
     }
 
     public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal) {
-        String githubId = principal.getAttribute("id").toString();
-
-        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
-
-        if (optUserInDb.isEmpty()) {
-            return null; // todo error handling
-        }
-
-        User userInDb = optUserInDb.get();
+        User userInDb = getUser(principal);
 
         return this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId());
     }
 
     public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal) {
+        User userInDb = getUser(principal);
+
+        return this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId());
+    }
+
+    private User getUser(@AuthenticationPrincipal OAuth2User principal) {
         String githubId = principal.getAttribute("id").toString();
 
         Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
 
-        if (optUserInDb.isEmpty()) {
-            return null; // todo error handling
-        }
+        // todo error handling
+        return optUserInDb.orElse(null);
 
-        User userInDb = optUserInDb.get();
-
-        return this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId());
     }
 }
