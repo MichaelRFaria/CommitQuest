@@ -41,11 +41,15 @@ export default function Statistics({user}) {
     }
 
     return (
-        <div style={{width: '100%', height: 300, display: 'flex'}}>
-            <CommitsPerDayChart commitsPerDay={commitsPerDay}/>
-            <CommitsPerRepoChart commitsPerRepo={commitsPerRepo}/>
-            <PointsPerDayChart pointsPerDay={pointsPerDay}/>
-            <CodePerDayChart codePerDay={codePerDay}/>
+        <div>
+            <div style={{width: '100%', height: 250, display: 'flex'}}>
+                <CommitsPerDayChart commitsPerDay={commitsPerDay}/>
+                <CommitsPerRepoChart commitsPerRepo={commitsPerRepo}/>
+            </div>
+            <div style={{width: '100%', height: 250, display: 'flex'}}>
+                <PointsPerDayChart pointsPerDay={pointsPerDay}/>
+                <CodePerDayChart codePerDay={codePerDay}/>
+            </div>
         </div>
     )
 }
