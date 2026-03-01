@@ -4,6 +4,7 @@ import {getCurrentUser} from "../api/api";
 import UserProfile from "./UserProfile";
 import GameProfile from "./GameProfile";
 import Statistics from "./Statistics";
+import Options from "./Options";
 import "../styles/Dashboard.css";
 
 export default function Dashboard() {
@@ -34,6 +35,9 @@ export default function Dashboard() {
             </div>
             <div id="userProfile">
                 <UserProfile user={user}/>
+            </div>
+            <div id="options">
+                <Options user={user}/>
             </div>
             <div id="statistics">
                 <Statistics user={user}/>
