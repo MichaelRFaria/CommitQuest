@@ -1,11 +1,12 @@
 import "../styles/Options.css"
+import {syncGithubData} from "../api/api";
 
 export default function Options({user}) {
     return (
         <div id="optionsContainer">
             <div>
                 <h3>Statistics Options:</h3>
-                <button>Sync GitHub data</button>
+                <button onClick={syncGithubData}>Sync GitHub data</button>
                 <label>
                     <p>Statistics timeframe:</p>
                     <select>

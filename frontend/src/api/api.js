@@ -18,6 +18,10 @@ export async function getCodePerDay() {
     return await fetchUrl("/api/analytics/code-per-day");
 }
 
+export async function syncGithubData() {
+    await fetchUrl("/api/async/sync-github-data")
+}
+
 async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});
