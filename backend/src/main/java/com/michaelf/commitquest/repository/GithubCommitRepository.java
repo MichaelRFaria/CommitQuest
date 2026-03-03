@@ -18,18 +18,43 @@ import java.util.Optional;
 public interface GithubCommitRepository extends CrudRepository<GithubCommit, Long> {
     Optional<GithubCommit> findByGithubCommitId(String githubCommitId);
 
-    @NativeQuery("SELECT committed_at, COUNT(*) FROM commits WHERE user_id = ? GROUP BY committed_at ORDER BY committed_at")
-    List<CommitsPerDayObj> findGithubCommitByUserGroupByDay(Long user_id);
-
-    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
-    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepo(Long user_id);
-
-    @NativeQuery("SELECT committed_at, SUM(points_awarded) FROM commits WHERE user_id = ? GROUP BY committed_at ORDER BY committed_at")
-    List<PointsPerDayObj> findPointsAwardedByUserGroupByDay(Long user_id);
-
-    @NativeQuery("SELECT committed_at, SUM(additions), SUM(deletions) FROM commits WHERE user_id = ? GROUP BY committed_at ORDER BY committed_at")
-    List<CodePerDayObj> findAdditionsAndDeletionsAwardedByUserGroupByDay(Long user_id);
-
     // given a date and a user, finds the number of commits by that user on that day
     Integer countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate date, User user);
+
+    // can't pass timeframe as a parameter into query so this is the solution i guess
+    @NativeQuery("SELECT DATE_TRUNC('day', committed_at)::DATE as dates, COUNT(*) FROM commits WHERE user_id = ?1 GROUP BY dates ORDER BY dates")
+    List<CommitsPerDayObj> findGithubCommitByUserGroupByDay(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('week', committed_at)::DATE as dates, COUNT(*) FROM commits WHERE user_id = ?1 GROUP BY dates ORDER BY dates")
+    List<CommitsPerDayObj> findGithubCommitByUserGroupByWeek(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('month', committed_at)::DATE as dates, COUNT(*) FROM commits WHERE user_id = ?1 GROUP BY dates ORDER BY dates")
+    List<CommitsPerDayObj> findGithubCommitByUserGroupByMonth(Long user_id);
+
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) = DATE_TRUNC('day', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndDay(Long user_id);
+
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) = DATE_TRUNC('day', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndWeek(Long user_id);
+
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) = DATE_TRUNC('day', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndMonth(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('day', committed_at)::DATE as dates, SUM(points_awarded) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
+    List<PointsPerDayObj> findPointsAwardedByUserGroupByDay(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('week', committed_at)::DATE as dates, SUM(points_awarded) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
+    List<PointsPerDayObj> findPointsAwardedByUserGroupByWeek(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('month', committed_at)::DATE as dates, SUM(points_awarded) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
+    List<PointsPerDayObj> findPointsAwardedByUserGroupByMonth(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('day', committed_at)::DATE as dates, SUM(additions), SUM(deletions) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
+    List<CodePerDayObj> findAdditionsAndDeletionsAwardedByUserGroupByDay(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('week', committed_at)::DATE as dates, SUM(additions), SUM(deletions) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
+    List<CodePerDayObj> findAdditionsAndDeletionsAwardedByUserGroupByWeek(Long user_id);
+
+    @NativeQuery("SELECT DATE_TRUNC('month', committed_at)::DATE as dates, SUM(additions), SUM(deletions) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
+    List<CodePerDayObj> findAdditionsAndDeletionsAwardedByUserGroupByMonth(Long user_id);
 }

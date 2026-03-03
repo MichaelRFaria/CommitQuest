@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {getCurrentUser} from "../api/api";
+import {getCodePerDay, getCommitsPerDay, getCommitsPerRepo, getCurrentUser, getPointsPerDay} from "../api/api";
 import UserProfile from "./UserProfile";
 import GameProfile from "./GameProfile";
 import Statistics from "./Statistics";
@@ -12,6 +12,30 @@ export default function Dashboard() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const [commitsPerDay, setCommitsPerDay] = useState([]);
+    const [commitsPerRepo, setCommitsPerRepo] = useState([]);
+    const [pointsPerDay, setPointsPerDay] = useState([]);
+    const [codePerDay, setCodePerDay] = useState([]);
+
+    const getStatistics = (statsTimeframe) => {
+        getCommitsPerDay(statsTimeframe).then(commitsPerDay => {
+            setCommitsPerDay(commitsPerDay);
+            //console.log(commitsPerDay)
+        })
+        getCommitsPerRepo(statsTimeframe).then(commitsPerRepo => {
+            setCommitsPerRepo(commitsPerRepo);
+            //console.log(commitsPerRepo)
+        })
+        getPointsPerDay(statsTimeframe).then(pointsPerDay => {
+            setPointsPerDay(pointsPerDay);
+            //console.log(pointsPerDay)
+        })
+        getCodePerDay(statsTimeframe).then(codePerDay => {
+            setCodePerDay(codePerDay);
+            //console.log(codePerDay)
+        })
+    }
+
     useEffect(() => {
         getCurrentUser().then(user => {
             if (!user) {
@@ -19,6 +43,7 @@ export default function Dashboard() {
                 // todo add error message, need to login etc
             } else {
                 setUser(user);
+                getStatistics("daily");
                 setLoading(false);
             }
         })
@@ -37,10 +62,11 @@ export default function Dashboard() {
                 <UserProfile user={user}/>
             </div>
             <div id="options">
-                <Options user={user}/>
+                <Options user={user} getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
-                <Statistics user={user}/>
+                <Statistics user={user} commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo}
+                            pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>
             </div>
         </div>
     )

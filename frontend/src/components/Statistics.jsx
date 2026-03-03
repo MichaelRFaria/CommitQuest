@@ -7,33 +7,11 @@ import PointsPerDayChart from "./PointsPerDayChart";
 import CodePerDayChart from "./CodePerDayChart";
 
 // ReChart graphs should use inline styling to prevent issues rendering (DOM?)
-export default function Statistics({user}) {
-    const [commitsPerDay, setCommitsPerDay] = useState([]);
-    const [commitsPerRepo, setCommitsPerRepo] = useState([]);
-    const [pointsPerDay, setPointsPerDay] = useState([]);
-    const [codePerDay, setCodePerDay] = useState([]);
+export default function Statistics({user, commitsPerDay, commitsPerRepo, pointsPerDay, codePerDay}) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        getCommitsPerDay().then(commitsPerDay => {
-            setCommitsPerDay(commitsPerDay);
-            //console.log(commitsPerDay)
-        })
-        getCommitsPerRepo().then(commitsPerRepo => {
-            setCommitsPerRepo(commitsPerRepo);
-            //console.log(commitsPerRepo)
-        })
-        getPointsPerDay().then(pointsPerDay => {
-            setPointsPerDay(pointsPerDay);
-            //console.log(pointsPerDay)
-        })
-        getCodePerDay().then(codePerDay => {
-            setCodePerDay(codePerDay);
-            console.log(codePerDay)
-        })
-
         setLoading(false);
-
     }, []);
 
     if (loading) {

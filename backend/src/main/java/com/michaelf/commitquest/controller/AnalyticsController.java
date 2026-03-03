@@ -10,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -25,22 +26,22 @@ public class AnalyticsController {
     }
 
     @GetMapping("/commits-per-day")
-    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal) {
-        return analyticsService.getCommitsPerDay(principal);
+    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe) {
+        return analyticsService.getCommitsPerDay(principal, timeframe);
     }
 
     @GetMapping("/commits-per-repo")
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal) {
-        return analyticsService.getCommitsPerRepo(principal);
+    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe) {
+        return analyticsService.getCommitsPerRepo(principal, timeframe);
     }
 
     @GetMapping("/points-per-day")
-    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal) {
-        return analyticsService.getPointsPerDay(principal);
+    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe) {
+        return analyticsService.getPointsPerDay(principal, timeframe);
     }
 
     @GetMapping("/code-per-day")
-    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal) {
-        return analyticsService.getCodePerDay(principal);
+    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe) {
+        return analyticsService.getCodePerDay(principal, timeframe);
     }
 }

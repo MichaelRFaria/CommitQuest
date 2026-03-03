@@ -1,19 +1,29 @@
-import "../styles/Options.css"
+import {useEffect, useState} from "react";
 import {syncGithubData} from "../api/api";
+import "../styles/Options.css"
 
-export default function Options({user}) {
+export default function Options({user, getStatistics}) {
+    const [statsTimeframe, setStatsTimeframe] = useState("day");
+
+    const syncData = () => {
+        syncGithubData().then(r => getStatistics(statsTimeframe))
+    }
+
+    useEffect(() => {
+        getStatistics(statsTimeframe);
+    }, [statsTimeframe]);
+
     return (
         <div id="optionsContainer">
             <div>
                 <h3>Statistics Options:</h3>
-                <button onClick={syncGithubData}>Sync GitHub data</button>
+                <button onClick={syncData}>Sync GitHub data</button>
                 <label>
                     <p>Statistics timeframe:</p>
-                    <select>
+                    <select value={statsTimeframe} onChange={e => setStatsTimeframe(e.target.value)}>
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
                         <option value="monthly">Monthly</option>
-                        <option value="overall">Overall</option>
                     </select>
                 </label>
                 <label title="Scoring commits are commits made only after the date you registered with CommitQuest">

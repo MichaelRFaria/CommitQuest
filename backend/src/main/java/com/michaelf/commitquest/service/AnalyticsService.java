@@ -25,28 +25,59 @@ public class AnalyticsService {
         this.githubCommitRepository = githubCommitRepository;
     }
 
-    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal) {
+    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe) {
         User userInDb = getUser(principal);
 
-        return this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId());
+        return switch (timeframe) {
+            case "daily" -> this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId());
+            case "weekly" -> this.githubCommitRepository.findGithubCommitByUserGroupByWeek(userInDb.getId());
+            case "monthly" -> this.githubCommitRepository.findGithubCommitByUserGroupByMonth(userInDb.getId());
+            default ->
+                // temp
+                    this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId());
+        };
     }
 
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal) {
+    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, String timeframe) {
         User userInDb = getUser(principal);
 
-        return this.githubCommitRepository.findGithubCommitByUserGroupByRepo(userInDb.getId());
+        return switch (timeframe) {
+            case "daily" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId());
+            case "weekly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndWeek(userInDb.getId());
+            case "monthly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndMonth(userInDb.getId());
+            default ->
+                // temp
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId());
+        };
     }
 
-    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal) {
+    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe) {
         User userInDb = getUser(principal);
 
-        return this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId());
+        return switch (timeframe) {
+            case "daily" -> this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId());
+            case "weekly" -> this.githubCommitRepository.findPointsAwardedByUserGroupByWeek(userInDb.getId());
+            case "monthly" -> this.githubCommitRepository.findPointsAwardedByUserGroupByMonth(userInDb.getId());
+            default ->
+                // temp
+                    this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId());
+        };
     }
 
-    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal) {
+    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe) {
         User userInDb = getUser(principal);
 
-        return this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId());
+        return switch (timeframe) {
+            case "daily" ->
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId());
+            case "weekly" ->
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByWeek(userInDb.getId());
+            case "monthly" ->
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByMonth(userInDb.getId());
+            default ->
+                // temp
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId());
+        };
     }
 
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {
@@ -56,6 +87,5 @@ public class AnalyticsService {
 
         // todo error handling
         return optUserInDb.orElse(null);
-
     }
 }
