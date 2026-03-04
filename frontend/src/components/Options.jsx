@@ -4,14 +4,22 @@ import "../styles/Options.css"
 
 export default function Options({user, getStatistics}) {
     const [statsTimeframe, setStatsTimeframe] = useState("day");
+    const [statsOffset, setStatsOffset] = useState(0);
 
     const syncData = () => {
         syncGithubData().then(r => getStatistics(statsTimeframe))
     }
 
     useEffect(() => {
-        getStatistics(statsTimeframe);
+        setStatsOffset(0);
+        getStatistics(statsTimeframe, statsOffset);
     }, [statsTimeframe]);
+
+    useEffect(() => {
+        getStatistics(statsTimeframe, statsOffset);
+    }, [statsOffset]);
+
+
 
     return (
         <div id="optionsContainer">
@@ -25,6 +33,12 @@ export default function Options({user, getStatistics}) {
                         <option value="weekly">Weekly</option>
                         <option value="monthly">Monthly</option>
                     </select>
+                </label>
+                <label>
+                    <p>Timeframe offset:</p>
+                    <button onClick={() => setStatsOffset(prevState => prevState - 1)}>←</button>
+                    <button onClick={() => setStatsOffset(0)}>Reset</button>
+                    <button onClick={() => setStatsOffset(prevState => prevState + 1)}>→</button>
                 </label>
                 <label title="Scoring commits are commits made only after the date you registered with CommitQuest">
                     <p>Scoring commits only:</p>

@@ -17,20 +17,20 @@ export default function Dashboard() {
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
 
-    const getStatistics = (statsTimeframe) => {
-        getCommitsPerDay(statsTimeframe).then(commitsPerDay => {
+    const getStatistics = (statsTimeframe, statsOffset) => {
+        getCommitsPerDay(statsTimeframe, statsOffset).then(commitsPerDay => {
             setCommitsPerDay(commitsPerDay);
             //console.log(commitsPerDay)
         })
-        getCommitsPerRepo(statsTimeframe).then(commitsPerRepo => {
+        getCommitsPerRepo(statsTimeframe, statsOffset).then(commitsPerRepo => {
             setCommitsPerRepo(commitsPerRepo);
             //console.log(commitsPerRepo)
         })
-        getPointsPerDay(statsTimeframe).then(pointsPerDay => {
+        getPointsPerDay(statsTimeframe, statsOffset).then(pointsPerDay => {
             setPointsPerDay(pointsPerDay);
             //console.log(pointsPerDay)
         })
-        getCodePerDay(statsTimeframe).then(codePerDay => {
+        getCodePerDay(statsTimeframe, statsOffset).then(codePerDay => {
             setCodePerDay(codePerDay);
             //console.log(codePerDay)
         })
@@ -43,7 +43,7 @@ export default function Dashboard() {
                 // todo add error message, need to login etc
             } else {
                 setUser(user);
-                getStatistics("daily");
+                getStatistics("daily", 0);
                 setLoading(false);
             }
         })

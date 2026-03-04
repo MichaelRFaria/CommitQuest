@@ -2,20 +2,20 @@ export async function getCurrentUser() {
     return await fetchUrl("/api/users/me");
 }
 
-export async function getCommitsPerDay(statsTimeframe) {
-    return await fetchUrl(`/api/analytics/commits-per-day?timeframe=${statsTimeframe}`);
+export async function getCommitsPerDay(statsTimeframe, statsOffset) {
+    return await fetchUrl(`/api/analytics/commits-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
 }
 
-export async function getCommitsPerRepo(statsTimeframe) {
-    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}`);
+export async function getCommitsPerRepo(statsTimeframe, statsOffset) {
+    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}&offset=${statsOffset}`);
 }
 
-export async function getPointsPerDay(statsTimeframe) {
-    return await fetchUrl(`/api/analytics/points-per-day?timeframe=${statsTimeframe}`);
+export async function getPointsPerDay(statsTimeframe, statsOffset) {
+    return await fetchUrl(`/api/analytics/points-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
 }
 
-export async function getCodePerDay(statsTimeframe) {
-    return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}`);
+export async function getCodePerDay(statsTimeframe, statsOffset) {
+    return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
 }
 
 export async function syncGithubData() {
