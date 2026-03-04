@@ -46,6 +46,15 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('month', c.committed_at) = DATE_TRUNC('month', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
     List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndMonth(Long user_id);
 
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) BETWEEN (DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days')) AND (DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days')) AND c.user_id = ?1 GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndDaySummed(Long user_id, Integer offset);
+
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('week', c.committed_at) BETWEEN (DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '16 weeks' + (?2 * INTERVAL '16 weeks')) AND (DATE_TRUNC('week', CURRENT_DATE) + (?2 * INTERVAL '16 weeks')) AND c.user_id = ?1 GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndWeekSummed(Long user_id, Integer offset);
+
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('month', c.committed_at) BETWEEN (DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '12 months' + (?2 * INTERVAL '12 months')) AND (DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '12 months')) AND c.user_id = ?1 GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndMonthSummed(Long user_id, Integer offset);
+
     @NativeQuery("SELECT (days.day)::DATE, COALESCE(SUM(c.points_awarded), 0) FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days'), DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days'), INTERVAL '1 day') as days(day) LEFT JOIN commits c ON DATE_TRUNC('day', c.committed_at) = days.day AND user_id = ?1 GROUP BY days.day ORDER BY days.day")
     List<PointsPerDayObj> findPointsAwardedByUserGroupByDay(Long user_id, Integer offset);
 

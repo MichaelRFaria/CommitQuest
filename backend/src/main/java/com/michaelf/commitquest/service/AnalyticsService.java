@@ -38,7 +38,7 @@ public class AnalyticsService {
         };
     }
 
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset) {
+    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, String timeframe) {
         User userInDb = getUser(principal);
 
         return switch (timeframe) {
@@ -48,6 +48,19 @@ public class AnalyticsService {
             default ->
                 // temp
                     this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId());
+        };
+    }
+
+    public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset) {
+        User userInDb = getUser(principal);
+
+        return switch (timeframe) {
+            case "daily" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset);
+            case "weekly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndWeekSummed(userInDb.getId(), offset);
+            case "monthly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndMonthSummed(userInDb.getId(), offset);
+            default ->
+                // temp
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset);
         };
     }
 

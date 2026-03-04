@@ -1,6 +1,13 @@
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {getCodePerDay, getCommitsPerDay, getCommitsPerRepo, getCurrentUser, getPointsPerDay} from "../api/api";
+import {
+    getCodePerDay,
+    getCommitsPerDay,
+    getCommitsPerRepo,
+    getCommitsPerRepoSummed,
+    getCurrentUser,
+    getPointsPerDay
+} from "../api/api";
 import UserProfile from "./UserProfile";
 import GameProfile from "./GameProfile";
 import Statistics from "./Statistics";
@@ -14,6 +21,7 @@ export default function Dashboard() {
 
     const [commitsPerDay, setCommitsPerDay] = useState([]);
     const [commitsPerRepo, setCommitsPerRepo] = useState([]);
+    const [commitsPerRepoSummed, setCommitsPerRepoSummed] = useState([]);
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
 
@@ -25,6 +33,10 @@ export default function Dashboard() {
         getCommitsPerRepo(statsTimeframe, statsOffset).then(commitsPerRepo => {
             setCommitsPerRepo(commitsPerRepo);
             //console.log(commitsPerRepo)
+        })
+        getCommitsPerRepoSummed(statsTimeframe, statsOffset).then(commitsPerRepoSummed => {
+            setCommitsPerRepoSummed(commitsPerRepoSummed)
+            console.log(commitsPerRepoSummed)
         })
         getPointsPerDay(statsTimeframe, statsOffset).then(pointsPerDay => {
             setPointsPerDay(pointsPerDay);
@@ -65,7 +77,7 @@ export default function Dashboard() {
                 <Options user={user} getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
-                <Statistics user={user} commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo}
+                <Statistics user={user} commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo} commitsPerRepoSummed={commitsPerRepoSummed}
                             pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>
             </div>
         </div>

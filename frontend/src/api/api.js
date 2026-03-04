@@ -7,7 +7,11 @@ export async function getCommitsPerDay(statsTimeframe, statsOffset) {
 }
 
 export async function getCommitsPerRepo(statsTimeframe, statsOffset) {
-    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}&offset=${statsOffset}`);
+    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}`);
+}
+
+export async function getCommitsPerRepoSummed(statsTimeframe, statsOffset) {
+    return await fetchUrl(`/api/analytics/commits-per-repo-summed?timeframe=${statsTimeframe}&offset=${statsOffset}`);
 }
 
 export async function getPointsPerDay(statsTimeframe, statsOffset) {

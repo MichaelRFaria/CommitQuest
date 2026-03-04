@@ -31,8 +31,13 @@ public class AnalyticsController {
     }
 
     @GetMapping("/commits-per-repo")
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
-        return analyticsService.getCommitsPerRepo(principal, timeframe, offset);
+    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe) {
+        return analyticsService.getCommitsPerRepo(principal, timeframe);
+    }
+
+    @GetMapping("/commits-per-repo-summed")
+    public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
+        return analyticsService.getCommitsPerRepoSummed(principal, timeframe, offset);
     }
 
     @GetMapping("/points-per-day")
