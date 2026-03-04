@@ -3,7 +3,7 @@ import {syncGithubData} from "../api/api";
 import "../styles/Options.css"
 
 export default function Options({user, getStatistics}) {
-    const [statsTimeframe, setStatsTimeframe] = useState("day");
+    const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
 
     const syncData = () => {
