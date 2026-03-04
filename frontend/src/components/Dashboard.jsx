@@ -25,9 +25,17 @@ export default function Dashboard() {
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
 
+    const [timeframeStart, setTimeframeStart] = useState("");
+    const [timeframeEnd, setTimeframeEnd] = useState("");
+
     const getStatistics = (statsTimeframe, statsOffset) => {
         getCommitsPerDay(statsTimeframe, statsOffset).then(commitsPerDay => {
             setCommitsPerDay(commitsPerDay);
+
+            // we do this here as opposed to in Statistics.jsx, to ensure that commitsPerDay is not empty
+            // commitsPerDay is ordered so index 0, is the earliest date, and index length-1 is the latest date
+            setTimeframeStart(commitsPerDay[0].date);
+            setTimeframeEnd(commitsPerDay[commitsPerDay.length-1].date);
             //console.log(commitsPerDay)
         })
         getCommitsPerRepo(statsTimeframe, statsOffset).then(commitsPerRepo => {
@@ -77,7 +85,7 @@ export default function Dashboard() {
                 <Options user={user} getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
-                <Statistics user={user} commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo} commitsPerRepoSummed={commitsPerRepoSummed}
+                <Statistics user={user} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd} commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo} commitsPerRepoSummed={commitsPerRepoSummed}
                             pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>
             </div>
         </div>

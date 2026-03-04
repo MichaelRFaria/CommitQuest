@@ -6,10 +6,13 @@ import CommitsPerRepoChart from "./CommitsPerRepoChart";
 import PointsPerDayChart from "./PointsPerDayChart";
 import CodePerDayChart from "./CodePerDayChart";
 import CommitsPerRepoChartSummed from "./CommitsPerRepoChartSummed";
+import {convertDateToReadable} from "../utils/utilFuncs";
 
 // ReChart graphs should use inline styling to prevent issues rendering (DOM?)
 export default function Statistics({
                                        user,
+                                       timeframeStart,
+                                       timeframeEnd,
                                        commitsPerDay,
                                        commitsPerRepo,
                                        commitsPerRepoSummed,
@@ -28,9 +31,10 @@ export default function Statistics({
 
     return (
         <div>
+            <h3>Displaying statistics between {convertDateToReadable(timeframeStart)} and {convertDateToReadable(timeframeEnd)}</h3>
             <div style={{width: '100%', height: 250, display: 'flex'}}>
                 <div style={{width: '100%'}}>
-                <CommitsPerDayChart commitsPerDay={commitsPerDay}/>
+                    <CommitsPerDayChart commitsPerDay={commitsPerDay}/>
                 </div>
                 <div style={{width: '100%', display: 'flex'}}>
                     <CommitsPerRepoChart commitsPerRepo={commitsPerRepo}/>
