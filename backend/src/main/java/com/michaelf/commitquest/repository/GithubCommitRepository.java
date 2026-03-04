@@ -34,10 +34,10 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) = DATE_TRUNC('day', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
     List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndDay(Long user_id);
 
-    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) = DATE_TRUNC('day', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('week', c.committed_at) = DATE_TRUNC('week', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
     List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndWeek(Long user_id);
 
-    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) = DATE_TRUNC('day', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
+    @NativeQuery("SELECT r.github_repo_name, COUNT(*) FROM repos r, commits c WHERE r.id = c.github_repo_id AND DATE_TRUNC('month', c.committed_at) = DATE_TRUNC('month', CURRENT_DATE) AND c.user_id = ? GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
     List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndMonth(Long user_id);
 
     @NativeQuery("SELECT DATE_TRUNC('day', committed_at)::DATE as dates, SUM(points_awarded) FROM commits WHERE user_id = ? GROUP BY dates ORDER BY dates")
