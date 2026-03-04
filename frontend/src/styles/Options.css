@@ -3,6 +3,8 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+
+    height: 100%;
 }
 
 #optionsContainer div {
@@ -21,7 +23,7 @@
 }
 
 #optionsContainer > div > * {
-    margin: 1vw;
+    margin: 0.5vw;
 }
 
 #optionsContainer button {
@@ -36,6 +38,12 @@
     cursor: pointer;
 
     font-size: 1rem;
+}
+
+#optionsTimeControls > div {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5vw;
 }
 
 #optionsContainer > div > #logOutOption {

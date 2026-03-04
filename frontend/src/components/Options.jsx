@@ -20,7 +20,6 @@ export default function Options({user, getStatistics}) {
     }, [statsOffset]);
 
 
-
     return (
         <div id="optionsContainer">
             <div>
@@ -34,11 +33,13 @@ export default function Options({user, getStatistics}) {
                         <option value="monthly">Monthly</option>
                     </select>
                 </label>
-                <label>
+                <label id="optionsTimeControls">
                     <p>Timeframe offset:</p>
-                    <button onClick={() => setStatsOffset(prevState => prevState - 1)}>←</button>
-                    <button onClick={() => setStatsOffset(0)}>Reset</button>
-                    <button onClick={() => setStatsOffset(prevState => prevState + 1)}>→</button>
+                    <div>
+                        <button onClick={() => setStatsOffset(prevState => prevState - 1)}>←</button>
+                        <button onClick={() => setStatsOffset(0)}>Reset</button>
+                        <button onClick={() => setStatsOffset(prevState => prevState + 1)}>→</button>
+                    </div>
                 </label>
                 <label title="Scoring commits are commits made only after the date you registered with CommitQuest">
                     <p>Scoring commits only:</p>

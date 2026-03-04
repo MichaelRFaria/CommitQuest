@@ -31,9 +31,11 @@
 #dashboardContainer > #options {
     grid-column: 1 / 2;
     grid-row: 2 / -1;
+    height: 100%;
 }
 
 #dashboardContainer > #statistics {
     grid-column: 2 / -1;
     grid-row: 2 / -1;
+    height: 100%;
 }
