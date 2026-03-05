@@ -21,12 +21,21 @@ export default function Home() {
                 <p>Your journey to consistent coding starts here.</p>
             </div>
 
-            <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits, build streaks, and earn
+            <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits,
+                build streaks, and earn
                 points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
 
-            <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
-                <button><img src="/assets/github-logo.svg"/>Sign in with GitHub</button>
-            </a>
+            <div id="homeLinksContainer">
+                <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
+                    <button><img src="/assets/github-logo.svg"/>Sign in with GitHub</button>
+                </a>
+                <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-repo">
+                    <button><img src="/assets/github-logo.svg"/>Sign in with GitHub (grant access to private
+                        repositories)
+                    </button>
+                </a>
+                <a href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz" id="homeReviewAccessLink">Review and revoke GitHub app access</a>
+            </div>
         </div>
     )
 }
