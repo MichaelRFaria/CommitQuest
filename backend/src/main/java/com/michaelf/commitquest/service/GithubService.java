@@ -12,10 +12,7 @@ import com.michaelf.commitquest.util.GithubCommitDetailedJsonToObj;
 import com.michaelf.commitquest.util.GithubCommitJsonToObj;
 import com.michaelf.commitquest.util.GithubRepoJsonToObj;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
@@ -23,10 +20,13 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -70,8 +70,9 @@ public class GithubService {
         }
     }
 
-    // method to get all repos from the logged-in user
+    // method to get all repos from the logged-in user from GitHub
     public void processGithubRepositories(Authentication authentication) {
+        System.out.println("Starting processing of all repos");
         OAuth2AuthorizedClient client = getClient(authentication);
 
         String accessToken = client.getAccessToken().getTokenValue();
@@ -93,15 +94,25 @@ public class GithubService {
             url = extractNextURL(url, response.getHeaders()); // loop invariant - while there is a next page
 
             for (GithubRepoJsonToObj jsonRepo : repos) {
-                if (githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).isEmpty()) {
-                    GithubRepo repo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
-                    githubRepoRepository.save(repo);
+                System.out.println("processing repo called " + jsonRepo.getGithubRepoName());
+                Optional<GithubRepo> optRepo = githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId());
+                if (optRepo.isEmpty()) { // if repo does not exist, save repo
+                    GithubRepo newRepo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
+                    githubRepoRepository.save(newRepo);
+                } else if (!Objects.equals(githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).get().getGithubRepoName(), jsonRepo.getGithubRepoName())) { // otherwise, repo exists, but if the name is mismatched, rename the repo - prevents
+                    GithubRepo repoInDb = optRepo.get();
+                    System.out.println("renaming repo in db called " + repoInDb.getGithubRepoName() + " to " + jsonRepo.getGithubRepoName());
+                    repoInDb.setGithubRepoName(jsonRepo.getGithubRepoName());
+                    githubRepoRepository.save(repoInDb);
                 }
+
             }
         }
+        System.out.println("Finished processing of all repos");
     }
 
     // method that starts the process to retrieve all commits from all of a user's repos
+    // starts by getting all repos from the db
     public void processGithubCommits(Authentication authentication) {
         System.out.println("Starting processing of all commits");
         OAuth2AuthorizedClient client = getClient(authentication);
@@ -120,7 +131,7 @@ public class GithubService {
         System.out.println("Finished processing of all commits");
     }
 
-    // method to get SHA signatures from all commits in a given repo
+    // method to get SHA signatures from all commits in a given repo from GitHub
     private void processGithubCommitsInRepo(GithubRepo repo, User currentUser, String accessToken) {
         System.out.println("Starting processing of commits in " + repo.getGithubRepoName());
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits?per_page=100";
@@ -129,22 +140,29 @@ public class GithubService {
             headers.set("Authorization", "Bearer " + accessToken);
             HttpEntity<String> entity = new HttpEntity<>(headers);
 
-            ResponseEntity<List<GithubCommitJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
-            });
+            try {
+                ResponseEntity<List<GithubCommitJsonToObj>> response = restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<>() {
+                });
 
-            List<GithubCommitJsonToObj> commits = response.getBody();
+                List<GithubCommitJsonToObj> commits = response.getBody();
 
-            url = extractNextURL(url, response.getHeaders()); // loop invariant - while there is a next page
+                url = extractNextURL(url, response.getHeaders()); // loop invariant - while there is a next page
 
-            for (GithubCommitJsonToObj commit : commits) {
-                if (githubCommitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
-                    processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
+                for (GithubCommitJsonToObj commit : commits) {
+                    if (githubCommitRepository.findByGithubCommitId(commit.getShaValue()).isEmpty()) {
+                        processGithubCommitInRepo(commit.getShaValue(), repo, currentUser, accessToken);
+                    }
                 }
+            } catch (HttpClientErrorException.NotFound e) {
+                // repo has been deleted or is private, we just ignore
+                // if repo is deleted, it should stay in db for our stats, alternatively user can delete/reset account
+                System.out.println(repo.getGithubRepoName() + " has either been deleted or is a private repo");
+                return;
             }
         }
     }
 
-    // method that given a GitHub repo and commit will retrieve detailed commit information
+    // method that given a GitHub repo and commit will retrieve detailed commit information from GitHub
     private void processGithubCommitInRepo(String sha, GithubRepo repo, User currentUser, String accessToken) {
         System.out.println("Starting processing commit with sha :" + sha);
         String url = "https://api.github.com/repos/" + currentUser.getGithubUsername() + "/" + repo.getGithubRepoName() + "/commits/" + sha;
