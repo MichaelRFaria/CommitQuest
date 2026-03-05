@@ -1,10 +1,19 @@
 import {useEffect, useState} from "react";
-import {syncGithubData} from "../api/api";
+import {getScopes, syncGithubData} from "../api/api";
 import "../styles/Options.css"
 
 export default function Options({user, getStatistics}) {
     const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
+
+    const [privateRepoStatusGranted, setPrivateRepoStatusGranted] = useState(false);
+
+    useEffect(() => {
+        getScopes().then(r => {
+            console.log(r)
+            setPrivateRepoStatusGranted(r[0].includes("repo"));
+        })
+    }, []);
 
     const syncData = () => {
         syncGithubData().then(r => getStatistics(statsTimeframe))
@@ -25,6 +34,13 @@ export default function Options({user, getStatistics}) {
             <div>
                 <h3>Statistics Options:</h3>
                 <button onClick={syncData}>Sync GitHub data</button>
+                {(!privateRepoStatusGranted) ? (
+                    <a id="privateAccessGrantLink" style={{margin: '0'}} href="http://localhost:8080/oauth2/authorization/github-repo">
+                        <button>Grant private repo access</button>
+                    </a>
+                ) : (
+                    <p id="privateRepoAccessGrantedMessage">Private repo access granted</p>
+                )}
                 <label>
                     <p>Statistics timeframe:</p>
                     <select value={statsTimeframe} onChange={e => setStatsTimeframe(e.target.value)}>

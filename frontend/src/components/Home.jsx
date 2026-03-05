@@ -24,7 +24,7 @@ export default function Home() {
             <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits, build streaks, and earn
                 points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
 
-            <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github">
+            <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
                 <button><img src="/assets/github-logo.svg"/>Sign in with GitHub</button>
             </a>
         </div>

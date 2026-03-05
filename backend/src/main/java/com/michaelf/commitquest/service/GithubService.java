@@ -28,6 +28,7 @@ import org.springframework.web.client.RestTemplate;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 
 // spring boot service to handle all logic that utilises the OAuth token
@@ -71,7 +72,7 @@ public class GithubService {
 
     // method to get all repos from the logged-in user
     public void processGithubRepositories(Authentication authentication) {
-        OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient("github", authentication.getName());
+        OAuth2AuthorizedClient client = getClient(authentication);
 
         String accessToken = client.getAccessToken().getTokenValue();
 
@@ -103,7 +104,7 @@ public class GithubService {
     // method that starts the process to retrieve all commits from all of a user's repos
     public void processGithubCommits(Authentication authentication) {
         System.out.println("Starting processing of all commits");
-        OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient("github", authentication.getName());
+        OAuth2AuthorizedClient client = getClient(authentication);
         String accessToken = client.getAccessToken().getTokenValue();
 
         OAuth2User principal = ((OAuth2AuthenticationToken) authentication).getPrincipal();
@@ -195,5 +196,25 @@ public class GithubService {
             }
         }
         return url;
+    }
+
+    public String[] getScopes(Authentication authentication) {
+        OAuth2AuthorizedClient client = getClient(authentication);
+
+        return client.getAccessToken().getScopes().toArray(new String[0]);
+    }
+
+    // helper method to get the OAuth2 client
+    // we try to load the client via our private repo scope client registration, if it is null then the user has not given these positions,
+    // so we return the client via the basic scope client registration
+    // (you may be able to define your own OAuth client classes but this is simpler)
+    public OAuth2AuthorizedClient getClient(Authentication authentication) {
+        OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient("github-repo", authentication.getName());
+
+        if (client != null) {
+            return client;
+        } else {
+            return oAuth2AuthorizedClientService.loadAuthorizedClient("github-basic", authentication.getName());
+        }
     }
 }

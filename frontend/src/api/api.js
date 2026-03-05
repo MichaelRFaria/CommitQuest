@@ -26,6 +26,10 @@ export async function syncGithubData() {
     return await fetchUrl("/api/sync/sync-github-data")
 }
 
+export async function getScopes() {
+    return await fetchUrl("/api/scopes/get-scope")
+}
+
 async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});

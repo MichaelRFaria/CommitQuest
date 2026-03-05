@@ -40,6 +40,24 @@
     font-size: 1rem;
 }
 
+#privateAccessGrantLink {
+    margin: 0;
+}
+
+#privateRepoAccessGrantedMessage {
+    background-color: #262c36;
+    color: #238636;
+
+    border-radius: 0.5vw;
+    border: 0;
+
+    width: 80%;
+
+    cursor: not-allowed;
+
+    font-size: 1rem;
+}
+
 #optionsTimeControls > div {
     display: flex;
     flex-direction: row;
