@@ -1,5 +1,5 @@
-import "../styles/UserProfile.css";
-import {convertDateToReadable} from "../utils/utilFuncs";
+import "../../styles/UserProfile.css";
+import {convertDateToReadable} from "../../utils/utilFuncs";
 
 export default function UserProfile({user}) {
     return (

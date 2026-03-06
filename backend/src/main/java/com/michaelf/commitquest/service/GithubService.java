@@ -8,9 +8,9 @@ import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.GithubRepoRepository;
 import com.michaelf.commitquest.repository.StreakRepository;
 import com.michaelf.commitquest.repository.UserRepository;
-import com.michaelf.commitquest.util.GithubCommitDetailedJsonToObj;
-import com.michaelf.commitquest.util.GithubCommitJsonToObj;
-import com.michaelf.commitquest.util.GithubRepoJsonToObj;
+import com.michaelf.commitquest.dto.GithubCommitDetailedJsonToObj;
+import com.michaelf.commitquest.dto.GithubCommitJsonToObj;
+import com.michaelf.commitquest.dto.GithubRepoJsonToObj;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
@@ -21,14 +21,12 @@ import org.springframework.security.oauth2.client.authentication.OAuth2Authentic
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
 
 // spring boot service to handle all logic that utilises the OAuth token

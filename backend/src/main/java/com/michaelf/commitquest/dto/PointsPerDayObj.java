@@ -1,4 +1,4 @@
-package com.michaelf.commitquest.util;
+package com.michaelf.commitquest.dto;
 
 import java.time.LocalDate;
 

@@ -2,12 +2,11 @@ package com.michaelf.commitquest.repository;
 
 import com.michaelf.commitquest.entity.GithubCommit;
 import com.michaelf.commitquest.entity.User;
-import com.michaelf.commitquest.util.CodePerDayObj;
-import com.michaelf.commitquest.util.CommitsPerDayObj;
-import com.michaelf.commitquest.util.CommitsPerRepoObj;
-import com.michaelf.commitquest.util.PointsPerDayObj;
+import com.michaelf.commitquest.dto.CodePerDayObj;
+import com.michaelf.commitquest.dto.CommitsPerDayObj;
+import com.michaelf.commitquest.dto.CommitsPerRepoObj;
+import com.michaelf.commitquest.dto.PointsPerDayObj;
 import org.springframework.data.jpa.repository.NativeQuery;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
 import java.time.LocalDate;

@@ -1,4 +1,4 @@
-package com.michaelf.commitquest.util;
+package com.michaelf.commitquest.dto;
 
 public class CommitsPerRepoObj {
     private String repo;

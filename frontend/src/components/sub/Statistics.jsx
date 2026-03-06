@@ -1,12 +1,12 @@
-import "../styles/UserProfile.css";
+import "../../styles/UserProfile.css";
 import {useEffect, useState} from "react";
-import {getCodePerDay, getCommitsPerDay, getCommitsPerRepo, getPointsPerDay} from "../api/api";
-import CommitsPerDayChart from "./CommitsPerDayChart";
-import CommitsPerRepoChart from "./CommitsPerRepoChart";
-import PointsPerDayChart from "./PointsPerDayChart";
-import CodePerDayChart from "./CodePerDayChart";
-import CommitsPerRepoChartSummed from "./CommitsPerRepoChartSummed";
-import {convertDateToReadable} from "../utils/utilFuncs";
+import {getCodePerDay, getCommitsPerDay, getCommitsPerRepo, getPointsPerDay} from "../../api/api";
+import CommitsPerDayChart from "../charts/CommitsPerDayChart";
+import CommitsPerRepoChart from "../charts/CommitsPerRepoChart";
+import PointsPerDayChart from "../charts/PointsPerDayChart";
+import CodePerDayChart from "../charts/CodePerDayChart";
+import CommitsPerRepoChartSummed from "../charts/CommitsPerRepoChartSummed";
+import {convertDateToReadable} from "../../utils/utilFuncs";
 
 // ReChart graphs should use inline styling to prevent issues rendering (DOM?)
 export default function Statistics({

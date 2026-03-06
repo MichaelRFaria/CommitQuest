@@ -1,4 +1,4 @@
-package com.michaelf.commitquest.util;
+package com.michaelf.commitquest.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

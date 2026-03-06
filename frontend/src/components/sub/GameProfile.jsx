@@ -1,10 +1,10 @@
-import "../styles/GameProfile.css";
+import "../../styles/GameProfile.css";
 import {
     calculatePlayerLevel,
     calculatePlayerPointsThisLevel,
     calculatePlayerPointsToLevelUp,
     calculateProgressBarPercentage
-} from "../utils/utilFuncs";
+} from "../../utils/utilFuncs";
 
 export default function GameProfile({user}) {
     return (

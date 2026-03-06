@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
-import {getScopes, syncGithubData} from "../api/api";
-import "../styles/Options.css"
+import {getScopes, syncGithubData} from "../../api/api";
+import "../../styles/Options.css"
 
 export default function Options({user, getStatistics}) {
     const [statsTimeframe, setStatsTimeframe] = useState("daily");

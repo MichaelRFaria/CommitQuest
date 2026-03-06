@@ -7,12 +7,12 @@ import {
     getCommitsPerRepoSummed,
     getCurrentUser,
     getPointsPerDay
-} from "../api/api";
-import UserProfile from "./UserProfile";
-import GameProfile from "./GameProfile";
-import Statistics from "./Statistics";
-import Options from "./Options";
-import "../styles/Dashboard.css";
+} from "../../api/api";
+import UserProfile from "../sub/UserProfile";
+import GameProfile from "../sub/GameProfile";
+import Statistics from "../sub/Statistics";
+import Options from "../sub/Options";
+import "../../styles/Dashboard.css";
 
 export default function Dashboard() {
     const navigate = useNavigate();

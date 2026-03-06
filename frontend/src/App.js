@@ -1,7 +1,7 @@
 import React from "react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import Dashboard from "./components/Dashboard";
-import Home from "./components/Home";
+import Dashboard from "./components/main/Dashboard";
+import Home from "./components/main/Home";
 import './styles/App.css';
 
 function App() {
