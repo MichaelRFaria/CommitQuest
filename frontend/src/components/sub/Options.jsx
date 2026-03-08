@@ -16,7 +16,7 @@ export default function Options({user, getStatistics}) {
     }, []);
 
     const syncData = () => {
-        syncGithubData().then(r => getStatistics(statsTimeframe))
+        syncGithubData().then(r => getStatistics(statsTimeframe, statsOffset))
     }
 
     useEffect(() => {
