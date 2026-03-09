@@ -1,0 +1,61 @@
+/* for when the notification is not on screen */
+#notification {
+    position: fixed;
+    top: 4%;
+    right: 2%;
+
+    color: #ffffff;
+
+    padding: 1vw;
+    border: 1px solid #353c44;
+    border-radius: 1vw;
+
+    opacity: 0;
+    background-color: #0d1117;
+
+    transform: translateX(30vw);
+    transition: opacity 0.5s, transform 0.5s;
+
+    font-weight: bold;
+}
+
+/* for when the notification is on screen */
+#notification.visible {
+    transform: translateX(0);
+    opacity: 1;
+
+    cursor: pointer;
+}
+
+#notification > p {
+    margin-bottom: 0;
+}
+
+/* chrome notification foreground */
+#notificationProgressBar::-webkit-progress-value {
+    background-color: #238636 !important;
+}
+
+/* chrome notification background */
+#notificationProgressBar::-webkit-progress-bar {
+    background-color: #262c36;
+    max-height: 1vh;
+    border-radius: 1vw;
+}
+
+/* firefox notification foreground */
+#notificationProgressBar::-moz-progress-bar {
+    background-color: #238636 !important;
+}
+
+/* firefox notification background */
+#notificationProgressBar  {
+    background-color: #262c36;
+    height: 0.8rem;
+    border-radius: 1vw;
+}
+
+/* IE notification foreground */
+#notificationProgressBar  {
+    color: #238636;
+}
