@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {getScopes, syncGithubData} from "../../api/api";
+import Notification from "./Notification";
 import "../../styles/Options.css"
 
 export default function Options({user, getStatistics}) {
@@ -8,16 +9,37 @@ export default function Options({user, getStatistics}) {
 
     const [privateRepoStatusGranted, setPrivateRepoStatusGranted] = useState(false);
 
+    const [notificationMessage, setNotificationMessage] = useState("");
+    const [notificationVisibility, setNotificationVisibility] = useState(false);
+    const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
+    const [notificationTimer, setNotificationTimer] = useState(0);
+
+    const displayNotification = (message, renderProgress, time) => {
+        setNotificationMessage(message);
+        setNotificationProgressIsRendered(renderProgress);
+        setNotificationTimer(time);
+        setNotificationVisibility(true);
+        setTimeout(() => {
+            setNotificationVisibility(false);
+        }, time);
+    }
+
+    const syncData = () => {
+        setNotificationVisibility(true);
+        setNotificationProgressIsRendered(false);
+        setNotificationMessage("Syncing data...")
+        syncGithubData().then(async r => {
+            await getStatistics(statsTimeframe, statsOffset)
+            displayNotification("Syncing complete!", true, 3000);
+        })
+    }
+
     useEffect(() => {
         getScopes().then(r => {
             console.log(r)
             setPrivateRepoStatusGranted(r[0].includes("repo"));
         })
     }, []);
-
-    const syncData = () => {
-        syncGithubData().then(r => getStatistics(statsTimeframe, statsOffset))
-    }
 
     useEffect(() => {
         setStatsOffset(0);
@@ -35,7 +57,8 @@ export default function Options({user, getStatistics}) {
                 <h3>Statistics Options:</h3>
                 <button onClick={syncData}>Sync GitHub data</button>
                 {(!privateRepoStatusGranted) ? (
-                    <a id="privateAccessGrantLink" style={{margin: '0'}} href="http://localhost:8080/oauth2/authorization/github-repo">
+                    <a id="privateAccessGrantLink" style={{margin: '0'}}
+                       href="http://localhost:8080/oauth2/authorization/github-repo">
                         <button>Grant private repo access</button>
                     </a>
                 ) : (
@@ -67,6 +90,8 @@ export default function Options({user, getStatistics}) {
                 <button>Log Out</button>
                 <button id="logOutOption">Delete Account</button>
             </div>
+            <Notification message={notificationMessage} isVisible={notificationVisibility} progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
+                          onClick={() => setNotificationVisibility(false)}/>
         </div>
     )
 }
