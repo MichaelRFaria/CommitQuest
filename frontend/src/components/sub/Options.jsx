@@ -88,7 +88,8 @@ export default function Options({user, getStatistics}) {
             <div>
                 <h3>Account Options:</h3>
                 <button>Log Out</button>
-                <button id="logOutOption">Delete Account</button>
+                <button id="deleteAndResetAccountOption">Reset Account</button>
+                <button id="deleteAndResetAccountOption">Delete Account</button>
             </div>
             <Notification message={notificationMessage} isVisible={notificationVisibility} progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
                           onClick={() => setNotificationVisibility(false)}/>
