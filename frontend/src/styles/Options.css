@@ -7,7 +7,7 @@
     height: 100%;
 }
 
-#optionsContainer div {
+#optionsContainer > div {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -26,7 +26,22 @@
     margin: 0.5vw;
 }
 
-#optionsContainer button {
+/* classes would be better for buttons */
+#optionsContainer > div > button {
+    background-color: #262c36;
+    color: white;
+
+    border-radius: 0.5vw;
+    border: 0;
+
+    width: 80%;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+}
+
+#optionsTimeControls > div > button {
     background-color: #262c36;
     color: white;
 

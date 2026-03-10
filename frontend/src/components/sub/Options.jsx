@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import {getScopes, syncGithubData} from "../../api/api";
 import Notification from "./Notification";
+import Alert from "./Alert";
 import "../../styles/Options.css"
 
 export default function Options({user, getStatistics}) {
@@ -14,6 +15,12 @@ export default function Options({user, getStatistics}) {
     const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
     const [notificationTimer, setNotificationTimer] = useState(0);
 
+    const [alertMessage, setAlertMessage] = useState("");
+    const [alertVisibility, setAlertVisibility] = useState(false);
+    const [alertAction1, setAlertAction1] = useState();
+    const [alertAction2, setAlertAction2] = useState();
+
+
     const displayNotification = (message, renderProgress, time) => {
         setNotificationMessage(message);
         setNotificationProgressIsRendered(renderProgress);
@@ -24,6 +31,13 @@ export default function Options({user, getStatistics}) {
         }, time);
     }
 
+    const displayAlert = (message, action1, action2) => {
+        setAlertMessage(message);
+        setAlertAction1(() => action1);
+        setAlertAction2(() => action2);
+        setAlertVisibility(true);
+    }
+
     const syncData = () => {
         setNotificationVisibility(true);
         setNotificationProgressIsRendered(false);
@@ -32,6 +46,18 @@ export default function Options({user, getStatistics}) {
             await getStatistics(statsTimeframe, statsOffset)
             displayNotification("Syncing complete!", true, 3000);
         })
+    }
+
+    // helper method as parameters are lengthy
+    const grantPrivateRepoAccess = () => {
+        const message = "Warning: CommitQuest will request \"repo\" scope on your account, this is required in order for CommitQuest to read commits made in your private repositories. " +
+            "CommitQuest will only use this permission to store information about commits (commit date, lines of code added/removed, repository ID, etc). " +
+            "CommitQuest will not utilise any additional privileges, however you should know that this scope, does provide FULL access (read and write) to all of your repositories. " +
+            "If you are not comfortable with this, please do not continue with granting CommitQuest this permission.";
+        const getGitHubPermissions = () => {
+            window.location.href = "http://localhost:8080/oauth2/authorization/github-repo"
+        }
+        displayAlert(message, getGitHubPermissions, () => setAlertVisibility(false));
     }
 
     useEffect(() => {
@@ -57,10 +83,7 @@ export default function Options({user, getStatistics}) {
                 <h3>Statistics Options:</h3>
                 <button onClick={syncData}>Sync GitHub data</button>
                 {(!privateRepoStatusGranted) ? (
-                    <a id="privateAccessGrantLink" style={{margin: '0'}}
-                       href="http://localhost:8080/oauth2/authorization/github-repo">
-                        <button>Grant private repo access</button>
-                    </a>
+                    <button onClick={grantPrivateRepoAccess}>Grant private repo access</button>
                 ) : (
                     <p id="privateRepoAccessGrantedMessage">Private repo access granted</p>
                 )}
@@ -91,8 +114,13 @@ export default function Options({user, getStatistics}) {
                 <button id="deleteAndResetAccountOption">Reset Account</button>
                 <button id="deleteAndResetAccountOption">Delete Account</button>
             </div>
-            <Notification message={notificationMessage} isVisible={notificationVisibility} progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
+
+            <Notification message={notificationMessage} isVisible={notificationVisibility}
+                          progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
                           onClick={() => setNotificationVisibility(false)}/>
+
+            <Alert message={alertMessage} isVisible={alertVisibility} action1={alertAction1}
+                   action2={alertAction2} onClick={() => setAlertVisibility(false)}/>
         </div>
     )
 }
