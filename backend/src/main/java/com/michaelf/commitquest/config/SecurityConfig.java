@@ -20,7 +20,10 @@ public class SecurityConfig {
                         (auth -> auth.requestMatchers("/api/**").permitAll()
                                 .anyRequest().authenticated()) // protect endpoints from unauthenticated users
                 .oauth2Login
-                        (oauth -> oauth.successHandler(successHandler)); // on successful OAuth authentication, execute custom success handler
+                        (oauth -> oauth.successHandler(successHandler)) // on successful OAuth authentication, execute custom success handler
+                .logout((logout) -> logout.logoutUrl("/logout")
+                        .logoutSuccessUrl("http://localhost:3000")
+                        .deleteCookies("JSESSIONID"));
         return http.build();
     }
 }

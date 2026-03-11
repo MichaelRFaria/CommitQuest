@@ -1,10 +1,13 @@
 import {useEffect, useState} from "react";
-import {getScopes, syncGithubData} from "../../api/api";
+import {getScopes, syncGithubData, logout} from "../../api/api";
 import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
+import {useNavigate} from "react-router-dom";
 
 export default function Options({user, getStatistics}) {
+    const navigate = useNavigate();
+
     const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
 
@@ -110,7 +113,7 @@ export default function Options({user, getStatistics}) {
             </div>
             <div>
                 <h3>Account Options:</h3>
-                <button>Log Out</button>
+                <button onClick={() => window.location.href = "http://localhost:8080/logout"}>Log Out</button>
                 <button id="deleteAndResetAccountOption">Reset Account</button>
                 <button id="deleteAndResetAccountOption">Delete Account</button>
             </div>
