@@ -39,6 +39,10 @@ public class UserController {
 
     @GetMapping("/me")
     public ResponseEntity<User> getCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
+        if (principal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
         String githubId = principal.getAttribute("id").toString();
         Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
 
