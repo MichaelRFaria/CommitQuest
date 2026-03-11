@@ -26,8 +26,7 @@ export function convertDateToReadable(date) {
 export function calculatePlayerLevel(points) {
     const tuningConstant = 100;
 
-    // ceiling the level (as opposed to flooring it), so that the user starts as level 1
-    return Math.ceil(Math.sqrt(points/tuningConstant))
+    return Math.max(1, Math.ceil(Math.sqrt(points/tuningConstant))); // max needed as with zero points, you would be level 0 (also leads to calculatePlayerPointsThisLevel giving a negative integer)
 }
 
 // function to calculate how many points are needed for a given level
