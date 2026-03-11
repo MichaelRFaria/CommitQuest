@@ -17,6 +17,9 @@
     transition: opacity 0.5s, transform 0.5s;
 
     font-weight: bold;
+
+    /* recharts chart render over alert, z-index is not good but okay for now */
+    z-index: 2;
 }
 
 /* for when the notification is on screen */
