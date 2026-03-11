@@ -30,6 +30,10 @@ export async function getScopes() {
     return await fetchUrl("/api/scopes/get-scope")
 }
 
+export async function resetAccount() {
+    return await fetchUrl("/api/users/reset/me")
+}
+
 async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});

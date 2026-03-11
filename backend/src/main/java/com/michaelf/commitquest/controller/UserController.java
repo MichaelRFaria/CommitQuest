@@ -1,6 +1,8 @@
 package com.michaelf.commitquest.controller;
 
 import com.michaelf.commitquest.entity.User;
+import com.michaelf.commitquest.repository.GithubCommitRepository;
+import com.michaelf.commitquest.repository.GithubRepoRepository;
 import com.michaelf.commitquest.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +18,13 @@ import java.util.Optional;
 public class UserController {
 
     private final UserRepository userRepository;
+    private final GithubRepoRepository githubRepoRepository;
+    private final GithubCommitRepository githubCommitRepository;
 
-    public UserController(UserRepository userRepository) {
+    public UserController(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository) {
         this.userRepository = userRepository;
+        this.githubRepoRepository = githubRepoRepository;
+        this.githubCommitRepository = githubCommitRepository;
     }
 
     @GetMapping
@@ -53,6 +59,29 @@ public class UserController {
         }
     }
 
+    @GetMapping("/reset/me")
+    public ResponseEntity<String> resetCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
+        if (principal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        String githubId = principal.getAttribute("id").toString();
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
+
+        if (optUserInDb.isPresent()) {
+            User user = optUserInDb.get();
+            user.setTotalPoints(0);
+            user.getStreak().setLongestStreak(0);
+            user.getStreak().resetCurrentStreak();
+            githubRepoRepository.deleteAllByUserId(user.getId());
+            userRepository.save(user);
+
+            return ResponseEntity.ok().build();
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
+        }
+    }
+
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
         // No conditional as failing to save causes a runtime exception, which Spring catches and handles (throws HTTP 500 code).
@@ -74,7 +103,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
         if (this.userRepository.existsById(id)) {
             this.userRepository.deleteById(id);
             return ResponseEntity.ok().build();

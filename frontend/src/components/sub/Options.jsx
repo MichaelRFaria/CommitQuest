@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {getScopes, syncGithubData, logout} from "../../api/api";
+import {getScopes, syncGithubData, resetAccount} from "../../api/api";
 import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
@@ -63,6 +63,24 @@ export default function Options({user, getStatistics}) {
         displayAlert(message, getGitHubPermissions, () => setAlertVisibility(false));
     }
 
+    const startResettingAccount = () => {
+        const message = "This option will delete all information stored on CommitQuest's database about your repositories and commits. " +
+            "Additionally, your score and streak will be reset. " +
+            "This option will not delete your account. " +
+            "This option should be used in order to fix any discrepancies in CommitQuest's data about your GitHub activity. " +
+            "Your account must be re-synced before your activity is shown again. " +
+            "Additionally, your points per commit, and by extension your total points, may be slightly lower as re-syncing your account will not take into account your past streaks."
+        const callResetAccount = async () => {
+            setNotificationVisibility(true);
+            setNotificationProgressIsRendered(false);
+            setNotificationMessage("Resetting account...")
+            setAlertVisibility(false);
+            await resetAccount(); // add alt message based on result
+            displayNotification("Account reset complete!", true, 3000);
+        }
+        displayAlert(message, callResetAccount, () => setAlertVisibility(false));
+    }
+
     useEffect(() => {
         getScopes().then(r => {
             console.log(r)
@@ -114,7 +132,7 @@ export default function Options({user, getStatistics}) {
             <div>
                 <h3>Account Options:</h3>
                 <button onClick={() => window.location.href = "http://localhost:8080/logout"}>Log Out</button>
-                <button id="deleteAndResetAccountOption">Reset Account</button>
+                <button id="deleteAndResetAccountOption" onClick={startResettingAccount}>Reset Account</button>
                 <button id="deleteAndResetAccountOption">Delete Account</button>
             </div>
 

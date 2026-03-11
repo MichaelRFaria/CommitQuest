@@ -28,7 +28,8 @@ public class GithubRepo {
 
     private LocalDate createdAt;
 
-    @OneToMany(mappedBy = "repo")
+    // orphanRemoval attribute instead of cascade? (or combined)
+    @OneToMany(mappedBy = "repo", cascade = CascadeType.REMOVE) // cascade used to delete all commits related to a repo, when a repo is deleted (prevents foreign key constraint error)
     private List<GithubCommit> commits;
 
     // Hibernate no-args constructor requirement
