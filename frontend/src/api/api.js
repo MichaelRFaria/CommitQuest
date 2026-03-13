@@ -22,6 +22,10 @@ export async function getCodePerDay(statsTimeframe, statsOffset) {
     return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
 }
 
+export async function getLastCommitDate() {
+    return await fetchUrl(`/api/analytics/last-commit-date`);
+}
+
 export async function syncGithubData() {
     return await fetchUrl("/api/sync/sync-github-data")
 }

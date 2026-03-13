@@ -5,7 +5,7 @@ import {
     getCommitsPerDay,
     getCommitsPerRepo,
     getCommitsPerRepoSummed,
-    getCurrentUser,
+    getCurrentUser, getLastCommitDate,
     getPointsPerDay
 } from "../../api/api";
 import UserProfile from "../sub/UserProfile";
@@ -13,6 +13,7 @@ import GameProfile from "../sub/GameProfile";
 import Statistics from "../sub/Statistics";
 import Options from "../sub/Options";
 import "../../styles/Dashboard.css";
+import Streak from "../sub/Streak";
 
 export default function Dashboard() {
     const navigate = useNavigate();
@@ -25,6 +26,8 @@ export default function Dashboard() {
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
 
+    const [lastCommitDate, setLastCommitDate] = useState("");
+
     const [timeframeStart, setTimeframeStart] = useState("");
     const [timeframeEnd, setTimeframeEnd] = useState("");
 
@@ -35,7 +38,7 @@ export default function Dashboard() {
             // we do this here as opposed to in Statistics.jsx, to ensure that commitsPerDay is not empty
             // commitsPerDay is ordered so index 0, is the earliest date, and index length-1 is the latest date
             setTimeframeStart(commitsPerDay[0].date);
-            setTimeframeEnd(commitsPerDay[commitsPerDay.length-1].date);
+            setTimeframeEnd(commitsPerDay[commitsPerDay.length - 1].date);
             //console.log(commitsPerDay)
         })
         getCommitsPerRepo(statsTimeframe, statsOffset).then(commitsPerRepo => {
@@ -53,6 +56,9 @@ export default function Dashboard() {
         getCodePerDay(statsTimeframe, statsOffset).then(codePerDay => {
             setCodePerDay(codePerDay);
             //console.log(codePerDay)
+        })
+        getLastCommitDate().then(lastCommitDate => {
+            setLastCommitDate(lastCommitDate)
         })
     }
 
@@ -75,6 +81,9 @@ export default function Dashboard() {
 
     return (
         <div id="dashboardContainer">
+            <div id="userStreak">
+                <Streak user={user} lastCommitDate={lastCommitDate}/>
+            </div>
             <div id="gameProfile">
                 <GameProfile user={user}/>
             </div>
@@ -85,7 +94,9 @@ export default function Dashboard() {
                 <Options user={user} getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
-                <Statistics user={user} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd} commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo} commitsPerRepoSummed={commitsPerRepoSummed}
+                <Statistics user={user} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}
+                            commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo}
+                            commitsPerRepoSummed={commitsPerRepoSummed}
                             pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>
             </div>
         </div>

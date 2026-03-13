@@ -5,8 +5,13 @@ import {
     calculatePlayerPointsToLevelUp,
     calculateProgressBarPercentage
 } from "../../utils/utilFuncs";
+import {useEffect} from "react";
 
 export default function GameProfile({user}) {
+    useEffect(() => {
+        console.log(user);
+    }, []);
+
     return (
         <>
             <div id="gameProfileContainer">

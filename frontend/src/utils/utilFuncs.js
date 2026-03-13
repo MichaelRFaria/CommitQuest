@@ -20,6 +20,34 @@ export function convertDateToReadable(date) {
     return `${d} ${monthNumToWord[m]}, ${y}`;
 }
 
+function getCurrentDate() {
+    const date = new Date().toLocaleDateString().replaceAll("/", "-");
+    //console.log(date);
+    const [d, m, y] = date.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd so it is the same format as Java LocalDate type, which the DB uses
+    //console.log(y.concat(m,d))
+    return `${y}-${m}-${d}`;
+}
+
+export function getCurrentDateReadable() {
+    return convertDateToReadable(getCurrentDate());
+}
+
+export function getStreakStartDate(currStreakDate, streakLength) {
+    const [y, m, d] = currStreakDate.split('-'); // yyyy-mm-dd
+    const jsDate = new Date(y, m - 1, d); // month is zero-indexed
+    //console.log(jsDate)
+    console.log(new Date(jsDate.setDate(jsDate.getDate() - streakLength + 1)))
+    return new Date(jsDate.setDate(jsDate.getDate() - streakLength + 1));
+}
+
+export function getStreakStartDateReadable(currStreakDate, streakLength) {
+    const date = getStreakStartDate(currStreakDate, streakLength);
+    const stringDate = date.toLocaleDateString().replaceAll("/", "-");
+    const [d, m, y] = stringDate.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd so it is the same format as Java LocalDate type, which the DB uses
+    const rearragnedDate =  `${y}-${m}-${d}`;
+    return convertDateToReadable(rearragnedDate);
+}
+
 // level = ceil(sqrt(totalPoints / k)) where k is tuning constant
 
 // function to calculate the player's level given their total points

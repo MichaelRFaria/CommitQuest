@@ -11,6 +11,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -91,6 +92,12 @@ public class AnalyticsService {
                 // temp
                     this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId(), offset);
         };
+    }
+
+    public LocalDate getLastCommitDate(@AuthenticationPrincipal OAuth2User principal) {
+        User userInDb = getUser(principal);
+
+        return this.githubCommitRepository.findLastGithubCommitByUser(userInDb.getId());
     }
 
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {

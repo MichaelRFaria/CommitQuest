@@ -4,6 +4,8 @@
     align-items: center;
     flex-direction: column;
     overflow: hidden;
+
+    height: 100%;
 }
 
 #userProfileContainer > * {

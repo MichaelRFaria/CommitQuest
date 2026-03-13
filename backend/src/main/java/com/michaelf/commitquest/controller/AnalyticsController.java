@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -47,5 +48,10 @@ public class AnalyticsController {
     @GetMapping("/code-per-day")
     public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
         return analyticsService.getCodePerDay(principal, timeframe, offset);
+    }
+
+    @GetMapping("/last-commit-date")
+    public LocalDate getLastCommitDate(@AuthenticationPrincipal OAuth2User principal) {
+        return analyticsService.getLastCommitDate(principal);
     }
 }

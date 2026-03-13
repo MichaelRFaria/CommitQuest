@@ -1,0 +1,16 @@
+#userStreaksContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    height: 100%;
+}
+
+#userStreaksContainer > h3, div {
+    margin: 0;
+}
+
+#userStreaksContainer > div > p {
+    margin: 0;
+}
