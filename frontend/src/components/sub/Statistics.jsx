@@ -8,7 +8,8 @@ import CodePerDayChart from "../charts/CodePerDayChart";
 import CommitsPerRepoChartSummed from "../charts/CommitsPerRepoChartSummed";
 import {convertDateToReadable} from "../../utils/utilFuncs";
 
-// ReChart graphs should use inline styling to prevent issues rendering (DOM?)
+// ReChart graphs should use inline styling to prevent issues rendering (DOM issue)
+// could technically do some external styling but it would lead to two sources of styling (more convoluted)
 export default function Statistics({
                                        user,
                                        timeframeStart,
@@ -31,19 +32,33 @@ export default function Statistics({
 
     return (
         <div>
-            <h3>Displaying statistics between {convertDateToReadable(timeframeStart)} and {convertDateToReadable(timeframeEnd)}</h3>
-            <div style={{width: '100%', height: 250, display: 'flex'}}>
-                <div style={{width: '100%'}}>
+            <h3>Displaying statistics
+                between {convertDateToReadable(timeframeStart)} and {convertDateToReadable(timeframeEnd)}</h3>
+            <div style={{width: '100%', height: 300, display: 'flex', gap: 20}}>
+                <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                    <h3>Commits per day:</h3>
                     <CommitsPerDayChart commitsPerDay={commitsPerDay}/>
                 </div>
                 <div style={{width: '100%', display: 'flex'}}>
-                    <CommitsPerRepoChart commitsPerRepo={commitsPerRepo}/>
-                    <CommitsPerRepoChartSummed commitsPerRepoSummed={commitsPerRepoSummed}/>
+                    <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                        <h3>Commits per repo truncated:</h3>
+                        <CommitsPerRepoChart commitsPerRepo={commitsPerRepo}/>
+                    </div>
+                    <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                        <h3>Commits per repo summed:</h3>
+                        <CommitsPerRepoChartSummed commitsPerRepoSummed={commitsPerRepoSummed}/>
+                    </div>
                 </div>
             </div>
-            <div style={{width: '100%', height: 250, display: 'flex'}}>
-                <PointsPerDayChart pointsPerDay={pointsPerDay}/>
-                <CodePerDayChart codePerDay={codePerDay}/>
+            <div style={{width: '100%', height: 300, display: 'flex'}}>
+                <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                    <h3>Points per day:</h3>
+                    <PointsPerDayChart pointsPerDay={pointsPerDay}/>
+                </div>
+                <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                    <h3>Code per day:</h3>
+                    <CodePerDayChart codePerDay={codePerDay}/>
+                </div>
             </div>
         </div>
     )
