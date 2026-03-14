@@ -1,7 +1,7 @@
 // simple helper function to convert a string from the yyyy-mm-dd date format to a human-readable format
 // 2025-01-23 -> "23 January 2025"
 export function convertDateToReadable(date) {
-    const [y, m, d] = date.split('-');
+    let [y, m, d] = date.split('-');
     const monthNumToWord = {
         "01": "January",
         "02": "February",
@@ -15,6 +15,10 @@ export function convertDateToReadable(date) {
         "10": "October",
         "11": "November",
         "12": "December"
+    }
+
+    if (d !== undefined && d.startsWith('0')) { // stripping preceding 0 from day. e.g "09 March 2026" should be "9 March 2026"
+        d = d.charAt(1);
     }
 
     return `${d} ${monthNumToWord[m]}, ${y}`;
