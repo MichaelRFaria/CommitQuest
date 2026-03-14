@@ -53,6 +53,11 @@ public class GithubService {
 
     // Gets the GitHub user and creates a User in the database, if one does not exist.
     public void processGithubUser(@AuthenticationPrincipal OAuth2User principal) {
+        if (principal == null) {
+            System.out.println("principal is null, user is not authenticated");
+            return; // todo add better exit flow
+        }
+
         String githubId = principal.getAttribute("id").toString();
         String githubUsername = principal.getAttribute("login").toString();
         String avatarURL = principal.getAttribute("avatar_url").toString();
@@ -70,6 +75,11 @@ public class GithubService {
 
     // method to get all repos from the logged-in user from GitHub
     public void processGithubRepositories(Authentication authentication) {
+        if (authentication == null) {
+            System.out.println("authentication is null, user is not authenticated");
+            return; // todo add better exit flow
+        }
+
         System.out.println("Starting processing of all repos");
         OAuth2AuthorizedClient client = getClient(authentication);
 
@@ -112,6 +122,11 @@ public class GithubService {
     // method that starts the process to retrieve all commits from all of a user's repos
     // starts by getting all repos from the db
     public void processGithubCommits(Authentication authentication) {
+        if (authentication == null) {
+            System.out.println("authentication is null, user is not authenticated");
+            return; // todo add better exit flow
+        }
+
         System.out.println("Starting processing of all commits");
         OAuth2AuthorizedClient client = getClient(authentication);
         String accessToken = client.getAccessToken().getTokenValue();

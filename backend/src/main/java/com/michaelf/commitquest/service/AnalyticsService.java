@@ -101,6 +101,11 @@ public class AnalyticsService {
     }
 
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {
+        if (principal == null) {
+            System.out.println("principal is null, user is not authenticated");
+            return null; // todo add better exit flow
+        }
+
         String githubId = principal.getAttribute("id").toString();
 
         Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
