@@ -60,6 +60,9 @@ export default function Dashboard() {
         getLastCommitDate().then(lastCommitDate => {
             setLastCommitDate(lastCommitDate)
         })
+        getCurrentUser().then(user => {
+            setUser(user)
+        })
     }
 
     useEffect(() => {
