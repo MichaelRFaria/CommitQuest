@@ -40,8 +40,8 @@ export function getStreakStartDate(currStreakDate, streakLength) {
     const [y, m, d] = currStreakDate.split('-'); // yyyy-mm-dd
     const jsDate = new Date(y, m - 1, d); // month is zero-indexed
     //console.log(jsDate)
-    console.log(new Date(jsDate.setDate(jsDate.getDate() - streakLength + 1)))
-    return new Date(jsDate.setDate(jsDate.getDate() - streakLength + 1));
+    //console.log(new Date(jsDate.setDate(jsDate.getDate() - (streakLength - 1))))
+    return new Date(jsDate.setDate(jsDate.getDate() - (streakLength - 1)));
 }
 
 export function getStreakStartDateReadable(currStreakDate, streakLength) {
