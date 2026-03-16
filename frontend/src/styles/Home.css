@@ -14,6 +14,16 @@
 
 #homeDescription {
     width: 50%;
+    margin-bottom: 0;
+}
+
+#homeInformationLink {
+    cursor: pointer;
+    margin: 0 0 0.5vw;
+    font-size: 0.8rem;
+    width: 50%;
+    text-decoration: 1px solid underline;
+    color: #d7d7d7;
 }
 
 #homeLinksContainer {

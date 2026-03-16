@@ -24,6 +24,7 @@ export default function Home() {
             <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits,
                 build streaks, and earn
                 points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
+            <p id="homeInformationLink" onClick={() => navigate("/information")}>Click me to find more information!</p> {/*todo this link sucks, maybe use navbar, but that would look ugly. something clean, simple*/}
 
             <div id="homeLinksContainer">
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
