@@ -6,3 +6,16 @@
 
     text-align: center;
 }
+
+#informationContainer ul, ol {
+    text-align: left;
+}
+
+#pointsAndLevelingInfo > ul > p {
+    margin-top: 0;
+    font-size: 0.8rem;
+}
+
+#pointsAndLevelingInfo > ul > li {
+    font-weight: bold;
+}
