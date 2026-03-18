@@ -7,12 +7,43 @@
     text-align: center;
 }
 
-#informationContainer > div {
+#informationContainer > div:not(#informationNavbar) {
     width: 80%;
 }
 
 #informationContainer ul, ol {
     text-align: left;
+}
+
+#informationNavbar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    opacity: 90%;
+}
+
+#informationNavbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #23272d;
+    display: flex;
+    justify-content: center;
+}
+
+
+#informationNavbar li, #informationNavbar a {
+    color: white;
+    padding: 1vw 1vh;
+    text-decoration: none;
+}
+
+#informationNavbar li:hover, #informationNavbar a:hover {
+    background-color: #282c34;
+}
+
+#informationContainer h1 {
+    margin-top: 8vh;
 }
 
 #pointsAndLevelingInfo > ul > p {

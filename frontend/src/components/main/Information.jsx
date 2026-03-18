@@ -2,18 +2,31 @@ import {useNavigate} from "react-router-dom";
 import "../../styles/Information.css"
 
 export default function Information() {
-    const navigate = useNavigate();
-
-    //todo add link or similar back to home page
     return (
         <div id="informationContainer">
+            <div id="informationNavbar">
+                <ul>
+                    {/* these bookmarks point to span tags above the headings to ensure the headings aren't hidden by the navbar which is float */}
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#the-story">The Story</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#points-and-levelling">Points and Levelling</a></li>
+                    <li><a href="#privacy-and-data-usage">Privacy and Data</a></li>
+                    <li><a href="#disclaimers">Disclaimers</a></li>
+                    <li><a href="#the-future">The Future</a></li>
+                    <li><a href="/">Home</a></li>
+                </ul>
+            </div>
             <div>
+                <span id="overview"></span>
                 <h1>Overview</h1>
                 <p>CommitQuest is a tool that connects to your GitHub account and turns your coding activity into a
                     progression system. By tracking commits across your repositories, CommitQuest awards you points,
                     levels and streaks to help visualise and motivate consistent development.</p>
             </div>
             <div>
+                <span id="the-story"></span>
                 <h1>CommitQuest's Story</h1>
                 <p>Going into my final year of university, I wanted to strengthen my programming portfolio, so I set
                     myself a simple goal: make at least one GitHub commit every day. The idea was that small, consistent
@@ -31,17 +44,19 @@ export default function Information() {
                     manga and classic literature, to build consistency across my hobbies.</p>
             </div>
             <div>
+                <span id="features"></span>
                 <h1>Features</h1>
                 <p>CommitQuest contains the following capabilities:</p>
                 <ul>
                     <li>GitHub OAuth login</li>
                     <li>Automatic GitHub repository and commit syncing</li>
-                    <li>Points and leveling system</li>
+                    <li>Points and levelling system</li>
                     <li>Activity charts and analytics</li>
                     <li>Streak tracking</li>
                 </ul>
             </div>
             <div>
+                <span id="how-it-works"></span>
                 <h1>How it works</h1>
                 <p>CommitQuest is quite simple!</p>
                 <ol>
@@ -52,9 +67,10 @@ export default function Information() {
                     <li>Your progress appears on the dashboard</li>
                 </ol>
             </div>
-            <div id="pointsAndLevelingInfo">
-                <h1>The points and leveling system</h1>
-                <p>A lot of thought has been put into crafting CommitQuest's points and leveling system.</p>
+            <div id="pointsAndlevellingInfo">
+                <span id="points-and-levelling"></span>
+                <h1 id="points-and-levelling">The points and levelling system</h1>
+                <p>A lot of thought has been put into crafting CommitQuest's points and levelling system.</p>
                 <h3>Points</h3>
                 <p>GitHub commits award you with points, based on the following factors:</p>
                 <h4>Base</h4>
@@ -96,41 +112,56 @@ export default function Information() {
                         of thousands of lines long) from granting huge amounts of points, misrepresenting progress and
                         graphs.</p>
                 </ul>
-                <p>Overall, the points and leveling system were made, trying to ensure: every commit is rewarded, more
+                <p>Overall, the points and levelling system were made, trying to ensure: every commit is rewarded, more
                     effort provides more reward, spam is discouraged, consistency is promoted, and stress is kept to a
                     minimal (streak multiplier doesn't massively affect scores, so don't worry if you break your
                     streak!).</p>
             </div>
             <div id="privacyAndDataInfo">
+                <span id="privacy-and-data-usage"></span>
                 <h1>Privacy and Data Usage</h1>
-                <p>CommitQuest utilises OAuth 2.0, an authorisation protocol that allows CommitQuest to get limited access to your GitHub account without requiring any of your login credentials.</p>
+                <p>CommitQuest utilises OAuth 2.0, an authorisation protocol that allows CommitQuest to get limited
+                    access to your GitHub account without requiring any of your login credentials.</p>
                 <a href="https://oauth.net/about/introduction/">Learn more about OAuth here</a>
-                <h4>What CommitQuest requests</h4>
+                <h3>What CommitQuest requests</h3>
                 <p>CommitQuest will only request two permissions to your GitHub account:</p>
                 <ol>
                     <li>Read all user profile data</li>
                     <p>Grants access to read your GitHub profile data.</p>
                     <li>Access to private repositories (optional)</li>
-                    <p>You can optionally grant CommitQuest access to your private repositories in order to include them in your analytics.<br/>This uses GitHub's "repo" scope, labelled as "Full control of private repositories."<br/>You should know that while this permission technically allows a wide range of actions, CommitQuest will <strong>only</strong> use it to read repository and commit metadata. CommitQuest will <strong>never</strong> create, modify or delete any of your repositories or code.</p>
-                    <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes">Learn more about GitHub OAuth scopes here (see "read:user" and "repo" scope)</a>
+                    <p>You can optionally grant CommitQuest access to your private repositories in order to include them
+                        in your analytics.<br/>This uses GitHub's "repo" scope, labelled as "Full control of private
+                        repositories."<br/>You should know that while this permission technically allows a wide range of
+                        actions, CommitQuest will <strong>only</strong> use it to read repository and commit metadata.
+                        CommitQuest will <strong>never</strong> create, modify or delete any of your repositories or
+                        code.</p>
+                    <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes">Learn
+                        more about GitHub OAuth scopes here (see "read:user" and "repo" scope)</a>
                 </ol>
-                <p>You remain in full control of your data. At any time you can revoke CommitQuest's permissions to your account, via your GitHub account settings (or via this <a href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz">link which can also be found on the home page</a>). Additionally, you can choose to delete your account from the dashboard at any time.</p>
-                <h4>What CommitQuest accesses</h4>
+                <p>You remain in full control of your data. At any time you can revoke CommitQuest's permissions to your
+                    account, via your GitHub account settings (or via this <a
+                        href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz">link which can
+                        also be found on the home page</a>). Additionally, you can choose to delete your account from
+                    the dashboard at any time.</p>
+                <h3>What CommitQuest accesses</h3>
                 <p>CommitQuest will access the following:</p>
                 <ul>
                     <li>Public account information</li>
                     <li>Repository information (only public repositories unless granted)</li>
                     <li>Commit information (only made to public repositories unless granted)</li>
                 </ul>
-                <h4>What CommitQuest stores</h4>
+                <h3>What CommitQuest stores</h3>
                 <p>CommitQuest will store the following information in its database:</p>
                 <ul>
                     <li>Your GitHub account ID, username and avatar URL</li>
                     <li>Your repositories' metadata (such as name, owner and date of creation)</li>
-                    <li>Your commits' metadata (such as commit ID, number of lines of code added and deleted, and date of creation)</li>
+                    <li>Your commits' metadata (such as commit ID, number of lines of code added and deleted, and date
+                        of creation)
+                    </li>
                     <li>Calculated values such as points and streaks</li>
                 </ul>
-                <p>This data is used to generate analytics, track progress over time, and display your activity within the application.</p>
+                <p>This data is used to generate analytics, track progress over time, and display your activity within
+                    the application.</p>
                 <h4>What CommitQuest does not store or access</h4>
                 <p>CommitQuest will <strong>NOT</strong> store or access the following information:</p>
                 <ul>
@@ -138,17 +169,28 @@ export default function Information() {
                     <p>Authentication is handled securely via GitHub's OAuth system.</p>
                     <li>Code contents</li>
                 </ul>
-                <p>Additionally, CommitQuest will never perform any actions on your account or repositories, such as creating, modifying or deleting content. All access is read-only and used solely for analysis and visualisation.</p>
+                <p>Additionally, CommitQuest will never perform any actions on your account or repositories, such as
+                    creating, modifying or deleting content. All access is read-only and used solely for analysis and
+                    visualisation.</p>
             </div>
             <div>
+                <span id="disclaimers"></span>
                 <h1>Disclaimers</h1>
                 <p>Some additional points to note:</p>
                 <ul>
-                    <li>Commits take time to sync and may not show on your dashboard immediately, you can either: refresh the dashboard page or select the "Sync GitHub data" from the options section.</li>
-                    <li>Streaks are calculated based on CommitQuest's data on your commits, this means that you must not only make a GitHub commit daily, but you must also sync this progress with CommitQuest daily, in order for this streak to be reflected in CommitQuest.</li>
+                    <li>Commits take time to sync and may not show on your dashboard immediately, you can either:
+                        refresh the dashboard page or select the "Sync GitHub data" from the options section.
+                    </li>
+                    <li>Streaks are calculated based on CommitQuest's data on your commits, this means that you must not
+                        only make a GitHub commit daily, but you must also sync this progress with CommitQuest daily, in
+                        order for this streak to be reflected in CommitQuest.
+                    </li>
+                    <li>The "commits per repo truncated" chart, shows commits per repo for the current day/week/month, this may not be obvious.</li>
+                    <li>Charts show 31 days, 16 weeks and 12 months for daily, weekly and monthly timeframes respectively.</li>
                 </ul>
             </div>
             <div>
+                <span id="the-future"></span>
                 <h1>The Future</h1>
                 <p>TBA</p>
             </div>
