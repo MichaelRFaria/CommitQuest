@@ -46,7 +46,7 @@ export default function Information() {
                 <p>CommitQuest is quite simple!</p>
                 <ol>
                     <li>Log in with GitHub</li>
-                    <li>CommitQuest automatically retrieves your repositories and their commits</li>
+                    <li>CommitQuest automatically retrieves your repositories and commits made in them</li>
                     <li>Commits are automatically synced and analysed</li>
                     <li>Points are calculated for each commit</li>
                     <li>Your progress appears on the dashboard</li>
@@ -68,19 +68,19 @@ export default function Information() {
                 <h4>Multipliers</h4>
                 <ul>
                     <li>A scaling factor less than 1 is applied to commits made after a certain limit per day.</li>
-                    <p>This discourages spamming commits by giving diminishing returns, while still granting some
+                    <p>This discourages spamming commits by giving diminishing returns, while still rewarding some
                         points.</p>
-                    <li>A scaling factor greater than 1 is applied based on your commit streak.</li>
-                    <p>This encourages consistency.</p>
+                    <li>A scaling factor greater than 1 is applied based on your daily commit streak.</li>
+                    <p>This encourages daily engagement and consistency.</p>
                 </ul>
                 <h3>Levelling</h3>
                 <p>The levelling system is quite simple!</p>
                 <ul>
                     <li>Your level is based on your overall account points.</li>
-                    <p>Your overall account points are the sum of all the points from all your commits..</p>
+                    <p>Your overall account points are the sum of all the points from all of your commits.</p>
                     <li>Level requirements increase quadratically.</li>
                     {/*maybe exponentially?*/}
-                    <p>This provides a steady levelling curve, where initially it is easier to level up, requiring more
+                    <p>This provides a levelling curve, where initially it is easier to level up, but requires more
                         effort later on.</p>
                 </ul>
                 <h3>Additional points:</h3>
@@ -101,13 +101,52 @@ export default function Information() {
                     minimal (streak multiplier doesn't massively affect scores, so don't worry if you break your
                     streak!).</p>
             </div>
-            <div>
+            <div id="privacyAndDataInfo">
                 <h1>Privacy and Data Usage</h1>
-                <p>text</p>
+                <p>CommitQuest utilises OAuth 2.0, an authorisation protocol that allows CommitQuest to get limited access to your GitHub account without requiring any of your login credentials.</p>
+                <a href="https://oauth.net/about/introduction/">Learn more about OAuth here</a>
+                <h4>What CommitQuest requests</h4>
+                <p>CommitQuest will only request two permissions to your GitHub account:</p>
+                <ol>
+                    <li>Read all user profile data</li>
+                    <p>Grants access to read your GitHub profile data.</p>
+                    <li>Access to private repositories (optional)</li>
+                    <p>You can optionally grant CommitQuest access to your private repositories in order to include them in your analytics.<br/>This uses GitHub's "repo" scope, labelled as "Full control of private repositories."<br/>You should know that while this permission technically allows a wide range of actions, CommitQuest will <strong>only</strong> use it to read repository and commit metadata. CommitQuest will <strong>never</strong> create, modify or delete any of your repositories or code.</p>
+                    <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes">Learn more about GitHub OAuth scopes here (see "read:user" and "repo" scope)</a>
+                </ol>
+                <p>You remain in full control of your data. At any time you can revoke CommitQuest's permissions to your account, via your GitHub account settings (or via this <a href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz">link which can also be found on the home page</a>). Additionally, you can choose to delete your account from the dashboard at any time.</p>
+                <h4>What CommitQuest accesses</h4>
+                <p>CommitQuest will access the following:</p>
+                <ul>
+                    <li>Public account information</li>
+                    <li>Repository information (only public repositories unless granted)</li>
+                    <li>Commit information (only made to public repositories unless granted)</li>
+                </ul>
+                <h4>What CommitQuest stores</h4>
+                <p>CommitQuest will store the following information in its database:</p>
+                <ul>
+                    <li>Your GitHub account ID, username and avatar URL</li>
+                    <li>Your repositories' metadata (such as name, owner and date of creation)</li>
+                    <li>Your commits' metadata (such as commit ID, number of lines of code added and deleted, and date of creation)</li>
+                    <li>Calculated values such as points and streaks</li>
+                </ul>
+                <p>This data is used to generate analytics, track progress over time, and display your activity within the application.</p>
+                <h4>What CommitQuest does not store or access</h4>
+                <p>CommitQuest will <strong>NOT</strong> store or access the following information:</p>
+                <ul>
+                    <li>Account login credentials (such as your password)</li>
+                    <p>Authentication is handled securely via GitHub's OAuth system.</p>
+                    <li>Code contents</li>
+                </ul>
+                <p>Additionally, CommitQuest will never perform any actions on your account or repositories, such as creating, modifying or deleting content. All access is read-only and used solely for analysis and visualisation.</p>
             </div>
             <div>
                 <h1>Disclaimers</h1>
-                <p>text</p>
+                <p>Some additional points to note:</p>
+                <ul>
+                    <li>Commits take time to sync and may not show on your dashboard immediately, you can either: refresh the dashboard page or select the "Sync GitHub data" from the options section.</li>
+                    <li>Streaks are calculated based on CommitQuest's data on your commits, this means that you must not only make a GitHub commit daily, but you must also sync this progress with CommitQuest daily, in order for this streak to be reflected in CommitQuest.</li>
+                </ul>
             </div>
             <div>
                 <h1>The Future</h1>
