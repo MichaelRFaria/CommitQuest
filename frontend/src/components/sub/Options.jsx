@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {getScopes, syncGithubData, resetAccount} from "../../api/api";
 import Notification from "./Notification";
 import Alert from "./Alert";
@@ -10,6 +10,7 @@ export default function Options({user, getStatistics}) {
 
     const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
+    const refreshTimer = useRef(null);
 
     const [privateRepoStatusGranted, setPrivateRepoStatusGranted] = useState(false);
 
@@ -41,15 +42,34 @@ export default function Options({user, getStatistics}) {
         setAlertVisibility(true);
     }
 
+    const resetRefreshTimer = () => {
+        if (refreshTimer.current !== null) {
+            clearTimeout(refreshTimer.current);
+        }
+        refreshTimer.current = setTimeout(() => syncDataRef.current(),90000);
+        console.log("refresh")
+    }
+
+    useEffect(() => {
+        resetRefreshTimer();
+    }, []);
+
     const syncData = () => {
         setNotificationVisibility(true);
         setNotificationProgressIsRendered(false);
         setNotificationMessage("Syncing data...")
-        syncGithubData().then(async r => {
+        syncGithubData().then(async () => {
             await getStatistics(statsTimeframe, statsOffset)
             displayNotification("Syncing complete!", true, 3000);
         })
+        resetRefreshTimer();
     }
+
+    const syncDataRef = useRef(syncData); // needed to ensure the auto sync timer has the correct instance/values? of statsOffset and statsTimeframe
+
+    useEffect(() => {
+        syncDataRef.current = syncData;
+    });
 
     // helper method as parameters are lengthy
     const grantPrivateRepoAccess = () => {
