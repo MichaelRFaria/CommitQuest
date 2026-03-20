@@ -82,6 +82,25 @@ public class UserController {
         }
     }
 
+    @GetMapping("/delete/me")
+    public ResponseEntity<String> deleteCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
+        if (principal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        String githubId = principal.getAttribute("id").toString();
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
+
+        if (optUserInDb.isPresent()) {
+            User user = optUserInDb.get();
+            userRepository.delete(user); // will delete user linked entities (streak, repos, commits) due to cascade on delete
+
+            return ResponseEntity.ok().build();
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
+        }
+    }
+
     @PostMapping
     public ResponseEntity<User> addUser(@RequestBody User user) {
         // No conditional as failing to save causes a runtime exception, which Spring catches and handles (throws HTTP 500 code).

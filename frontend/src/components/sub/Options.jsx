@@ -1,10 +1,13 @@
+import {useNavigate} from "react-router-dom";
 import {useEffect, useRef, useState} from "react";
-import {getScopes, syncGithubData, resetAccount} from "../../api/api";
+import {getScopes, syncGithubData, resetAccount, deleteAccount} from "../../api/api";
 import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
 
 export default function Options({getStatistics}) {
+    const navigate = useNavigate();
+
     const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
     const [onlyScoring, setOnlyScoring] = useState(false);
@@ -99,6 +102,19 @@ export default function Options({getStatistics}) {
         displayAlert(message, callResetAccount, () => setAlertVisibility(false));
     }
 
+    const startDeletingAccount = () => {
+        const message = "This option will delete all information stored on CommitQuest's database about your user, repositories and commits.";
+        const callDeleteAccount = async () => {
+            setNotificationVisibility(true);
+            setNotificationProgressIsRendered(false);
+            setNotificationMessage("Deleting account...")
+            setAlertVisibility(false);
+            await deleteAccount(); // add alt message based on result
+            navigate("/"); // not ideal, but deleting user obj in dashboard or similar causes temporary loop between home and dashboard when logging in
+        }
+        displayAlert(message, callDeleteAccount, () => setAlertVisibility(false));
+    }
+
     useEffect(() => {
         getScopes().then(r => {
             console.log(r)
@@ -150,7 +166,7 @@ export default function Options({getStatistics}) {
                 <h3>Account Options:</h3>
                 <button onClick={() => window.location.href = "http://localhost:8080/logout"}>Log Out</button>
                 <button id="deleteAndResetAccountOption" onClick={startResettingAccount}>Reset Account</button>
-                <button id="deleteAndResetAccountOption">Delete Account</button>
+                <button id="deleteAndResetAccountOption" onClick={startDeletingAccount}>Delete Account</button>
             </div>
 
             <Notification message={notificationMessage} isVisible={notificationVisibility}
