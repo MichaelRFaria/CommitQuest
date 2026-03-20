@@ -12,8 +12,8 @@ import UserProfile from "../sub/UserProfile";
 import GameProfile from "../sub/GameProfile";
 import Statistics from "../sub/Statistics";
 import Options from "../sub/Options";
-import "../../styles/Dashboard.css";
 import Streak from "../sub/Streak";
+import "../../styles/Dashboard.css";
 
 export default function Dashboard() {
     const navigate = useNavigate();
@@ -31,8 +31,8 @@ export default function Dashboard() {
     const [timeframeStart, setTimeframeStart] = useState("");
     const [timeframeEnd, setTimeframeEnd] = useState("");
 
-    const getStatistics = (statsTimeframe, statsOffset) => {
-        getCommitsPerDay(statsTimeframe, statsOffset).then(commitsPerDay => {
+    const getStatistics = (statsTimeframe, statsOffset, onlyScoring) => {
+        getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring).then(commitsPerDay => {
             setCommitsPerDay(commitsPerDay);
 
             // we do this here as opposed to in Statistics.jsx, to ensure that commitsPerDay is not empty
@@ -41,19 +41,19 @@ export default function Dashboard() {
             setTimeframeEnd(commitsPerDay[commitsPerDay.length - 1].date);
             //console.log(commitsPerDay)
         })
-        getCommitsPerRepo(statsTimeframe, statsOffset).then(commitsPerRepo => {
+        getCommitsPerRepo(statsTimeframe, statsOffset, onlyScoring).then(commitsPerRepo => {
             setCommitsPerRepo(commitsPerRepo);
             //console.log(commitsPerRepo)
         })
-        getCommitsPerRepoSummed(statsTimeframe, statsOffset).then(commitsPerRepoSummed => {
+        getCommitsPerRepoSummed(statsTimeframe, statsOffset, onlyScoring).then(commitsPerRepoSummed => {
             setCommitsPerRepoSummed(commitsPerRepoSummed)
             console.log(commitsPerRepoSummed)
         })
-        getPointsPerDay(statsTimeframe, statsOffset).then(pointsPerDay => {
+        getPointsPerDay(statsTimeframe, statsOffset, onlyScoring).then(pointsPerDay => {
             setPointsPerDay(pointsPerDay);
             //console.log(pointsPerDay)
         })
-        getCodePerDay(statsTimeframe, statsOffset).then(codePerDay => {
+        getCodePerDay(statsTimeframe, statsOffset, onlyScoring).then(codePerDay => {
             setCodePerDay(codePerDay);
             //console.log(codePerDay)
         })
@@ -72,7 +72,7 @@ export default function Dashboard() {
                 // todo add error message, need to login etc
             } else {
                 setUser(user);
-                getStatistics("daily", 0);
+                getStatistics("daily", 0, false);
                 setLoading(false);
             }
         })
@@ -94,7 +94,7 @@ export default function Dashboard() {
                 <UserProfile user={user}/>
             </div>
             <div id="options">
-                <Options user={user} getStatistics={getStatistics}/>
+                <Options getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
                 <Statistics user={user} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}

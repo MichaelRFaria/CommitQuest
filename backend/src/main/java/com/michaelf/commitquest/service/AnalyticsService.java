@@ -26,71 +26,83 @@ public class AnalyticsService {
         this.githubCommitRepository = githubCommitRepository;
     }
 
-    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset) {
-        User userInDb = getUser(principal);
-
-        return switch (timeframe) {
-            case "daily" -> this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId(), offset);
-            case "weekly" -> this.githubCommitRepository.findGithubCommitByUserGroupByWeek(userInDb.getId(), offset);
-            case "monthly" -> this.githubCommitRepository.findGithubCommitByUserGroupByMonth(userInDb.getId(), offset);
-            default ->
-                // temp
-                    this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId(), offset);
-        };
-    }
-
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, String timeframe) {
-        User userInDb = getUser(principal);
-
-        return switch (timeframe) {
-            case "daily" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId());
-            case "weekly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndWeek(userInDb.getId());
-            case "monthly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndMonth(userInDb.getId());
-            default ->
-                // temp
-                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId());
-        };
-    }
-
-    public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset) {
-        User userInDb = getUser(principal);
-
-        return switch (timeframe) {
-            case "daily" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset);
-            case "weekly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndWeekSummed(userInDb.getId(), offset);
-            case "monthly" -> this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndMonthSummed(userInDb.getId(), offset);
-            default ->
-                // temp
-                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset);
-        };
-    }
-
-    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset) {
-        User userInDb = getUser(principal);
-
-        return switch (timeframe) {
-            case "daily" -> this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId(), offset);
-            case "weekly" -> this.githubCommitRepository.findPointsAwardedByUserGroupByWeek(userInDb.getId(), offset);
-            case "monthly" -> this.githubCommitRepository.findPointsAwardedByUserGroupByMonth(userInDb.getId(), offset);
-            default ->
-                // temp
-                    this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId(), offset);
-        };
-    }
-
-    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset) {
+    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
         User userInDb = getUser(principal);
 
         return switch (timeframe) {
             case "daily" ->
-                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId(), offset);
+                    this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
             case "weekly" ->
-                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByWeek(userInDb.getId(), offset);
+                    this.githubCommitRepository.findGithubCommitByUserGroupByWeek(userInDb.getId(), offset, onlyScoring);
             case "monthly" ->
-                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByMonth(userInDb.getId(), offset);
+                    this.githubCommitRepository.findGithubCommitByUserGroupByMonth(userInDb.getId(), offset, onlyScoring);
             default ->
                 // temp
-                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId(), offset);
+                    this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
+        };
+    }
+
+    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, String timeframe, Boolean onlyScoring) {
+        User userInDb = getUser(principal);
+
+        return switch (timeframe) {
+            case "daily" ->
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId(), onlyScoring);
+            case "weekly" ->
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndWeek(userInDb.getId(), onlyScoring);
+            case "monthly" ->
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndMonth(userInDb.getId(), onlyScoring);
+            default ->
+                // temp
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDay(userInDb.getId(), onlyScoring);
+        };
+    }
+
+    public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
+        User userInDb = getUser(principal);
+
+        return switch (timeframe) {
+            case "daily" ->
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset, onlyScoring);
+            case "weekly" ->
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndWeekSummed(userInDb.getId(), offset, onlyScoring);
+            case "monthly" ->
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndMonthSummed(userInDb.getId(), offset, onlyScoring);
+            default ->
+                // temp
+                    this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset, onlyScoring);
+        };
+    }
+
+    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
+        User userInDb = getUser(principal);
+
+        return switch (timeframe) {
+            case "daily" ->
+                    this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
+            case "weekly" ->
+                    this.githubCommitRepository.findPointsAwardedByUserGroupByWeek(userInDb.getId(), offset, onlyScoring);
+            case "monthly" ->
+                    this.githubCommitRepository.findPointsAwardedByUserGroupByMonth(userInDb.getId(), offset, onlyScoring);
+            default ->
+                // temp
+                    this.githubCommitRepository.findPointsAwardedByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
+        };
+    }
+
+    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
+        User userInDb = getUser(principal);
+
+        return switch (timeframe) {
+            case "daily" ->
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
+            case "weekly" ->
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByWeek(userInDb.getId(), offset, onlyScoring);
+            case "monthly" ->
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByMonth(userInDb.getId(), offset, onlyScoring);
+            default ->
+                // temp
+                    this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
         };
     }
 

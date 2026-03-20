@@ -2,24 +2,24 @@ export async function getCurrentUser() {
     return await fetchUrl("/api/users/me");
 }
 
-export async function getCommitsPerDay(statsTimeframe, statsOffset) {
-    return await fetchUrl(`/api/analytics/commits-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
+export async function getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring) {
+    return await fetchUrl(`/api/analytics/commits-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
-export async function getCommitsPerRepo(statsTimeframe, statsOffset) {
-    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}`);
+export async function getCommitsPerRepo(statsTimeframe, onlyScoring) {
+    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}&only_scoring=${onlyScoring}`);
 }
 
-export async function getCommitsPerRepoSummed(statsTimeframe, statsOffset) {
-    return await fetchUrl(`/api/analytics/commits-per-repo-summed?timeframe=${statsTimeframe}&offset=${statsOffset}`);
+export async function getCommitsPerRepoSummed(statsTimeframe, statsOffset, onlyScoring) {
+    return await fetchUrl(`/api/analytics/commits-per-repo-summed?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
-export async function getPointsPerDay(statsTimeframe, statsOffset) {
-    return await fetchUrl(`/api/analytics/points-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
+export async function getPointsPerDay(statsTimeframe, statsOffset, onlyScoring) {
+    return await fetchUrl(`/api/analytics/points-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
-export async function getCodePerDay(statsTimeframe, statsOffset) {
-    return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}`);
+export async function getCodePerDay(statsTimeframe, statsOffset, onlyScoring) {
+    return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
 export async function getLastCommitDate() {

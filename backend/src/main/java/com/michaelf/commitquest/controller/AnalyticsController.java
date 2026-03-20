@@ -26,28 +26,28 @@ public class AnalyticsController {
     }
 
     @GetMapping("/commits-per-day")
-    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
-        return analyticsService.getCommitsPerDay(principal, timeframe, offset);
+    public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset, @RequestParam Boolean only_scoring) {
+        return analyticsService.getCommitsPerDay(principal, timeframe, offset, only_scoring);
     }
 
     @GetMapping("/commits-per-repo")
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe) {
-        return analyticsService.getCommitsPerRepo(principal, timeframe);
+    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Boolean only_scoring) {
+        return analyticsService.getCommitsPerRepo(principal, timeframe, only_scoring);
     }
 
     @GetMapping("/commits-per-repo-summed")
-    public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
-        return analyticsService.getCommitsPerRepoSummed(principal, timeframe, offset);
+    public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset, @RequestParam Boolean only_scoring) {
+        return analyticsService.getCommitsPerRepoSummed(principal, timeframe, offset, only_scoring);
     }
 
     @GetMapping("/points-per-day")
-    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
-        return analyticsService.getPointsPerDay(principal, timeframe, offset);
+    public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset, @RequestParam Boolean only_scoring) {
+        return analyticsService.getPointsPerDay(principal, timeframe, offset, only_scoring);
     }
 
     @GetMapping("/code-per-day")
-    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset) {
-        return analyticsService.getCodePerDay(principal, timeframe, offset);
+    public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Integer offset, @RequestParam Boolean only_scoring) {
+        return analyticsService.getCodePerDay(principal, timeframe, offset, only_scoring);
     }
 
     @GetMapping("/last-commit-date")

@@ -3,13 +3,11 @@ import {getScopes, syncGithubData, resetAccount} from "../../api/api";
 import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
-import {useNavigate} from "react-router-dom";
 
-export default function Options({user, getStatistics}) {
-    const navigate = useNavigate();
-
+export default function Options({getStatistics}) {
     const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
+    const [onlyScoring, setOnlyScoring] = useState(false);
     const refreshTimer = useRef(null);
 
     const [privateRepoStatusGranted, setPrivateRepoStatusGranted] = useState(false);
@@ -46,7 +44,7 @@ export default function Options({user, getStatistics}) {
         if (refreshTimer.current !== null) {
             clearTimeout(refreshTimer.current);
         }
-        refreshTimer.current = setTimeout(() => syncDataRef.current(),90000);
+        refreshTimer.current = setTimeout(() => syncDataRef.current(), 99999990000); // 90000 default
         console.log("refresh")
     }
 
@@ -59,7 +57,7 @@ export default function Options({user, getStatistics}) {
         setNotificationProgressIsRendered(false);
         setNotificationMessage("Syncing data...")
         syncGithubData().then(async () => {
-            await getStatistics(statsTimeframe, statsOffset)
+            await getStatistics(statsTimeframe, statsOffset, onlyScoring)
             displayNotification("Syncing complete!", true, 3000);
         })
         resetRefreshTimer();
@@ -110,13 +108,12 @@ export default function Options({user, getStatistics}) {
 
     useEffect(() => {
         setStatsOffset(0);
-        getStatistics(statsTimeframe, statsOffset);
+        getStatistics(statsTimeframe, statsOffset, onlyScoring);
     }, [statsTimeframe]);
 
     useEffect(() => {
-        getStatistics(statsTimeframe, statsOffset);
-    }, [statsOffset]);
-
+        getStatistics(statsTimeframe, statsOffset, onlyScoring);
+    }, [statsOffset, onlyScoring]);
 
     return (
         <div id="optionsContainer">
@@ -146,7 +143,7 @@ export default function Options({user, getStatistics}) {
                 </label>
                 <label title="Scoring commits are commits made only after the date you registered with CommitQuest">
                     <p>Scoring commits only:</p>
-                    <input type="checkbox" value="scoring"/>
+                    <input type="checkbox" checked={onlyScoring} onChange={(e) => setOnlyScoring(e.target.checked)}/>
                 </label>
             </div>
             <div>
