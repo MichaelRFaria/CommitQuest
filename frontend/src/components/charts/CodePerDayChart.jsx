@@ -7,9 +7,9 @@ export default function CodePerDayChart({codePerDay}) {
                 responsive
                 data={codePerDay}
                 margin={{
-                    top: 10,
-                    right: 10,
-                    left: 0,
+                    top: 0,
+                    right: 20,
+                    left: 20,
                     bottom: 0,
                 }}
             >

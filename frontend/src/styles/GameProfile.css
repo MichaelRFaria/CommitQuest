@@ -45,7 +45,7 @@
 
 /* chrome notification foreground */
 #levelProgressBar::-webkit-progress-value {
-    background-color: #238636 !important;
+    background-color: #526791 !important;
 }
 
 /* chrome notification background */
@@ -57,7 +57,7 @@
 
 /* firefox notification foreground */
 #levelProgressBar::-moz-progress-bar {
-    background-color: #238636 !important;
+    background-color: #526791 !important;
 }
 
 /* firefox notification background */
@@ -69,5 +69,5 @@
 
 /* IE notification foreground */
 #levelProgressBar {
-    color: #238636;
+    color: #526791;
 }

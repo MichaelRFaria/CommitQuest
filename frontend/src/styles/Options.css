@@ -28,11 +28,11 @@
 
 /* classes would be better for buttons */
 #optionsContainer > div > button {
-    background-color: #262c36;
+    background-color: #526791;
     color: white;
 
     border-radius: 0.5vw;
-    border: 0;
+    border: 1px solid #3c434b;
 
     width: 80%;
 
@@ -42,11 +42,11 @@
 }
 
 #optionsTimeControls > div > button {
-    background-color: #262c36;
+    background-color: #526791;
     color: white;
 
     border-radius: 0.5vw;
-    border: 0;
+    border: 1px solid #3c434b;
 
     width: 80%;
 
@@ -80,11 +80,19 @@
 }
 
 #optionsContainer > div > #deleteAndResetAccountOption {
-    color: #a62828;
+    color: white;
+    font-weight: bold;
 }
 
 #optionsContainer select {
-    background-color: #262c36;
+    background-color: #526791;
     color: white;
     border-radius: 0.5vw;
+    border: 1px solid #3c434b;
+}
+
+
+/* doesnt work on firefox but seems to work on other browsers */
+#optionsContainer input:checked {
+    background-color: #526791;
 }

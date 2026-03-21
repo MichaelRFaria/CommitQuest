@@ -7,11 +7,11 @@
     color: #ffffff;
 
     padding: 0 1rem 1rem 1rem;
-    border: 1px solid #353c44;
+    border: 1px solid #3c434b;
     border-radius: 1rem;
 
     opacity: 0;
-    background-color: #0d1117;
+    background-color: #282c34;
 
     transform: translate(-50%, -50%) translateY(-50vh);
     transition: opacity 0.5s, transform 0.5s;
@@ -29,7 +29,7 @@
     justify-content: space-between;
     width: 100%;
 
-    background-color: #0d1117;
+    background-color: #282c34;
 }
 
 /* alert exit button */
@@ -43,8 +43,8 @@
     font-size: 1rem;
     line-height: 1;
 
-    background-color: #0d1117;
-    border: 1px solid white;
+    background-color: #282c34;
+    border: 1px solid #3c434b;
 
     color: #ffffff;
 
@@ -67,7 +67,7 @@
 
     cursor: pointer;
 
-    background-color: #262c36;
+    background-color: #31343f;
     color: white;
 
     border-radius: 0.5vw;

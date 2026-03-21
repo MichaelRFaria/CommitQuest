@@ -7,11 +7,11 @@
     color: #ffffff;
 
     padding: 1vw;
-    border: 1px solid #353c44;
+    border: 1px solid #3c434b;
     border-radius: 1vw;
 
     opacity: 0;
-    background-color: #0d1117;
+    background-color: #282c34;
 
     transform: translateX(30vw);
     transition: opacity 0.5s, transform 0.5s;

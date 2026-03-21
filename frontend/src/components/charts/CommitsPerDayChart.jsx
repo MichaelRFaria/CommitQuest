@@ -7,9 +7,9 @@ export default function CommitsPerDayChart({commitsPerDay}) {
                 responsive
                 data={commitsPerDay}
                 margin={{
-                    top: 10,
-                    right: 10,
-                    left: 0,
+                    top: 0,
+                    right: 20,
+                    left: 20,
                     bottom: 0,
                 }}
             >
@@ -18,7 +18,7 @@ export default function CommitsPerDayChart({commitsPerDay}) {
                 <YAxis width="auto"/>
                 <Tooltip/>
                 <Legend/>
-                <Bar dataKey="commits" name="Commits" fill="#8352df"/>
+                <Bar dataKey="commits" name="Commits" fill="#526791"/>
             </BarChart>
         </ResponsiveContainer>
     )

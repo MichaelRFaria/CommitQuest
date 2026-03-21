@@ -7,13 +7,13 @@ export default function PointsPerDayChart({pointsPerDay}) {
                 responsive
                 data={pointsPerDay}
                 margin={{
-                    top: 10,
-                    right: 10,
-                    left: 0,
+                    top: 0,
+                    right: 20,
+                    left: 20,
                     bottom: 0,
                 }}
             >
-                <Line type="monotone" dataKey="points" name="Points" stroke="#8352df" activeDot={{r: 8}}/>
+                <Line type="monotone" dataKey="points" name="Points" stroke="#526791" activeDot={{r: 8}}/>
                 <CartesianGrid strokeDasharray="3 3"/>
                 <XAxis dataKey="date"/>
                 <YAxis width="auto"/>

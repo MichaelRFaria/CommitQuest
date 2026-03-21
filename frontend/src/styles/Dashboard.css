@@ -4,18 +4,18 @@
     grid-template-rows: 30% 70%;
 
     text-align: center;
-    background-color: #010409;
+    background-color: #282c34;
     padding: 1vw;
     min-height: 100vh;
 }
 
 #dashboardContainer > div {
-    border: 1px solid #353c44;
+    border: 1px solid #3c434b;
     border-radius: 2vw;
 
     margin: 1vh;
 
-    background-color: #0d1117;
+    background-color: #31343f;
 }
 
 #dashboardContainer > #userStreak {

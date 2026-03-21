@@ -6,13 +6,19 @@ export default function CommitsPerRepoChart({commitsPerRepo}) {
             {(commitsPerRepo.length > 0) ? (
                 <ResponsiveContainer>
                     <PieChart
+                        margin={{
+                            top: 0,
+                            right: 20,
+                            left: 20,
+                            bottom: 0,
+                        }}
                         responsive
                     >
                         <Pie
                             data={commitsPerRepo}
                             nameKey="repo"
                             dataKey="commits"
-                            fill="#8352df"
+                            fill="#526791"
                             label
                         />
                         <Tooltip/>
