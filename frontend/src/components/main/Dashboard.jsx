@@ -3,7 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {
     getCodePerDay,
     getCommitsPerDay,
-    getCommitsPerRepo,
+    getCommitsPerRepoTruncated,
     getCommitsPerRepoSummed,
     getCurrentUser, getLastCommitDate,
     getPointsPerDay
@@ -21,7 +21,7 @@ export default function Dashboard() {
     const [loading, setLoading] = useState(true);
 
     const [commitsPerDay, setCommitsPerDay] = useState([]);
-    const [commitsPerRepo, setCommitsPerRepo] = useState([]);
+    const [commitsPerRepoTruncated, setCommitsPerRepoTruncated] = useState([]);
     const [commitsPerRepoSummed, setCommitsPerRepoSummed] = useState([]);
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
@@ -41,9 +41,9 @@ export default function Dashboard() {
             setTimeframeEnd(commitsPerDay[commitsPerDay.length - 1].date);
             //console.log(commitsPerDay)
         })
-        getCommitsPerRepo(statsTimeframe, statsOffset, onlyScoring).then(commitsPerRepo => {
-            setCommitsPerRepo(commitsPerRepo);
-            //console.log(commitsPerRepo)
+        getCommitsPerRepoTruncated(statsTimeframe, onlyScoring).then(commitsPerRepoTruncated => {
+            setCommitsPerRepoTruncated(commitsPerRepoTruncated);
+            //console.log(commitsPerRepoTruncated)
         })
         getCommitsPerRepoSummed(statsTimeframe, statsOffset, onlyScoring).then(commitsPerRepoSummed => {
             setCommitsPerRepoSummed(commitsPerRepoSummed)
@@ -98,7 +98,7 @@ export default function Dashboard() {
             </div>
             <div id="statistics">
                 <Statistics user={user} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}
-                            commitsPerDay={commitsPerDay} commitsPerRepo={commitsPerRepo}
+                            commitsPerDay={commitsPerDay} commitsPerRepoTruncated={commitsPerRepoTruncated}
                             commitsPerRepoSummed={commitsPerRepoSummed}
                             pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>
             </div>

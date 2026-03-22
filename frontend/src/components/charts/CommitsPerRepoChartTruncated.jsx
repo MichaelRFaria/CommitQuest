@@ -1,9 +1,9 @@
 import {Pie, PieChart, ResponsiveContainer, Tooltip} from "recharts";
 
-export default function CommitsPerRepoChart({commitsPerRepo}) {
+export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated}) {
     return (
         <>
-            {(commitsPerRepo.length > 0) ? (
+            {(commitsPerRepoTruncated.length > 0) ? (
                 <ResponsiveContainer>
                     <PieChart
                         margin={{
@@ -15,7 +15,7 @@ export default function CommitsPerRepoChart({commitsPerRepo}) {
                         responsive
                     >
                         <Pie
-                            data={commitsPerRepo}
+                            data={commitsPerRepoTruncated}
                             nameKey="repo"
                             dataKey="commits"
                             fill="#526791"
@@ -25,7 +25,13 @@ export default function CommitsPerRepoChart({commitsPerRepo}) {
                     </PieChart>
                 </ResponsiveContainer>
             ) : (
-                <div style={{width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
+                <div style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexDirection: 'column'
+                }}>
                     <p>No commits made this day/week/month!</p>
                     <p>Try changing the statistics timeframe or making some commits to view this pie chart!</p>
                 </div>

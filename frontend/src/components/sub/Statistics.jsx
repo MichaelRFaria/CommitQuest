@@ -2,7 +2,7 @@ import "../../styles/UserProfile.css";
 import {useEffect, useState} from "react";
 import {getCodePerDay, getCommitsPerDay, getCommitsPerRepo, getPointsPerDay} from "../../api/api";
 import CommitsPerDayChart from "../charts/CommitsPerDayChart";
-import CommitsPerRepoChart from "../charts/CommitsPerRepoChart";
+import CommitsPerRepoChartTruncated from "../charts/CommitsPerRepoChartTruncated";
 import PointsPerDayChart from "../charts/PointsPerDayChart";
 import CodePerDayChart from "../charts/CodePerDayChart";
 import CommitsPerRepoChartSummed from "../charts/CommitsPerRepoChartSummed";
@@ -15,7 +15,7 @@ export default function Statistics({
                                        timeframeStart,
                                        timeframeEnd,
                                        commitsPerDay,
-                                       commitsPerRepo,
+                                       commitsPerRepoTruncated,
                                        commitsPerRepoSummed,
                                        pointsPerDay,
                                        codePerDay
@@ -42,7 +42,7 @@ export default function Statistics({
                 <div style={{width: '100%', display: 'flex'}}>
                     <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
                         <h3>Commits per repo truncated:</h3>
-                        <CommitsPerRepoChart commitsPerRepo={commitsPerRepo}/>
+                        <CommitsPerRepoChartTruncated commitsPerRepoTruncated={commitsPerRepoTruncated}/>
                     </div>
                     <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
                         <h3>Commits per repo summed:</h3>

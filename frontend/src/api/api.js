@@ -6,8 +6,8 @@ export async function getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring)
     return await fetchUrl(`/api/analytics/commits-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
-export async function getCommitsPerRepo(statsTimeframe, onlyScoring) {
-    return await fetchUrl(`/api/analytics/commits-per-repo?timeframe=${statsTimeframe}&only_scoring=${onlyScoring}`);
+export async function getCommitsPerRepoTruncated(statsTimeframe, onlyScoring) {
+    return await fetchUrl(`/api/analytics/commits-per-repo-truncated?timeframe=${statsTimeframe}&only_scoring=${onlyScoring}`);
 }
 
 export async function getCommitsPerRepoSummed(statsTimeframe, statsOffset, onlyScoring) {

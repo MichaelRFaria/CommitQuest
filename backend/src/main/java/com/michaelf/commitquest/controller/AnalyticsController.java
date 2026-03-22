@@ -30,9 +30,9 @@ public class AnalyticsController {
         return analyticsService.getCommitsPerDay(principal, timeframe, offset, only_scoring);
     }
 
-    @GetMapping("/commits-per-repo")
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Boolean only_scoring) {
-        return analyticsService.getCommitsPerRepo(principal, timeframe, only_scoring);
+    @GetMapping("/commits-per-repo-truncated")
+    public List<CommitsPerRepoObj> getCommitsPerRepoTruncated(@AuthenticationPrincipal OAuth2User principal, @RequestParam String timeframe, @RequestParam Boolean only_scoring) {
+        return analyticsService.getCommitsPerRepoTruncated(principal, timeframe, only_scoring);
     }
 
     @GetMapping("/commits-per-repo-summed")

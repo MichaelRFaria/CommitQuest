@@ -42,7 +42,7 @@ public class AnalyticsService {
         };
     }
 
-    public List<CommitsPerRepoObj> getCommitsPerRepo(@AuthenticationPrincipal OAuth2User principal, String timeframe, Boolean onlyScoring) {
+    public List<CommitsPerRepoObj> getCommitsPerRepoTruncated(@AuthenticationPrincipal OAuth2User principal, String timeframe, Boolean onlyScoring) {
         User userInDb = getUser(principal);
 
         return switch (timeframe) {
