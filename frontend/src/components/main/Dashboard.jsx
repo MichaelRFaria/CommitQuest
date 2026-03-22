@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {
     getCodePerDay,
@@ -31,7 +31,7 @@ export default function Dashboard() {
     const [timeframeStart, setTimeframeStart] = useState("");
     const [timeframeEnd, setTimeframeEnd] = useState("");
 
-    const getStatistics = (statsTimeframe, statsOffset, onlyScoring) => {
+    const getStatistics = useCallback((statsTimeframe, statsOffset, onlyScoring) => {
         getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring).then(commitsPerDay => {
             setCommitsPerDay(commitsPerDay);
 
@@ -63,7 +63,7 @@ export default function Dashboard() {
         getCurrentUser().then(user => {
             setUser(user)
         })
-    }
+    },[])
 
     useEffect(() => {
         getCurrentUser().then(user => {
@@ -72,7 +72,6 @@ export default function Dashboard() {
                 // todo add error message, need to login etc
             } else {
                 setUser(user);
-                getStatistics("daily", 0, false);
                 setLoading(false);
             }
         })
