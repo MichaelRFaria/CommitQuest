@@ -1,21 +1,26 @@
+//
+// DATE CONVERSION FUNCTIONS
+//
+
 // simple helper function to convert a string from the yyyy-mm-dd date format to a human-readable format
 // 2025-01-23 -> "23 January 2025"
+const monthNumToWord = {
+    "01": "January",
+    "02": "February",
+    "03": "March",
+    "04": "April",
+    "05": "May",
+    "06": "June",
+    "07": "July",
+    "08": "August",
+    "09": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+}
+
 export function convertDateToReadable(date) {
     let [y, m, d] = date.split('-');
-    const monthNumToWord = {
-        "01": "January",
-        "02": "February",
-        "03": "March",
-        "04": "April",
-        "05": "May",
-        "06": "June",
-        "07": "July",
-        "08": "August",
-        "09": "September",
-        "10": "October",
-        "11": "November",
-        "12": "December"
-    }
 
     if (d !== undefined && d.startsWith('0')) { // stripping preceding 0 from day. e.g "09 March 2026" should be "9 March 2026"
         d = d.charAt(1);
@@ -51,6 +56,25 @@ export function getStreakStartDateReadable(currStreakDate, streakLength) {
     const rearragnedDate =  `${y}-${m}-${d}`;
     return convertDateToReadable(rearragnedDate);
 }
+
+export function convertChartDate(date, scale) {
+    let [y, m, d] = date.split('-'); // yyyy-mm-dd
+
+    switch (scale) {
+        case "daily": case "weekly": // todo weekly should have some sort of unique format but everything seems to long
+            if (d !== undefined && d.startsWith('0')) { // stripping preceding 0 from day. e.g "09 March 2026" should be "9 March 2026"
+                d = d.charAt(1);
+            }
+            m = monthNumToWord[m].substring(0,3);
+            return `${d} ${m}`;
+        case "monthly":
+            return monthNumToWord[m].substring(0,3);
+    }
+}
+
+//
+// PLAYER POINTS/LEVEL FUCNTIONS
+//
 
 // level = ceil(sqrt(totalPoints / k)) where k is tuning constant
 

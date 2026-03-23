@@ -14,6 +14,7 @@ import Statistics from "../sub/Statistics";
 import Options from "../sub/Options";
 import Streak from "../sub/Streak";
 import "../../styles/Dashboard.css";
+import {convertChartDate} from "../../utils/utilFuncs";
 
 export default function Dashboard() {
     const navigate = useNavigate();
@@ -33,7 +34,9 @@ export default function Dashboard() {
 
     const getStatistics = useCallback((statsTimeframe, statsOffset, onlyScoring) => {
         getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring).then(commitsPerDay => {
-            setCommitsPerDay(commitsPerDay);
+            setCommitsPerDay(commitsPerDay.map(item => ({
+                ...item, date: convertChartDate(item.date, statsTimeframe)
+            })))
 
             // we do this here as opposed to in Statistics.jsx, to ensure that commitsPerDay is not empty
             // commitsPerDay is ordered so index 0, is the earliest date, and index length-1 is the latest date
@@ -50,11 +53,15 @@ export default function Dashboard() {
             console.log(commitsPerRepoSummed)
         })
         getPointsPerDay(statsTimeframe, statsOffset, onlyScoring).then(pointsPerDay => {
-            setPointsPerDay(pointsPerDay);
+            setPointsPerDay(pointsPerDay.map(item => ({
+                ...item, date: convertChartDate(item.date, statsTimeframe)
+            })))
             //console.log(pointsPerDay)
         })
         getCodePerDay(statsTimeframe, statsOffset, onlyScoring).then(codePerDay => {
-            setCodePerDay(codePerDay);
+            setCodePerDay(codePerDay.map(item => ({
+                ...item, date: convertChartDate(item.date, statsTimeframe)
+            })))
             //console.log(codePerDay)
         })
         getLastCommitDate().then(lastCommitDate => {

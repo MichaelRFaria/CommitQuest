@@ -16,7 +16,7 @@ export default function CodePerDayChart({codePerDay}) {
                 <Line type="monotone" dataKey="additions" name="Additions" stroke="#238636" activeDot={{r: 8}}/>
                 <Line type="monotone" dataKey="deletions" name="Deletions" stroke="#a62828" activeDot={{r: 8}}/>
                 <CartesianGrid strokeDasharray="3 3"/>
-                <XAxis dataKey="date"/>
+                <XAxis dataKey="date" angle={-45} height={40} interval={1} tickMargin={15}/>
                 <YAxis width="auto"/>
                 <Tooltip/>
                 <Legend/>

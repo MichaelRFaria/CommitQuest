@@ -15,7 +15,7 @@ export default function PointsPerDayChart({pointsPerDay}) {
             >
                 <Line type="monotone" dataKey="points" name="Points" stroke="#526791" activeDot={{r: 8}}/>
                 <CartesianGrid strokeDasharray="3 3"/>
-                <XAxis dataKey="date"/>
+                <XAxis dataKey="date" angle={-45} height={40} interval={1} tickMargin={15}/>
                 <YAxis width="auto"/>
                 <Tooltip/>
                 <Legend/>
