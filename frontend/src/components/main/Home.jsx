@@ -28,10 +28,10 @@ export default function Home() {
 
             <div id="homeLinksContainer">
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
-                    <button><img src="/assets/github-logo.svg"/>Sign in with GitHub</button>
+                    <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub</button>
                 </a>
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-repo">
-                    <button><img src="/assets/github-logo.svg"/>Sign in with GitHub (grant access to private
+                    <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub (grant access to private
                         repositories)
                     </button>
                 </a>

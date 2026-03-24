@@ -46,7 +46,8 @@ async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});
         if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
+            console.error(`Response status: ${response.status}`);
+            return null;
         }
 
         return await response.json();

@@ -1,4 +1,3 @@
-import {useNavigate} from "react-router-dom";
 import "../../styles/Information.css"
 
 export default function Information() {
@@ -6,7 +5,7 @@ export default function Information() {
         <div id="informationContainer">
             <div id="informationNavbar">
                 <ul>
-                    {/* these bookmarks point to span tags above the headings to ensure the headings aren't hidden by the navbar which is float */}
+                    {/* these bookmarks point to span tags above the headings to ensure the headings aren't hidden by the navbar which is uses fixed CSS positioning */}
                     <li><a href="#overview">Overview</a></li>
                     <li><a href="#the-story">The Story</a></li>
                     <li><a href="#features">Features</a></li>

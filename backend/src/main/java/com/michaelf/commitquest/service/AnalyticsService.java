@@ -29,6 +29,11 @@ public class AnalyticsService {
     public List<CommitsPerDayObj> getCommitsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
         User userInDb = getUser(principal);
 
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
+
         return switch (timeframe) {
             case "daily" ->
                     this.githubCommitRepository.findGithubCommitByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
@@ -44,6 +49,11 @@ public class AnalyticsService {
 
     public List<CommitsPerRepoObj> getCommitsPerRepoTruncated(@AuthenticationPrincipal OAuth2User principal, String timeframe, Boolean onlyScoring) {
         User userInDb = getUser(principal);
+
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
 
         return switch (timeframe) {
             case "daily" ->
@@ -61,6 +71,11 @@ public class AnalyticsService {
     public List<CommitsPerRepoObj> getCommitsPerRepoSummed(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
         User userInDb = getUser(principal);
 
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
+
         return switch (timeframe) {
             case "daily" ->
                     this.githubCommitRepository.findGithubCommitByUserGroupByRepoAndDaySummed(userInDb.getId(), offset, onlyScoring);
@@ -76,6 +91,11 @@ public class AnalyticsService {
 
     public List<PointsPerDayObj> getPointsPerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
         User userInDb = getUser(principal);
+
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
 
         return switch (timeframe) {
             case "daily" ->
@@ -93,6 +113,11 @@ public class AnalyticsService {
     public List<CodePerDayObj> getCodePerDay(@AuthenticationPrincipal OAuth2User principal, String timeframe, Integer offset, Boolean onlyScoring) {
         User userInDb = getUser(principal);
 
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
+
         return switch (timeframe) {
             case "daily" ->
                     this.githubCommitRepository.findAdditionsAndDeletionsAwardedByUserGroupByDay(userInDb.getId(), offset, onlyScoring);
@@ -108,6 +133,11 @@ public class AnalyticsService {
 
     public LocalDate getLastCommitDate(@AuthenticationPrincipal OAuth2User principal) {
         User userInDb = getUser(principal);
+
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
 
         return this.githubCommitRepository.findLastGithubCommitByUser(userInDb.getId());
     }

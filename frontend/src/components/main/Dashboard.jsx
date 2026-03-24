@@ -70,7 +70,7 @@ export default function Dashboard() {
         getCurrentUser().then(user => {
             setUser(user)
         })
-    },[])
+    }, [])
 
     useEffect(() => {
         getCurrentUser().then(user => {
@@ -103,7 +103,7 @@ export default function Dashboard() {
                 <Options getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
-                <Statistics user={user} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}
+                <Statistics timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}
                             commitsPerDay={commitsPerDay} commitsPerRepoTruncated={commitsPerRepoTruncated}
                             commitsPerRepoSummed={commitsPerRepoSummed}
                             pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>

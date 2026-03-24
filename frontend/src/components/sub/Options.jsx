@@ -129,8 +129,8 @@ export default function Options({getStatistics}) {
     }, [statsTimeframe]);
 
     useEffect(() => {
-        getStatistics(statsTimeframe,statsOffset,onlyScoring);
-    },[statsTimeframe,statsOffset,onlyScoring])
+        getStatistics(statsTimeframe, statsOffset, onlyScoring);
+    }, [statsTimeframe, statsOffset, onlyScoring])
 
     return (
         <div id="optionsContainer">

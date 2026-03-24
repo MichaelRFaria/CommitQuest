@@ -29,7 +29,7 @@ public class PointsService {
         return (int) Math.floor((baseCommitPoints + additionsPoints + deletionsPoints) * dailyScaling * streakMultiplier);
     }
 
-    // method to check if the user still has a streak of commiting, and returns the appropriate multiplier based on the streak length
+    // method to check if the user still has a streak of committing, and returns the appropriate multiplier based on the streak length
     private double calculateStreak(User currentUser) {
         Streak streak = streakRepository.findStreakByUser(currentUser);
 
@@ -38,7 +38,7 @@ public class PointsService {
 
         if (lastCommitDate.plusDays(1).equals(LocalDate.now())) { // if last commit date was yesterday, increment streak counter
             streak.incrementCurrentStreak();
-            if (streak.getCurrentStreak() > streak.getLongestStreak()) { // if current streak is greater than longest streak, set longest streak to current streak
+            if (streak.getCurrentStreak() > streak.getLongestStreak()) { // if current streak is greater than the longest streak, set the longest streak to the current streak
                 streak.setLongestStreak(streak.getCurrentStreak());
             }
             streakRepository.save(streak);

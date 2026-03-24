@@ -1,17 +1,15 @@
 import "../../styles/UserProfile.css";
 import {useEffect, useState} from "react";
-import {getCodePerDay, getCommitsPerDay, getCommitsPerRepo, getPointsPerDay} from "../../api/api";
+import {convertDateToReadable} from "../../utils/utilFuncs";
 import CommitsPerDayChart from "../charts/CommitsPerDayChart";
 import CommitsPerRepoChartTruncated from "../charts/CommitsPerRepoChartTruncated";
 import PointsPerDayChart from "../charts/PointsPerDayChart";
 import CodePerDayChart from "../charts/CodePerDayChart";
 import CommitsPerRepoChartSummed from "../charts/CommitsPerRepoChartSummed";
-import {convertDateToReadable} from "../../utils/utilFuncs";
 
 // ReChart graphs should use inline styling to prevent issues rendering (DOM issue)
-// could technically do some external styling but it would lead to two sources of styling (more convoluted)
+// could technically do some external styling, but it would lead to two sources of styling (more convoluted)
 export default function Statistics({
-                                       user,
                                        timeframeStart,
                                        timeframeEnd,
                                        commitsPerDay,

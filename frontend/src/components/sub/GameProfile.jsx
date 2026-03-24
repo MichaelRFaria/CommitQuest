@@ -9,7 +9,8 @@ import {useEffect} from "react";
 
 export default function GameProfile({user}) {
     useEffect(() => {
-        console.log(user);
+        //console.log(user);
+        //console.log("user points" + user.totalPoints)
     }, []);
 
     return (

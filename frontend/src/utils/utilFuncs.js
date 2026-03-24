@@ -32,7 +32,7 @@ export function convertDateToReadable(date) {
 function getCurrentDate() {
     const date = new Date().toLocaleDateString().replaceAll("/", "-");
     //console.log(date);
-    const [d, m, y] = date.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd so it is the same format as Java LocalDate type, which the DB uses
+    const [d, m, y] = date.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd, so it is the same format as Java LocalDate type, which the DB uses
     //console.log(y.concat(m,d))
     return `${y}-${m}-${d}`;
 }
@@ -52,7 +52,7 @@ export function getStreakStartDate(currStreakDate, streakLength) {
 export function getStreakStartDateReadable(currStreakDate, streakLength) {
     const date = getStreakStartDate(currStreakDate, streakLength);
     const stringDate = date.toLocaleDateString().replaceAll("/", "-");
-    const [d, m, y] = stringDate.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd so it is the same format as Java LocalDate type, which the DB uses
+    const [d, m, y] = stringDate.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd, so it is the same format as Java LocalDate type, which the DB uses
     const rearragnedDate =  `${y}-${m}-${d}`;
     return convertDateToReadable(rearragnedDate);
 }
@@ -73,7 +73,7 @@ export function convertChartDate(date, scale) {
 }
 
 //
-// PLAYER POINTS/LEVEL FUCNTIONS
+// PLAYER POINTS/LEVEL FUNCTIONS
 //
 
 // level = ceil(sqrt(totalPoints / k)) where k is tuning constant

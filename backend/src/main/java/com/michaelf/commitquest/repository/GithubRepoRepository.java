@@ -14,6 +14,7 @@ public interface GithubRepoRepository extends CrudRepository<GithubRepo, Long> {
 
     Optional<List<GithubRepo>> findGithubReposByUser(User user);
 
-    @Transactional // needed to prevent jakarta.persistence.TransactionRequiredException
+    @Transactional
+        // needed to prevent jakarta.persistence.TransactionRequiredException
     void deleteAllByUserId(Long user_id);
 }

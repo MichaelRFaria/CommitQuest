@@ -1,7 +1,6 @@
 package com.michaelf.commitquest.controller;
 
 import com.michaelf.commitquest.entity.User;
-import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.GithubRepoRepository;
 import com.michaelf.commitquest.repository.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -19,12 +18,10 @@ public class UserController {
 
     private final UserRepository userRepository;
     private final GithubRepoRepository githubRepoRepository;
-    private final GithubCommitRepository githubCommitRepository;
 
-    public UserController(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository) {
+    public UserController(UserRepository userRepository, GithubRepoRepository githubRepoRepository) {
         this.userRepository = userRepository;
         this.githubRepoRepository = githubRepoRepository;
-        this.githubCommitRepository = githubCommitRepository;
     }
 
     @GetMapping
