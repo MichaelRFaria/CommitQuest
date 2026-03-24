@@ -38,6 +38,10 @@
     text-decoration: none;
 }
 
+#informationNavbar li:last-child > a {
+    color: #238636;
+}
+
 #informationNavbar li:hover, #informationNavbar a:hover {
     background-color: #282c34;
 }
