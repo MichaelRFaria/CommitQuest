@@ -1,10 +1,27 @@
-import {useEffect} from "react";
-import {useNavigate} from "react-router-dom";
+import {useEffect, useState} from "react";
+import {useLocation, useNavigate} from "react-router-dom";
 import {getCurrentUser} from "../../api/api";
 import "../../styles/Home.css";
+import Notification from "../sub/Notification";
 
 export default function Home() {
     const navigate = useNavigate();
+    const navPassedState = useLocation();
+
+    const [notificationMessage, setNotificationMessage] = useState("");
+    const [notificationVisibility, setNotificationVisibility] = useState(false);
+    const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
+    const [notificationTimer, setNotificationTimer] = useState(0);
+
+    const displayNotification = (message, renderProgress, time) => {
+        setNotificationMessage(message);
+        setNotificationProgressIsRendered(renderProgress);
+        setNotificationTimer(time);
+        setNotificationVisibility(true);
+        setTimeout(() => {
+            setNotificationVisibility(false);
+        }, time);
+    }
 
     useEffect(() => {
         getCurrentUser().then(user => {
@@ -13,6 +30,12 @@ export default function Home() {
             }
         })
     }, []);
+
+    useEffect(() => {
+        if (navPassedState.state !== null) {
+            displayNotification(navPassedState.state.message, true, 3000);
+        }
+    }, [navPassedState])
 
     return (
         <div id="homeContainer">
@@ -24,19 +47,25 @@ export default function Home() {
             <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits,
                 build streaks, and earn
                 points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
-            <p id="homeInformationLink" onClick={() => navigate("/information")}>Click me to find more information!</p> {/*todo this link sucks, maybe use navbar, but that would look ugly. something clean, simple*/}
+            <p id="homeInformationLink" onClick={() => navigate("/information")}>Click me to find more
+                information!</p> {/*todo this link sucks, maybe use navbar, but that would look ugly. something clean, simple*/}
 
             <div id="homeLinksContainer">
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
                     <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub</button>
                 </a>
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-repo">
-                    <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub (grant access to private
+                    <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub (grant access to
+                        private
                         repositories)
                     </button>
                 </a>
-                <a href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz" id="homeReviewAccessLink">Review and revoke GitHub app access</a>
+                <a href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz"
+                   id="homeReviewAccessLink">Review and revoke GitHub app access</a>
             </div>
+            <Notification message={notificationMessage} isVisible={notificationVisibility}
+                          progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
+                          onClick={() => setNotificationVisibility(false)}/>
         </div>
     )
 }

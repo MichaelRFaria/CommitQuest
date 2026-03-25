@@ -110,7 +110,7 @@ export default function Options({getStatistics}) {
             setNotificationMessage("Deleting account...")
             setAlertVisibility(false);
             await deleteAccount(); // add alt message based on result
-            navigate("/"); // not ideal, but deleting user obj in dashboard or similar causes temporary loop between home and dashboard when logging in
+            navigate("/", {state: {message: "Account deleted!"}}); // not ideal, but deleting user obj in dashboard or similar causes temporary loop between home and dashboard when logging in
         }
         displayAlert(message, callDeleteAccount, () => setAlertVisibility(false));
     }
