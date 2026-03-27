@@ -1,16 +1,28 @@
 import "../../styles/GameProfile.css";
 import {
+    calculateLeaderboardPercentile,
     calculatePlayerLevel,
     calculatePlayerPointsThisLevel,
     calculatePlayerPointsToLevelUp,
     calculateProgressBarPercentage
 } from "../../utils/utilFuncs";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
+import {getTotalNumberOfUsers, getUserRanking} from "../../api/api";
 
 export default function GameProfile({user}) {
+    const [userRanking, setUserRanking] = useState(1);
+    const [numberOfUsers, setNumberOfUsers] = useState(1);
+
+
     useEffect(() => {
-        //console.log(user);
-        //console.log("user points" + user.totalPoints)
+        getUserRanking().then(userRanking => {
+            //console.log(userRanking)
+            setUserRanking(userRanking)
+        })
+        getTotalNumberOfUsers().then(numberOfUsers => {
+            //console.log(numberOfUsers)
+            setNumberOfUsers(numberOfUsers)
+        })
     }, []);
 
     return (
@@ -26,7 +38,11 @@ export default function GameProfile({user}) {
                 </div>
                 <progress id="levelProgressBar" value={calculateProgressBarPercentage(user.totalPoints)}
                           max="100"></progress>
-                <p>Lifetime Points Accumulated:<br/> {user.totalPoints}</p>
+                <div>
+                    <p>Lifetime Points Accumulated:<br/> {user.totalPoints}</p>
+                    <p>Ranked {userRanking} out
+                        of {numberOfUsers} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
+                </div>
             </div>
         </>
     )

@@ -29,6 +29,11 @@ public class UserController {
         return this.userRepository.findAll();
     }
 
+    @GetMapping("/number-of-users")
+    public Long getNumberOfUsers() {
+        return this.userRepository.count();
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<User> getUser(@PathVariable Long id) {
         Optional<User> optUserInDb = this.userRepository.findById(id);

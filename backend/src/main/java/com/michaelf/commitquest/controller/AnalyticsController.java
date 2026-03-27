@@ -54,4 +54,9 @@ public class AnalyticsController {
     public LocalDate getLastCommitDate(@AuthenticationPrincipal OAuth2User principal) {
         return analyticsService.getLastCommitDate(principal);
     }
+
+    @GetMapping("/user-ranking")
+    public Integer getUserRanking(@AuthenticationPrincipal OAuth2User principal) {
+        return analyticsService.getUserRanking(principal);
+    }
 }

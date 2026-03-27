@@ -116,3 +116,8 @@ export function calculateProgressBarPercentage(points) {
     // Math.floor ??
     return (pointsThisLevel / pointsToLevelUp) * 100;
 }
+
+// function to calculate the users percentile ranking on the leaderboard
+export function calculateLeaderboardPercentile(ranking, numOfUsers) {
+    return ((ranking / numOfUsers) * 100).toFixed(1);
+}

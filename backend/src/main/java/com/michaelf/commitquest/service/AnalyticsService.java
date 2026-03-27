@@ -142,6 +142,17 @@ public class AnalyticsService {
         return this.githubCommitRepository.findLastGithubCommitByUser(userInDb.getId());
     }
 
+    public Integer getUserRanking(@AuthenticationPrincipal OAuth2User principal) {
+        User userInDb = getUser(principal);
+
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
+
+        return this.userRepository.countAllByTotalPointsGreaterThan(userInDb.getTotalPoints()) + 1;
+    }
+
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
             System.out.println("principal is null, user is not authenticated");

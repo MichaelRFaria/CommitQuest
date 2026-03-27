@@ -26,6 +26,14 @@ export async function getLastCommitDate() {
     return await fetchUrl(`/api/analytics/last-commit-date`);
 }
 
+export async function getUserRanking() {
+    return await fetchUrl(`/api/analytics/user-ranking`);
+}
+
+export async function getTotalNumberOfUsers() {
+    return await fetchUrl(`/api/users/number-of-users`);
+}
+
 export async function syncGithubData() {
     return await fetchUrl("/api/sync/sync-github-data")
 }

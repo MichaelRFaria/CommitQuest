@@ -8,4 +8,6 @@ import java.util.Optional;
 // repository that handles database access with the User entity
 public interface UserRepository extends CrudRepository<User, Long> {
     Optional<User> findByGithubId(String githubId);
+
+    Integer countAllByTotalPointsGreaterThan(Integer points);
 }
