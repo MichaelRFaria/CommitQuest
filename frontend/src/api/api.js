@@ -34,6 +34,10 @@ export async function getTotalNumberOfUsers() {
     return await fetchUrl(`/api/users/number-of-users`);
 }
 
+export async function getLeaderboardData() {
+    return await fetchUrl(`/api/analytics/leaderboard-data`);
+}
+
 export async function syncGithubData() {
     return await fetchUrl("/api/sync/sync-github-data")
 }

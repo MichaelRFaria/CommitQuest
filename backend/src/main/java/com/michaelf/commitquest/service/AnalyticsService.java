@@ -1,12 +1,9 @@
 package com.michaelf.commitquest.service;
 
+import com.michaelf.commitquest.dto.*;
 import com.michaelf.commitquest.entity.User;
 import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.UserRepository;
-import com.michaelf.commitquest.dto.CodePerDayObj;
-import com.michaelf.commitquest.dto.CommitsPerDayObj;
-import com.michaelf.commitquest.dto.CommitsPerRepoObj;
-import com.michaelf.commitquest.dto.PointsPerDayObj;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
@@ -151,6 +148,10 @@ public class AnalyticsService {
         }
 
         return this.userRepository.countAllByTotalPointsGreaterThan(userInDb.getTotalPoints()) + 1;
+    }
+
+    public List<LeaderboardItemObj> getLeaderboardData() {
+        return this.userRepository.findAllUsernamesAndPointsOrderByPoints();
     }
 
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {
