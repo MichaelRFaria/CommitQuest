@@ -5,7 +5,7 @@ import {
     calculatePlayerPointsThisLevel,
     calculatePlayerPointsToLevelUp,
     calculateProgressBarPercentage
-} from "../../utils/utilFuncs";
+} from "../../utils/gameProfileFuncs";
 import {useEffect, useState} from "react";
 import {getTotalNumberOfUsers, getUserRanking} from "../../api/api";
 

@@ -1,8 +1,8 @@
 import "../../styles/Streak.css"
 import {
     convertDateToReadable,
-    getStreakStartDateReadable
 } from "../../utils/utilFuncs";
+import {getStreakStartDateReadable} from "../../utils/streakFuncs";
 
 export default function Streak({user, lastCommitDate}) {
     return (
