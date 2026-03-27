@@ -39,6 +39,7 @@ export default function Home() {
 
     return (
         <div id="homeContainer">
+            <img id="homeAppLogo" src="/assets/app-logo.svg" alt="App logo"/>
             <div id="homeTitleSection">
                 <h1>CommitQuest</h1>
                 <p>Your journey to consistent coding starts here.</p>
