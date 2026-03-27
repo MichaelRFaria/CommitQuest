@@ -11,6 +11,11 @@
     margin: 0;
 }
 
-#userStreaksContainer > div > p {
+#userStreaksContainer > div > div > p {
     margin: 0;
+}
+
+.streakUnderline {
+    font-weight: 550;
+    text-decoration: 1px white underline;
 }
