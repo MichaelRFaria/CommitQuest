@@ -8,8 +8,10 @@ import {
 } from "../../utils/gameProfileFuncs";
 import {useEffect, useState} from "react";
 import {getTotalNumberOfUsers, getUserRanking} from "../../api/api";
+import {useNavigate} from "react-router-dom";
 
 export default function GameProfile({user}) {
+    const navigate = useNavigate();
     const [userRanking, setUserRanking] = useState(1);
     const [numberOfUsers, setNumberOfUsers] = useState(1);
 
@@ -38,10 +40,11 @@ export default function GameProfile({user}) {
                 </div>
                 <progress id="levelProgressBar" value={calculateProgressBarPercentage(user.totalPoints)}
                           max="100"></progress>
-                <div>
+                <div id="gameProfilePointsAndRank">
                     <p>Lifetime Points Accumulated:<br/> {user.totalPoints}</p>
                     <p>Ranked {userRanking} out
                         of {numberOfUsers} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
+                    <p id="gameProfileLeaderboardLink" onClick={() => navigate("/leaderboard")}>View leaderboard</p>
                 </div>
             </div>
         </>

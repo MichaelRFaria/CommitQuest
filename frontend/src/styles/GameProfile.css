@@ -43,6 +43,22 @@
     background-color: #262c36;
 }
 
+#gameProfilePointsAndRank > p:not(:first-child) {
+    margin: 0;
+}
+
+#gameProfileLeaderboardLink {
+    cursor: pointer;
+    margin: 0 0 2vw;
+    font-size: 0.8rem;
+    text-decoration: 1px solid underline;
+    color: #d7d7d7;
+}
+
+#gameProfileLeaderboardLink:hover {
+    color: #949494;
+}
+
 /* chrome notification foreground */
 #levelProgressBar::-webkit-progress-value {
     background-color: #526791 !important;
