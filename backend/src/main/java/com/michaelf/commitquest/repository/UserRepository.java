@@ -14,6 +14,6 @@ public interface UserRepository extends CrudRepository<User, Long> {
 
     Integer countAllByTotalPointsGreaterThan(Integer points);
 
-    @NativeQuery("SELECT github_username, total_points FROM users ORDER BY total_points DESC")
+    @NativeQuery("SELECT u.id, u.github_username, u.avatar_url, u.total_points, COUNT(c.id), s.current_streak, s.longest_streak FROM users u, commits c, streaks s WHERE u.id = c.user_id AND u.id = s.user_id GROUP BY u.id, u.github_username, u.avatar_url, u.total_points, s.current_streak, s.longest_streak ORDER BY total_points DESC")
     List<LeaderboardItemObj> findAllUsernamesAndPointsOrderByPoints();
 }

@@ -26,6 +26,9 @@ export default function Leaderboard() {
                     <th>Position</th>
                     <th>Username</th>
                     <th>Points</th>
+                    <th>Number of Commits</th>
+                    <th>Current Streak</th>
+                    <th>Longest Streak</th>
                 </tr>
                 </thead>
 
@@ -33,8 +36,12 @@ export default function Leaderboard() {
                 {leaderboardData.map((ranking, index) =>
                     <tr>
                         <td>{index + 1}</td>
-                        <td>{ranking.username}</td>
+                        <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl} alt="Your GitHub account's profile picture"/>
+                            {ranking.username}</td>
                         <td>{ranking.points}</td>
+                        <td>{ranking.numOfCommits}</td>
+                        <td>{ranking.currentStreak}</td>
+                        <td>{ranking.longestStreak}</td>
                     </tr>
                 )}
 
