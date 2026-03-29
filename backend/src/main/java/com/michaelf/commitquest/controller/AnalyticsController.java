@@ -58,7 +58,7 @@ public class AnalyticsController {
     }
 
     @GetMapping("/leaderboard-data")
-    public List<LeaderboardItemObj> getLeaderboardData() {
-        return analyticsService.getLeaderboardData();
+    public List<LeaderboardItemObj> getLeaderboardData(@RequestParam Integer offset) {
+        return analyticsService.getLeaderboardData(offset);
     }
 }

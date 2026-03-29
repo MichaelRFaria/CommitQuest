@@ -2,6 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
     height: 100vh;
 }
 
@@ -49,4 +50,24 @@
     height: auto;
     border-radius: 1rem;
     flex-shrink: 0;
+}
+
+#leaderboardControls > button {
+    background-color: #526791;
+    color: white;
+
+    border-radius: 0.5vw;
+    border: 1px solid #3c434b;
+
+    width: 80%;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+}
+
+#leaderboardControls {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5vw;
 }

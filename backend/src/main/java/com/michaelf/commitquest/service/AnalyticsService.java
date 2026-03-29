@@ -150,8 +150,8 @@ public class AnalyticsService {
         return this.userRepository.countAllByTotalPointsGreaterThan(userInDb.getTotalPoints()) + 1;
     }
 
-    public List<LeaderboardItemObj> getLeaderboardData() {
-        return this.userRepository.findAllUsernamesAndPointsOrderByPoints();
+    public List<LeaderboardItemObj> getLeaderboardData(Integer offset) {
+        return this.userRepository.findAllUsernamesAndPointsOrderByPoints(offset);
     }
 
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {
