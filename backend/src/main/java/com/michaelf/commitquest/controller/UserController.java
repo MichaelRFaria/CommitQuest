@@ -9,6 +9,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Objects;
 import java.util.Optional;
 
 // controller for handle HTTP requests for users
@@ -52,10 +53,22 @@ public class UserController {
         }
 
         String githubId = principal.getAttribute("id").toString();
+        String githubUsername = principal.getAttribute("login").toString();
+        String avatarURL = principal.getAttribute("avatar_url").toString();
         Optional<User> optUserInDb = this.userRepository.findByGithubId(githubId);
 
         if (optUserInDb.isPresent()) {
-            return ResponseEntity.ok(optUserInDb.get());
+            // check if the user's username or avatar has changed
+            User user = optUserInDb.get();
+            if (!Objects.equals(user.getGithubUsername(), githubUsername)) {
+                user.setGithubUsername(githubUsername);
+            }
+            if (!Objects.equals(user.getAvatarUrl(), avatarURL)) {
+                user.setAvatarUrl(avatarURL);
+            }
+            this.userRepository.save(user);
+
+            return ResponseEntity.ok(user);
         } else {
             return ResponseEntity.notFound().build();
         }
