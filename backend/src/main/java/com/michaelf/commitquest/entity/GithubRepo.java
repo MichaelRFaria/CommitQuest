@@ -19,8 +19,6 @@ public class GithubRepo {
 
     private String githubRepoName;
 
-    private String githubOwnerName;
-
     @ManyToOne
     @JoinColumn(name = "user_id")
     @JsonBackReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
@@ -36,10 +34,9 @@ public class GithubRepo {
     protected GithubRepo() {
     }
 
-    public GithubRepo(String githubRepoId, String githubRepoName, String githubOwnerName, User user, String createdAt) {
+    public GithubRepo(String githubRepoId, String githubRepoName, User user, String createdAt) {
         this.githubRepoId = githubRepoId;
         this.githubRepoName = githubRepoName;
-        this.githubOwnerName = githubOwnerName;
         this.user = user;
         this.createdAt = LocalDate.parse(createdAt.substring(0, 10));
     }
@@ -61,13 +58,6 @@ public class GithubRepo {
         this.githubRepoName = githubRepoName;
     }
 
-    public String getGithubOwnerName() {
-        return githubOwnerName;
-    }
-
-    public void setGithubOwnerName(String githubOwnerName) {
-        this.githubOwnerName = githubOwnerName;
-    }
 
     public User getUser() {
         return user;

@@ -105,7 +105,7 @@ public class GithubService {
                 System.out.println("processing repo called " + jsonRepo.getGithubRepoName());
                 Optional<GithubRepo> optRepo = githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId());
                 if (optRepo.isEmpty()) { // if repo does not exist, save repo
-                    GithubRepo newRepo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), jsonRepo.getOwner().getGithubOwnerName(), currentUser, jsonRepo.getCreatedAt());
+                    GithubRepo newRepo = new GithubRepo(jsonRepo.getGithubRepoId(), jsonRepo.getGithubRepoName(), currentUser, jsonRepo.getCreatedAt());
                     githubRepoRepository.save(newRepo);
                 } else if (!Objects.equals(githubRepoRepository.findByGithubRepoId(jsonRepo.getGithubRepoId()).get().getGithubRepoName(), jsonRepo.getGithubRepoName())) { // otherwise, repo exists, but if the name is mismatched, rename the repo - prevents
                     GithubRepo repoInDb = optRepo.get();
