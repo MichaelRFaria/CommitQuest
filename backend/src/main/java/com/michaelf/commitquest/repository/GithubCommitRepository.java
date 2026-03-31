@@ -20,9 +20,6 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     // given a date and a user, finds the number of commits by that user on that day
     Integer countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate date, User user);
 
-    @NativeQuery("SELECT MAX(committed_at) FROM commits WHERE user_id = ?")
-    LocalDate findLastGithubCommitByUser(Long user_id);
-
     // can't pass timeframe as a parameter into query (params not allowed within functions maybe?) so having separate queries for each timeframe (day/week/month) is the solution for now
 
     // these queries are super long and there is probably a better way to do all of these, the important bits are:

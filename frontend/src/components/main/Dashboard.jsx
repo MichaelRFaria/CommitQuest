@@ -5,7 +5,7 @@ import {
     getCommitsPerDay,
     getCommitsPerRepoTruncated,
     getCommitsPerRepoSummed,
-    getCurrentUser, getLastCommitDate,
+    getCurrentUser,
     getPointsPerDay
 } from "../../api/api";
 import UserProfile from "../sub/UserProfile";
@@ -26,8 +26,6 @@ export default function Dashboard() {
     const [commitsPerRepoSummed, setCommitsPerRepoSummed] = useState([]);
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
-
-    const [lastCommitDate, setLastCommitDate] = useState("");
 
     const [timeframeStart, setTimeframeStart] = useState("");
     const [timeframeEnd, setTimeframeEnd] = useState("");
@@ -64,9 +62,6 @@ export default function Dashboard() {
             })))
             //console.log(codePerDay)
         })
-        getLastCommitDate().then(lastCommitDate => {
-            setLastCommitDate(lastCommitDate)
-        })
         getCurrentUser().then(user => {
             setUser(user)
         })
@@ -91,7 +86,7 @@ export default function Dashboard() {
     return (
         <div id="dashboardContainer">
             <div id="userStreak">
-                <Streak user={user} lastCommitDate={lastCommitDate}/>
+                <Streak user={user}/>
             </div>
             <div id="gameProfile">
                 <GameProfile user={user}/>

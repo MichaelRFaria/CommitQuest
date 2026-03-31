@@ -22,10 +22,6 @@ export async function getCodePerDay(statsTimeframe, statsOffset, onlyScoring) {
     return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
-export async function getLastCommitDate() {
-    return await fetchUrl(`/api/analytics/last-commit-date`);
-}
-
 export async function getUserRanking() {
     return await fetchUrl(`/api/analytics/user-ranking`);
 }

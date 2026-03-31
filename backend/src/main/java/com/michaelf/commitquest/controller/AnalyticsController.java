@@ -47,11 +47,6 @@ public class AnalyticsController {
         return analyticsService.getCodePerDay(principal, timeframe, offset, only_scoring);
     }
 
-    @GetMapping("/last-commit-date")
-    public LocalDate getLastCommitDate(@AuthenticationPrincipal OAuth2User principal) {
-        return analyticsService.getLastCommitDate(principal);
-    }
-
     @GetMapping("/user-ranking")
     public Integer getUserRanking(@AuthenticationPrincipal OAuth2User principal) {
         return analyticsService.getUserRanking(principal);

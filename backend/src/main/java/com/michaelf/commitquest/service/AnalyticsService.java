@@ -128,17 +128,6 @@ public class AnalyticsService {
         };
     }
 
-    public LocalDate getLastCommitDate(@AuthenticationPrincipal OAuth2User principal) {
-        User userInDb = getUser(principal);
-
-        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
-        if (userInDb == null) {
-            return null;
-        }
-
-        return this.githubCommitRepository.findLastGithubCommitByUser(userInDb.getId());
-    }
-
     public Integer getUserRanking(@AuthenticationPrincipal OAuth2User principal) {
         User userInDb = getUser(principal);
 
