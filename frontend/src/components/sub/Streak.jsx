@@ -2,9 +2,42 @@ import "../../styles/Streak.css"
 import {
     convertDateToReadable,
 } from "../../utils/utilFuncs";
-import {getStreakStartDateReadable} from "../../utils/streakFuncs";
+import {checkIfStreakHasBroken, getStreakStartDateReadable} from "../../utils/streakFuncs";
+import {useEffect, useState} from "react";
+import Notification from "./Notification";
+import {resetStreak} from "../../api/api";
 
-export default function Streak({user, lastCommitDate}) {
+export default function Streak({user}) {
+    const [currentUser, setCurrentUser] = useState(user);
+
+    const [notificationMessage, setNotificationMessage] = useState("");
+    const [notificationVisibility, setNotificationVisibility] = useState(false);
+    const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
+    const [notificationTimer, setNotificationTimer] = useState(0);
+
+    const displayNotification = (message, renderProgress, time) => {
+        setNotificationMessage(message);
+        setNotificationProgressIsRendered(renderProgress);
+        setNotificationTimer(time);
+        setNotificationVisibility(true);
+        setTimeout(() => {
+            setNotificationVisibility(false);
+        }, time);
+    }
+
+    useEffect(() => {
+        //console.log("last commit date " + currentUser.streak.lastCommitDate);
+        const streakBroken = checkIfStreakHasBroken(currentUser.streak.lastCommitDate, currentUser.streak.currentStreak);
+
+        if (streakBroken) {
+            displayNotification("Commit streak lost!", true, 3000);
+
+            resetStreak().then(updatedUser => {
+                setCurrentUser(updatedUser);
+            })
+        }
+    }, []);
+
     return (
         <>
             <div id="userStreaksContainer">
@@ -12,19 +45,22 @@ export default function Streak({user, lastCommitDate}) {
                 <div>
                     <div>
                         <p className="streakUnderline">Last Commit:</p>
-                        <p>{convertDateToReadable(lastCommitDate)}</p>
+                        <p>{convertDateToReadable(currentUser.streak.lastCommitDate)}</p>
                     </div>
                     <div>
                         <p className="streakUnderline">Current Streak:</p>
-                        <p>{getStreakStartDateReadable(lastCommitDate, user.streak.currentStreak)} to {convertDateToReadable(lastCommitDate)}</p>
-                        <p>({user.streak.currentStreak} {(user.streak.currentStreak === 1) ? "day" : "days"})</p>
+                        <p>{getStreakStartDateReadable(currentUser.streak.lastCommitDate, currentUser.streak.currentStreak)} to {convertDateToReadable(currentUser.streak.lastCommitDate)}</p>
+                        <p>({currentUser.streak.currentStreak} {(currentUser.streak.currentStreak === 1) ? "day" : "days"})</p>
 
                     </div>
                     <div>
                         <p className="streakUnderline">Best Streak:</p>
-                        <p>{user.streak.longestStreak}</p>
+                        <p>{currentUser.streak.longestStreak}</p>
                     </div>
                 </div>
+                <Notification message={notificationMessage} isVisible={notificationVisibility}
+                              progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
+                              onClick={() => setNotificationVisibility(false)}/>
             </div>
         </>
     )

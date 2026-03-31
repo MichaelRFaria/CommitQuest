@@ -54,6 +54,10 @@ export async function deleteAccount() {
     return await fetchUrl("/api/users/delete/me")
 }
 
+export async function resetStreak() {
+    return await fetchUrl("/api/streaks/reset/me")
+}
+
 async function fetchUrl(url) {
     try {
         const response = await fetch(url, {credentials: "include"});
