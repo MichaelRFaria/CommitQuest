@@ -50,12 +50,12 @@
     margin-top: 8vh;
 }
 
-#pointsAndLevelingInfo > ul > p {
+#pointsAndLevellingInfo > ul > p {
     margin-top: 0;
     font-size: 0.8rem;
 }
 
-#pointsAndLevelingInfo > ul > li {
+#pointsAndLevellingInfo > ul > li {
     font-weight: bold;
 }
 

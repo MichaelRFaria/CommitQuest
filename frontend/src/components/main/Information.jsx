@@ -66,7 +66,7 @@ export default function Information() {
                     <li>Your progress appears on the dashboard</li>
                 </ol>
             </div>
-            <div id="pointsAndlevellingInfo">
+            <div id="pointsAndLevellingInfo">
                 <span id="points-and-levelling"></span>
                 <h1 id="points-and-levelling">The points and levelling system</h1>
                 <p>A lot of thought has been put into crafting CommitQuest's points and levelling system.</p>
@@ -82,6 +82,8 @@ export default function Information() {
                 </ul>
                 <h4>Multipliers</h4>
                 <ul>
+                    <li>Points awarded from the number of lines of code scale against the square root.</li>
+                    <p>This helps encourage moderately sized commits, while still rewarding larger commits.</p>
                     <li>A scaling factor less than 1 is applied to commits made after a certain limit per day.</li>
                     <p>This discourages spamming commits by giving diminishing returns, while still rewarding some
                         points.</p>
@@ -105,8 +107,7 @@ export default function Information() {
                     </li>
                     <p>This allows prior commits to be visualised while ensuring you start at level 1, the start of your
                         journey!</p>
-                    <li>Commits that are extremely large will not award any points.</li>
-                    {/*todo actually implement this*/}
+                    <li>Points awarded from the number of lines of code above 500, give diminishing returns.</li>
                     <p>This prevents scenarios such as project initialised auto-generated code (often thousands or tens
                         of thousands of lines long) from granting huge amounts of points, misrepresenting progress and
                         graphs.</p>
