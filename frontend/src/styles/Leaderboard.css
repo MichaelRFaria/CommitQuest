@@ -24,7 +24,7 @@
 }
 
 /* not the end columns */
-#leaderboardContainer > table > tbody > tr > td:not(:first-child):not(:last-child){
+#leaderboardContainer > table > tbody > tr > td:not(:first-child):not(:last-child) {
     border-radius: 0;
 }
 
@@ -69,5 +69,20 @@
 #leaderboardControls {
     display: flex;
     flex-direction: row;
+    justify-content: center;
+    align-items: center;
     gap: 0.5vw;
+}
+
+#leaderboardLinkBack {
+    cursor: pointer;
+    margin: 1vw 0 0;
+    font-size: 0.9rem;
+    width: 50%;
+    text-decoration: 1px solid underline;
+    color: #d7d7d7;
+}
+
+#leaderboardLinkBack:hover {
+    color: #949494;
 }

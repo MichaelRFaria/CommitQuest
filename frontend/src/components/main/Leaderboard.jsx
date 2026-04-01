@@ -1,14 +1,23 @@
 import "../../styles/Leaderboard.css"
 import {useEffect, useState} from "react";
-import {getLeaderboardData, getTotalNumberOfUsers} from "../../api/api";
+import {getCurrentUser, getLeaderboardData, getTotalNumberOfUsers} from "../../api/api";
+import {useNavigate} from "react-router-dom";
 
 export default function Leaderboard() {
+    const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
+    const [loggedIn, setLoggedIn] = useState(false);
+
     const [leaderboardData, setLeaderboardData] = useState([]);
     const [leaderboardOffset, setLeaderboardOffset] = useState(0);
     const [maxPages, setMaxPages] = useState(1);
 
     useEffect(() => {
+        getCurrentUser().then(user => {
+            if (user) {
+                setLoggedIn(true)
+            }
+        })
         getLeaderboardData(leaderboardOffset).then(leaderboardData => {
             console.log(leaderboardData)
             setLeaderboardData(leaderboardData);
@@ -72,6 +81,12 @@ export default function Leaderboard() {
                 <button onClick={() => setLeaderboardOffset(prevState => Math.min(prevState + 1, maxPages - 1))}>→
                 </button>
             </div>
+            {(loggedIn) ? (
+                <p id="leaderboardLinkBack" onClick={() => navigate("/dashboard")}>Return back to dashboard</p>
+            ) : (
+                <p id="leaderboardLinkBack" onClick={() => navigate("/")}>
+                    Return back to home page</p>
+            )}
         </div>
     )
 }

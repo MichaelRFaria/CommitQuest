@@ -50,6 +50,7 @@ export default function Home() {
                 points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
             <p id="homeInformationLink" onClick={() => navigate("/information")}>Click here to find more
                 information!</p>
+            <p id="homeInformationLink" onClick={() => navigate("/leaderboard")}>Click here to view the leaderboard!</p>
 
             <div id="homeLinksContainer">
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
