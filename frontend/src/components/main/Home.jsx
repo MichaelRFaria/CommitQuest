@@ -48,9 +48,16 @@ export default function Home() {
             <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits,
                 build streaks, and earn
                 points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
-            <p id="homeInformationLink" onClick={() => navigate("/information")}>Click here to find more
-                information!</p>
-            <p id="homeInformationLink" onClick={() => navigate("/leaderboard")}>Click here to view the leaderboard!</p>
+
+
+            <div id="homeNavLinksContainer">
+                <button id="homeNavLink" onClick={() => navigate("/information")}><img
+                    src="/assets/information-icon.svg" alt="Information icon"/>Information
+                </button>
+                <button id="homeNavLink" onClick={() => navigate("/leaderboard")}><img
+                    src="/assets/leaderboard-icon.svg" alt="Leaderboard icon"/>Leaderboard
+                </button>
+            </div>
 
             <div id="homeLinksContainer">
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
