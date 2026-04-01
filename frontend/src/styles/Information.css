@@ -42,6 +42,10 @@
     color: #238636;
 }
 
+#informationNavbar li:last-child > a:hover {
+    cursor: pointer;
+}
+
 #informationNavbar li:hover, #informationNavbar a:hover {
     background-color: #282c34;
 }

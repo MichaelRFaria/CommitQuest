@@ -1,6 +1,9 @@
 import "../../styles/Information.css"
+import {useNavigate} from "react-router-dom";
 
 export default function Information() {
+    const navigate = useNavigate();
+
     return (
         <div id="informationContainer">
             <div id="informationNavbar">
@@ -14,7 +17,7 @@ export default function Information() {
                     <li><a href="#privacy-and-data-usage">Privacy and Data</a></li>
                     <li><a href="#disclaimers">Disclaimers</a></li>
                     <li><a href="#the-future">The Future</a></li>
-                    <li><a href="/">Home</a></li>
+                    <li><a onClick={() => navigate("/")}>Home</a></li>
                 </ul>
             </div>
             <div>
