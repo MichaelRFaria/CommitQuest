@@ -26,7 +26,7 @@ export function calculatePlayerPointsThisLevel(points) {
 export function calculatePlayerPointsToLevelUp(points) {
     const playerLevel = calculatePlayerLevel(points);
 
-    return calculatePointsNeededForLevel(playerLevel + 1);
+    return calculatePointsNeededForLevel(playerLevel + 1) - calculatePointsNeededForLevel(playerLevel);
 }
 
 // function to calculate the percentage value that the progress bar should be filled
