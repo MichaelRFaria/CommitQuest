@@ -2,14 +2,14 @@
 
 // function to calculate the player's level given their total points
 export function calculatePlayerLevel(points) {
-    const tuningConstant = 100;
+    const tuningConstant = 150;
 
     return Math.max(1, Math.ceil(Math.sqrt(points / tuningConstant))); // max needed as with zero points, you would be level 0 (also leads to calculatePlayerPointsThisLevel giving a negative integer)
 }
 
 // function to calculate how many points are needed for a given level
 function calculatePointsNeededForLevel(currentLevel) {
-    const tuningConstant = 100;
+    const tuningConstant = 150;
 
     return Math.pow((currentLevel), 2) * tuningConstant
 }

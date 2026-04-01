@@ -19,14 +19,34 @@ public class PointsService {
         this.streakRepository = streakRepository;
     }
 
+    /*
+     * 5 additions + 2 deletions = ~50 points
+     * 30 additions + 10 deletions = ~110 points
+     * 120 additions + 40 deletions = 210 points
+     * 300 additions + 100 deletions = ~320 points
+     * 1000 additions + 300 deletions = ~517 points
+     * 10000 additions + 0 deletions = ~633 points
+     * 20 additions + 200 deletions = ~170 points
+     * 0 additions + 500 deletions = ~230 points
+     * */
+
     public int calculateCommitPoints(User currentUser, Integer additions, Integer deletions) {
-        int baseCommitPoints = 50;
-        int additionsPoints = additions * 3;
-        int deletionsPoints = deletions;
+        int tuningConstant = 10;
+
+        int baseCommitPoints = 10;
         double dailyScaling = calculateDailyScaling(currentUser);
         double streakMultiplier = calculateStreak(currentUser);
 
-        return (int) Math.floor((baseCommitPoints + additionsPoints + deletionsPoints) * dailyScaling * streakMultiplier);
+        double weightedTotalChanges = (additions * 3) + (deletions);
+        int activityPoints = (int) Math.sqrt(weightedTotalChanges) * tuningConstant; // square root to introduce non-linearity and help discourage huge commits, and curb auto-generated code
+
+        // soft cap to curb huge commits (like copy pasting and auto-generated project initialisation) from being awarded huge points
+        // 500 points is equivalent of 750 additions and 250 deletions
+        if (activityPoints > 500) {
+            activityPoints = 500 + ((activityPoints - 500) / 10);
+        }
+
+        return (int) Math.floor((baseCommitPoints + activityPoints) * dailyScaling * streakMultiplier);
     }
 
     // method to check if the user still has a streak of committing, and returns the appropriate multiplier based on the streak length
