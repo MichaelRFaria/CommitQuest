@@ -5,6 +5,7 @@ import Home from "./components/main/Home";
 import Information from "./components/main/Information";
 import Leaderboard from "./components/main/Leaderboard";
 import './styles/App.css';
+import Profile from "./components/main/Profile";
 
 function App() {
     return (
@@ -15,6 +16,7 @@ function App() {
                     <Route path="/dashboard" element={<Dashboard/>}/>
                     <Route path="/information" element={<Information/>}/>
                     <Route path="/leaderboard" element={<Leaderboard/>}/>
+                    <Route path="/profile" element={<Profile/>}/>
                 </Routes>
             </BrowserRouter>
         </div>

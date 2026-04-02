@@ -1,11 +1,8 @@
 package com.michaelf.commitquest.repository;
 
+import com.michaelf.commitquest.dto.*;
 import com.michaelf.commitquest.entity.GithubCommit;
 import com.michaelf.commitquest.entity.User;
-import com.michaelf.commitquest.dto.CodePerDayObj;
-import com.michaelf.commitquest.dto.CommitsPerDayObj;
-import com.michaelf.commitquest.dto.CommitsPerRepoObj;
-import com.michaelf.commitquest.dto.PointsPerDayObj;
 import org.springframework.data.jpa.repository.NativeQuery;
 import org.springframework.data.repository.CrudRepository;
 
@@ -17,8 +14,13 @@ import java.util.Optional;
 public interface GithubCommitRepository extends CrudRepository<GithubCommit, Long> {
     Optional<GithubCommit> findByGithubCommitId(String githubCommitId);
 
+    Integer countGithubCommitsByUser(User user);
+
     // given a date and a user, finds the number of commits by that user on that day
     Integer countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate date, User user);
+
+    @NativeQuery("SELECT COALESCE(SUM(additions), 0) AS additions, COALESCE(SUM(deletions), 0) AS deletions FROM commits WHERE user_id = ?")
+    CodeChangesObj selectAdditionsAndDeletionsByUser(Long user_id);
 
     // can't pass timeframe as a parameter into query (params not allowed within functions maybe?) so having separate queries for each timeframe (day/week/month) is the solution for now
 

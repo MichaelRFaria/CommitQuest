@@ -56,4 +56,14 @@ public class AnalyticsController {
     public List<LeaderboardItemObj> getLeaderboardData(@RequestParam Integer offset) {
         return analyticsService.getLeaderboardData(offset);
     }
+
+    @GetMapping("/number-of-commits")
+    public Integer getCommitCountFromUser(@RequestParam Long githubId) {
+        return analyticsService.getCommitCountFromUser(githubId);
+    }
+
+    @GetMapping("/number-of-code-changes")
+    public CodeChangesObj getCodeChangeCountFromUser(@RequestParam Long githubId) {
+        return analyticsService.getCodeChangeCountFromUser(githubId);
+    }
 }

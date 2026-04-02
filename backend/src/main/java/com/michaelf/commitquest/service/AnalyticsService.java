@@ -4,12 +4,14 @@ import com.michaelf.commitquest.dto.*;
 import com.michaelf.commitquest.entity.User;
 import com.michaelf.commitquest.repository.GithubCommitRepository;
 import com.michaelf.commitquest.repository.UserRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -141,6 +143,18 @@ public class AnalyticsService {
 
     public List<LeaderboardItemObj> getLeaderboardData(Integer offset) {
         return this.userRepository.findAllUsernamesAndPointsOrderByPoints(offset);
+    }
+
+    public Integer getCommitCountFromUser(Long githubId) {
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(String.valueOf(githubId));
+
+        return optUserInDb.map(this.githubCommitRepository::countGithubCommitsByUser).orElse(null);
+    }
+
+    public CodeChangesObj getCodeChangeCountFromUser(Long githubId) {
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(String.valueOf(githubId));
+
+        return optUserInDb.map(user -> this.githubCommitRepository.selectAdditionsAndDeletionsByUser(user.getId())).orElse(null);
     }
 
     private User getUser(@AuthenticationPrincipal OAuth2User principal) {

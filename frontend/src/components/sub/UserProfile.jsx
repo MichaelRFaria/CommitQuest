@@ -1,12 +1,16 @@
 import "../../styles/UserProfile.css";
 import {convertDateToReadable} from "../../utils/utilFuncs";
+import {useNavigate} from "react-router-dom";
 
 export default function UserProfile({user}) {
+    const navigate = useNavigate();
+
     return (
         <div id="userProfileContainer">
             <img src={user.avatarUrl} alt="Your GitHub account's profile picture"/>
             <p id="username">{user.githubUsername}</p>
             <p id="registrationDate">Registered to CommitQuest on:<br/>{convertDateToReadable(user.createdAt)}</p>
+            <p onClick={() => navigate("/profile")}>View expanded profile</p>
         </div>
     )
 }

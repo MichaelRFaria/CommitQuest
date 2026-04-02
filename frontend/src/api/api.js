@@ -34,6 +34,14 @@ export async function getLeaderboardData(leaderboardOffset) {
     return await fetchUrl(`/api/analytics/leaderboard-data?offset=${leaderboardOffset}`);
 }
 
+export async function getCommitCountFromUser(githubId) {
+    return await fetchUrl(`/api/analytics/number-of-commits?githubId=${githubId}`);
+}
+
+export async function getCodeChangeCountFromUser(githubId) {
+    return await fetchUrl(`/api/analytics/number-of-code-changes?githubId=${githubId}`);
+}
+
 export async function syncGithubData() {
     return await fetchUrl("/api/sync/sync-github-data")
 }
