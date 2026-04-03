@@ -10,7 +10,7 @@ export default function UserProfile({user}) {
             <img src={user.avatarUrl} alt="Your GitHub account's profile picture"/>
             <p id="username">{user.githubUsername}</p>
             <p id="registrationDate">Registered to CommitQuest on:<br/>{convertDateToReadable(user.createdAt)}</p>
-            <p onClick={() => navigate("/profile")}>View expanded profile</p>
+            <p id="userProfileProfileLink" onClick={() => navigate("/profile")}>View expanded profile</p>
         </div>
     )
 }

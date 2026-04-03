@@ -68,44 +68,56 @@ export default function Profile() {
     return (
         <>
             <div id="profileContainer">
-                <div>
-                    <img src={user.avatarUrl} alt="GitHub account's profile picture"/>
-                    <p>{user.githubUsername}</p>
-                    <p>Registered to CommitQuest on:<br/>{convertDateToReadable(user.createdAt)}</p>
-                    <a href={`https://github.com/${user.githubUsername}`}>Check out their GitHub account here!</a>
-                </div>
-                <div>
-                    <div>
-                        <p className="streakUnderline">Last Commit:</p>
-                        <p>{convertDateToReadable(user.streak.lastCommitDate)}</p>
-                    </div>
-                    <div>
-                        <p className="streakUnderline">Current Streak:</p>
-                        <p>{getStreakStartDateReadable(user.streak.lastCommitDate, user.streak.currentStreak)} to {convertDateToReadable(user.streak.lastCommitDate)}</p>
-                        <p>({user.streak.currentStreak} {(user.streak.currentStreak === 1) ? "day" : "days"})</p>
-
-                    </div>
-                    <div>
-                        <p className="streakUnderline">Best Streak:</p>
-                        <p>{user.streak.longestStreak}</p>
+                <div id="profileUserSection">
+                    <h2>User</h2>
+                    <div className="profileInfoSection">
+                        <img src={user.avatarUrl} alt="GitHub account's profile picture"/>
+                        <p>{user.githubUsername}</p>
+                        <p>Registered to CommitQuest on:<br/>{convertDateToReadable(user.createdAt)}</p>
+                        <a href={`https://github.com/${user.githubUsername}`}>Check out their GitHub account here!</a>
                     </div>
                 </div>
-                <div>
-                    <div id="gameProfileLevelContainer">
-                        <h2>Level</h2>
-                        <h1>{calculatePlayerLevel(user.totalPoints)}</h1>
-                    </div>
-                    <div id="gameProfilePointsAndRank">
+                <div id="profileLevelSection">
+                    <h2>Level and Points</h2>
+                    <div className="profileInfoSection">
+                        <div id="gameProfileLevelContainer">
+                            <h3>Level</h3>
+                            <h1>{calculatePlayerLevel(user.totalPoints)}</h1>
+                        </div>
                         <p>Lifetime Points Accumulated:<br/> {user.totalPoints}</p>
-                        <p>Ranked {userRanking} out
-                            of {numberOfUsers} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
-                        <p id="gameProfileLeaderboardLink" onClick={() => navigate("/leaderboard")}>View leaderboard</p>
+                        <div id="gameProfilePointsAndRank">
+                            <p>Ranked {userRanking} out
+                                of {numberOfUsers} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
+                            <p id="gameProfileLeaderboardLink" onClick={() => navigate("/leaderboard")}>View
+                                leaderboard</p>
+                        </div>
                     </div>
                 </div>
-                <div>
-                    <p>Total commits:<br/>{totalCommits}</p>
-                    <p>Total lines of code added:<br/>{codeChanges.additions}</p>
-                    <p>Total lines of code deleted:<br/>{codeChanges.deletions}</p>
+                <div id="profileStreakSection">
+                    <h2>Streak</h2>
+                    <div className="profileInfoSection">
+                        <div>
+                            <p>Last Commit:</p>
+                            <p>{convertDateToReadable(user.streak.lastCommitDate)}</p>
+                        </div>
+                        <div>
+                            <p>Current Streak:</p>
+                            <p>{getStreakStartDateReadable(user.streak.lastCommitDate, user.streak.currentStreak)} to {convertDateToReadable(user.streak.lastCommitDate)}</p>
+                            <p>({user.streak.currentStreak} {(user.streak.currentStreak === 1) ? "day" : "days"})</p>
+                        </div>
+                        <div>
+                            <p>Best Streak:</p>
+                            <p>{user.streak.longestStreak}</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="profileStatsSection">
+                    <h2>Code Statistics</h2>
+                    <div className="profileInfoSection">
+                        <p>Total commits:<br/>{totalCommits}</p>
+                        <p>Total lines of code added:<br/>{codeChanges.additions}</p>
+                        <p>Total lines of code deleted:<br/>{codeChanges.deletions}</p>
+                    </div>
                 </div>
             </div>
         </>

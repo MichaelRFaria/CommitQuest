@@ -21,3 +21,10 @@
     height: auto;
     border-radius: 1rem;
 }
+
+#userProfileContainer > p:last-child {
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-decoration: 1px solid underline;
+    color: #d7d7d7;
+}

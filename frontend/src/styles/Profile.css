@@ -1,0 +1,55 @@
+#profileContainer {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 50% 50%;
+    margin: auto auto;
+
+    text-align: center;
+    background-color: #282c34;
+    padding: 1vh;
+    height: 98vh;
+    width: 98vh;
+}
+
+#profileContainer > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #3c434b;
+    border-radius: 2vw;
+
+    margin: 1vh;
+
+    background-color: #31343f;
+}
+
+#profileContainer p {
+    margin: 0;
+}
+
+.profileInfoSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+}
+
+#profileContainer h2 {
+    margin: 0 0 1vh 0;
+    text-decoration: 1px solid underline;
+}
+
+#profileUserSection > div > img {
+    width: 40%;
+    height: auto;
+    border-radius: 2rem;
+}
+
+#profileUserSection > div > a {
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-decoration: 1px solid underline;
+    color: #d7d7d7;
+}
