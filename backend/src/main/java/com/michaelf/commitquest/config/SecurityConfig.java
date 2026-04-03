@@ -23,7 +23,8 @@ public class SecurityConfig {
                         (oauth -> oauth.successHandler(successHandler)) // on successful OAuth authentication, execute custom success handler
                 .logout((logout) -> logout.logoutUrl("/logout")
                         .logoutSuccessUrl("http://localhost:3000")
-                        .deleteCookies("JSESSIONID"));
+                        .deleteCookies("JSESSIONID"))
+                .sessionManagement((session) -> session.invalidSessionUrl("/")); // redirect to home page on session expiry (todo figuring out a way to get a notification to display would be nice)
         return http.build();
     }
 }
