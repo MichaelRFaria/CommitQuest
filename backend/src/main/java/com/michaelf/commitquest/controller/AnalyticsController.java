@@ -4,10 +4,7 @@ import com.michaelf.commitquest.dto.*;
 import com.michaelf.commitquest.service.AnalyticsService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -47,9 +44,9 @@ public class AnalyticsController {
         return analyticsService.getCodePerDay(principal, timeframe, offset, only_scoring);
     }
 
-    @GetMapping("/user-ranking")
-    public Integer getUserRanking(@AuthenticationPrincipal OAuth2User principal) {
-        return analyticsService.getUserRanking(principal);
+    @GetMapping("/user-ranking/{id}")
+    public Integer getUserRanking(@PathVariable Long id) {
+        return analyticsService.getUserRanking(id);
     }
 
     @GetMapping("/leaderboard-data")

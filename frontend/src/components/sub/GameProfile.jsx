@@ -17,7 +17,7 @@ export default function GameProfile({user}) {
 
 
     useEffect(() => {
-        getUserRanking().then(userRanking => {
+        getUserRanking(user.githubId).then(userRanking => {
             //console.log(userRanking)
             setUserRanking(userRanking)
         })

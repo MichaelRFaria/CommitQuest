@@ -2,6 +2,10 @@ export async function getCurrentUser() {
     return await fetchUrl("/api/users/me");
 }
 
+export async function getUser(accountId) {
+    return await fetchUrl(`/api/users/${accountId}`);
+}
+
 export async function getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring) {
     return await fetchUrl(`/api/analytics/commits-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
@@ -22,8 +26,8 @@ export async function getCodePerDay(statsTimeframe, statsOffset, onlyScoring) {
     return await fetchUrl(`/api/analytics/code-per-day?timeframe=${statsTimeframe}&offset=${statsOffset}&only_scoring=${onlyScoring}`);
 }
 
-export async function getUserRanking() {
-    return await fetchUrl(`/api/analytics/user-ranking`);
+export async function getUserRanking(accountId) {
+    return await fetchUrl(`/api/analytics/user-ranking/${accountId}`);
 }
 
 export async function getTotalNumberOfUsers() {

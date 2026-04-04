@@ -58,7 +58,7 @@ export default function Leaderboard() {
 
                 <tbody>
                 {leaderboardData !== undefined && leaderboardData.map((ranking, index) =>
-                    <tr>
+                    <tr onClick={() => navigate("/profile",{state: {accountId: ranking.id}})}>
                         <td>{index + 1}</td>
                         <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl}
                                                                                    alt="Your GitHub account's profile picture"/>

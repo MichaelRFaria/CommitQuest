@@ -4,7 +4,7 @@ import {
     getCodeChangeCountFromUser,
     getCommitCountFromUser,
     getCurrentUser,
-    getTotalNumberOfUsers,
+    getTotalNumberOfUsers, getUser,
     getUserRanking
 } from "../../api/api";
 import {convertDateToReadable} from "../../utils/utilFuncs";
@@ -13,13 +13,11 @@ import {
     calculateLeaderboardPercentile,
     calculatePlayerLevel
 } from "../../utils/gameProfileFuncs";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 
-// use useLocation to pass in prop to add viewing of other peoples profiles
-//     const navPassedState = useLocation();
-//   useEffect only gets current user if navPassedState is null, otherwise get user using that state (id/user obj)
 export default function Profile() {
     const navigate = useNavigate();
+    const navPassedState = useLocation();
     const [loading, setLoading] = useState(true);
 
     const [user, setUser] = useState(null);
@@ -32,15 +30,18 @@ export default function Profile() {
 
     useEffect(() => {
         // console.log("getting user")
-        getCurrentUser().then(retrievedUser => {
-            // console.log("retrieved user: " + retrievedUser)
-            setUser(retrievedUser);
-            // console.log("user in state: " + user)
-        })
-        getUserRanking().then(userRanking => {
-            //console.log(userRanking)
-            setUserRanking(userRanking)
-        })
+        // navPassedState.state is not null when you navigate to this page by clicking on one of the users on the leaderboard
+        if (navPassedState.state !== null) {
+            getUser(navPassedState.state.accountId).then(retrievedUser => {
+                setUser(retrievedUser)
+            })
+        } else { // otherwise we must get the logged-in user
+            getCurrentUser().then(retrievedUser => {
+                // console.log("retrieved user: " + retrievedUser)
+                setUser(retrievedUser);
+                // console.log("user in state: " + user)
+            })
+        }
         getTotalNumberOfUsers().then(numberOfUsers => {
             //console.log(numberOfUsers)
             setNumberOfUsers(numberOfUsers)
@@ -50,6 +51,10 @@ export default function Profile() {
 
     useEffect(() => {
         if (user !== null) {
+            getUserRanking(user.githubId).then(userRanking => {
+                //console.log(userRanking)
+                setUserRanking(userRanking)
+            })
             getCommitCountFromUser(user.githubId).then(commitCount => {
                 setTotalCommits(commitCount);
             })

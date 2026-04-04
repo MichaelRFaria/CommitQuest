@@ -130,15 +130,10 @@ public class AnalyticsService {
         };
     }
 
-    public Integer getUserRanking(@AuthenticationPrincipal OAuth2User principal) {
-        User userInDb = getUser(principal);
+    public Integer getUserRanking(Long githubId) {
+        Optional<User> optUserInDb = this.userRepository.findByGithubId(String.valueOf(githubId));
 
-        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
-        if (userInDb == null) {
-            return null;
-        }
-
-        return this.userRepository.countAllByTotalPointsGreaterThan(userInDb.getTotalPoints()) + 1;
+        return optUserInDb.map(user -> this.userRepository.countAllByTotalPointsGreaterThan(user.getTotalPoints()) + 1).orElse(null);
     }
 
     public List<LeaderboardItemObj> getLeaderboardData(Integer offset) {

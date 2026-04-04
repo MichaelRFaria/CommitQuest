@@ -16,6 +16,10 @@
     margin: 1vh;
 }
 
+#leaderboardContainer > table > tbody > tr:hover {
+    cursor: pointer;
+}
+
 
 #leaderboardContainer > table > tbody > tr > td {
     padding: 1.5vh 4vw;
