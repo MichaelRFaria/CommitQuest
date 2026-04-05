@@ -38,6 +38,10 @@ export default function Streak({user}) {
         }
     }, []);
 
+    useEffect(() => {
+        setCurrentUser(user);
+    },[user])
+
     return (
         <>
             <div id="userStreaksContainer">
