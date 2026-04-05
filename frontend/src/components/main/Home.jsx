@@ -3,6 +3,7 @@ import {useLocation, useNavigate} from "react-router-dom";
 import {getCurrentUser} from "../../api/api";
 import "../../styles/Home.css";
 import Notification from "../sub/Notification";
+import Alert from "../sub/Alert";
 
 export default function Home() {
     const navigate = useNavigate();
@@ -13,6 +14,11 @@ export default function Home() {
     const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
     const [notificationTimer, setNotificationTimer] = useState(0);
 
+    const [alertMessage, setAlertMessage] = useState("");
+    const [alertVisibility, setAlertVisibility] = useState(false);
+    const [alertAction1, setAlertAction1] = useState();
+    const [alertAction2, setAlertAction2] = useState();
+
     const displayNotification = (message, renderProgress, time) => {
         setNotificationMessage(message);
         setNotificationProgressIsRendered(renderProgress);
@@ -21,6 +27,25 @@ export default function Home() {
         setTimeout(() => {
             setNotificationVisibility(false);
         }, time);
+    }
+
+    const displayAlert = (message, action1, action2) => {
+        setAlertMessage(message);
+        setAlertAction1(() => action1);
+        setAlertAction2(() => action2);
+        setAlertVisibility(true);
+    }
+
+    // helper method as parameters are lengthy
+    const grantPrivateRepoAccess = () => {
+        const message = "Warning: CommitQuest will request \"repo\" scope on your account, this is required in order for CommitQuest to read commits made in your private repositories. " +
+            "CommitQuest will only use this permission to store information about commits (commit date, lines of code added/removed, repository ID, etc). " +
+            "CommitQuest will not utilise any additional privileges, however you should know that this scope, does provide FULL access (read and write) to all of your repositories. " +
+            "If you are not comfortable with this, please do not continue with granting CommitQuest this permission.";
+        const getGitHubPermissions = () => {
+            window.location.href = "http://localhost:8080/oauth2/authorization/github-repo"
+        }
+        displayAlert(message, getGitHubPermissions, () => setAlertVisibility(false));
     }
 
     useEffect(() => {
@@ -63,8 +88,9 @@ export default function Home() {
                 <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-basic">
                     <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub</button>
                 </a>
-                <a id="homeSignInLink" href="http://localhost:8080/oauth2/authorization/github-repo">
-                    <button><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign in with GitHub (grant access to
+                <a id="homeSignInLink">
+                    <button onClick={grantPrivateRepoAccess}><img src="/assets/github-logo.svg" alt="GitHub logo"/>Sign
+                        in with GitHub (grant access to
                         private
                         repositories)
                     </button>
@@ -75,6 +101,8 @@ export default function Home() {
             <Notification message={notificationMessage} isVisible={notificationVisibility}
                           progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
                           onClick={() => setNotificationVisibility(false)}/>
+            <Alert message={alertMessage} isVisible={alertVisibility} action1={alertAction1}
+                   action2={alertAction2} onClick={() => setAlertVisibility(false)}/>
         </div>
     )
 }
