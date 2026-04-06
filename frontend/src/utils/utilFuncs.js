@@ -40,3 +40,9 @@ export function convertChartDate(date, scale) {
             return monthNumToWord[m].substring(0, 3);
     }
 }
+
+// helper function to format a number with commas, increasing readability of large numbers
+// e.g. 1000000 -> 1,000,000
+export function formatNumber(num) {
+    return new Intl.NumberFormat('en-GB').format(num);
+}

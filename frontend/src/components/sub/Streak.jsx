@@ -1,6 +1,6 @@
 import "../../styles/Streak.css"
 import {
-    convertDateToReadable,
+    convertDateToReadable, formatNumber,
 } from "../../utils/utilFuncs";
 import {checkIfStreakHasBroken, getStreakStartDateReadable} from "../../utils/streakFuncs";
 import {useEffect, useState} from "react";
@@ -40,7 +40,7 @@ export default function Streak({user}) {
 
     useEffect(() => {
         setCurrentUser(user);
-    },[user])
+    }, [user])
 
     return (
         <>
@@ -54,12 +54,12 @@ export default function Streak({user}) {
                     <div>
                         <p className="streakUnderline">Current Streak:</p>
                         <p>{getStreakStartDateReadable(currentUser.streak.lastCommitDate, currentUser.streak.currentStreak)} to {convertDateToReadable(currentUser.streak.lastCommitDate)}</p>
-                        <p>({currentUser.streak.currentStreak} {(currentUser.streak.currentStreak === 1) ? "day" : "days"})</p>
+                        <p>({formatNumber(currentUser.streak.currentStreak)} {(currentUser.streak.currentStreak === 1) ? "day" : "days"})</p>
 
                     </div>
                     <div>
                         <p className="streakUnderline">Best Streak:</p>
-                        <p>{currentUser.streak.longestStreak}</p>
+                        <p>{formatNumber(currentUser.streak.longestStreak)}</p>
                     </div>
                 </div>
                 <Notification message={notificationMessage} isVisible={notificationVisibility}

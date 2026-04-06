@@ -7,7 +7,7 @@ import {
     getTotalNumberOfUsers, getUser,
     getUserRanking
 } from "../../api/api";
-import {convertDateToReadable} from "../../utils/utilFuncs";
+import {convertDateToReadable, formatNumber} from "../../utils/utilFuncs";
 import {getStreakStartDateReadable} from "../../utils/streakFuncs";
 import {
     calculateLeaderboardPercentile,
@@ -93,12 +93,12 @@ export default function Profile() {
                     <div className="profileInfoSection">
                         <div id="gameProfileLevelContainer">
                             <h3>Level</h3>
-                            <h1>{calculatePlayerLevel(user.totalPoints)}</h1>
+                            <h1>{formatNumber(calculatePlayerLevel(user.totalPoints))}</h1>
                         </div>
-                        <p>Lifetime Points Accumulated:<br/> {user.totalPoints}</p>
+                        <p>Lifetime Points Accumulated:<br/> {formatNumber(user.totalPoints)}</p>
                         <div id="gameProfilePointsAndRank">
-                            <p>Ranked {userRanking} out
-                                of {numberOfUsers} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
+                            <p>Ranked {formatNumber(userRanking)} out
+                                of {formatNumber(numberOfUsers)} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
                             {(navPassedState.state === null) && (
                                 <p id="gameProfileLeaderboardLink" onClick={() => navigate("/leaderboard")}>View
                                     leaderboard</p>
@@ -116,20 +116,20 @@ export default function Profile() {
                         <div>
                             <p>Current Streak:</p>
                             <p>{getStreakStartDateReadable(user.streak.lastCommitDate, user.streak.currentStreak)} to {convertDateToReadable(user.streak.lastCommitDate)}</p>
-                            <p>({user.streak.currentStreak} {(user.streak.currentStreak === 1) ? "day" : "days"})</p>
+                            <p>({formatNumber(user.streak.currentStreak)} {(user.streak.currentStreak === 1) ? "day" : "days"})</p>
                         </div>
                         <div>
                             <p>Best Streak:</p>
-                            <p>{user.streak.longestStreak}</p>
+                            <p>{formatNumber(user.streak.longestStreak)}</p>
                         </div>
                     </div>
                 </div>
                 <div id="profileStatsSection">
                     <h2>Code Statistics</h2>
                     <div className="profileInfoSection">
-                        <p>Total commits:<br/>{totalCommits}</p>
-                        <p>Total lines of code added:<br/>{codeChanges.additions}</p>
-                        <p>Total lines of code deleted:<br/>{codeChanges.deletions}</p>
+                        <p>Total commits:<br/>{formatNumber(totalCommits)}</p>
+                        <p>Total lines of code added:<br/>{formatNumber(codeChanges.additions)}</p>
+                        <p>Total lines of code deleted:<br/>{formatNumber(codeChanges.deletions)}</p>
                     </div>
                 </div>
             </div>

@@ -2,6 +2,7 @@ import "../../styles/Leaderboard.css"
 import {useEffect, useState} from "react";
 import {getCurrentUser, getLeaderboardData, getTotalNumberOfUsers} from "../../api/api";
 import {useNavigate} from "react-router-dom";
+import {formatNumber} from "../../utils/utilFuncs";
 
 export default function Leaderboard() {
     const navigate = useNavigate();
@@ -58,22 +59,22 @@ export default function Leaderboard() {
 
                 <tbody>
                 {leaderboardData !== undefined && leaderboardData.map((ranking, index) =>
-                    <tr onClick={() => navigate("/profile",{state: {accountId: ranking.id}})}>
+                    <tr onClick={() => navigate("/profile", {state: {accountId: ranking.id}})}>
                         <td>{index + 1}</td>
                         <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl}
                                                                                    alt="Your GitHub account's profile picture"/>
                             {ranking.username}</td>
-                        <td>{ranking.points}</td>
-                        <td>{ranking.numOfCommits}</td>
-                        <td>{ranking.currentStreak}</td>
-                        <td>{ranking.longestStreak}</td>
+                        <td>{formatNumber(ranking.points)}</td>
+                        <td>{formatNumber(ranking.numOfCommits)}</td>
+                        <td>{formatNumber(ranking.currentStreak)}</td>
+                        <td>{formatNumber(ranking.longestStreak)}</td>
                     </tr>
                 )}
 
                 </tbody>
             </table>
             <div>
-                <p>Page {leaderboardOffset + 1} out of {maxPages} pages</p>
+                <p>Page {formatNumber(leaderboardOffset + 1)} out of {formatNumber(maxPages)} pages</p>
             </div>
             <div id="leaderboardControls">
                 <button onClick={() => setLeaderboardOffset(prevState => Math.max(prevState - 1, 0))}>←</button>
