@@ -72,6 +72,12 @@ export default function Profile() {
 
     return (
         <>
+            {(navPassedState.state === null) ? (
+                <p id="profileLinkBack" onClick={() => navigate("/dashboard")}>Return to dashboard</p>
+            ) : (
+                <p id="profileLinkBack" onClick={() => navigate("/leaderboard")}>Return to leaderboard</p>
+            )}
+
             <div id="profileContainer">
                 <div id="profileUserSection">
                     <h2>User</h2>
@@ -93,8 +99,10 @@ export default function Profile() {
                         <div id="gameProfilePointsAndRank">
                             <p>Ranked {userRanking} out
                                 of {numberOfUsers} (top {calculateLeaderboardPercentile(userRanking, numberOfUsers)}%)</p>
-                            <p id="gameProfileLeaderboardLink" onClick={() => navigate("/leaderboard")}>View
-                                leaderboard</p>
+                            {(navPassedState.state === null) && (
+                                <p id="gameProfileLeaderboardLink" onClick={() => navigate("/leaderboard")}>View
+                                    leaderboard</p>
+                            )}
                         </div>
                     </div>
                 </div>
