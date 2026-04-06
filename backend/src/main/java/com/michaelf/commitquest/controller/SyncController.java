@@ -18,4 +18,9 @@ public class SyncController {
     public void syncGithubData(Authentication authentication) {
         this.syncService.syncGithubData(authentication);
     }
+
+    @RequestMapping("/sync-status")
+    public Boolean checkSyncStatus(Authentication authentication) {
+        return this.syncService.checkSyncStatus(authentication);
+    }
 }

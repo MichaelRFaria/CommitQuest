@@ -1,6 +1,6 @@
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 import {useEffect, useRef, useState} from "react";
-import {getScopes, syncGithubData, resetAccount, deleteAccount} from "../../api/api";
+import {getScopes, syncGithubData, resetAccount, deleteAccount, checkSyncStatus} from "../../api/api";
 import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
@@ -47,12 +47,33 @@ export default function Options({getStatistics}) {
         if (refreshTimer.current !== null) {
             clearTimeout(refreshTimer.current);
         }
-        refreshTimer.current = setTimeout(() => syncDataRef.current(), 99999990000); // 90000 default
+        refreshTimer.current = setTimeout(() => syncDataRef.current(), 99999990000); // 90000 default todo change this back
         console.log("refresh")
     }
 
     useEffect(() => {
         resetRefreshTimer();
+    }, []);
+
+    // checks if async background data synchronisation (from successful oauth login) has completed, and re-gets data once it is completed
+    // todo (also triggers during page refresh (or navigation back from leaderboard/profile page) which isn't ideal. could fix by creating unique "login successful" page, which the oauthloginsuccesshandler redirects to instead, then only executing this if the previous location in the routing (useLocation or similar) is that page, but that's overly complicated and stupid. maybe a better way)
+    useEffect(() => {
+        setNotificationVisibility(true);
+        setNotificationProgressIsRendered(false);
+        setNotificationMessage("Syncing data...")
+        const interval = setInterval(async () => {
+            const syncCompleted = await checkSyncStatus();
+            //console.log("sync status:" + syncCompleted)
+
+            if (syncCompleted) {
+                clearInterval(interval);
+                await getStatistics(statsTimeframe, statsOffset, onlyScoring);
+                displayNotification("Syncing complete!", true, 3000);
+                resetRefreshTimer();
+            }
+        }, 3000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const syncData = () => {

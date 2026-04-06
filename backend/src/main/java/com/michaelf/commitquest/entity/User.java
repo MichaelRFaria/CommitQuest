@@ -38,6 +38,10 @@ public class User {
     @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
     private Streak streak;
 
+    @OneToOne(mappedBy = "user", cascade = CascadeType.REMOVE)
+    @JsonManagedReference // prevents JSON objects from referencing each other in an infinite loop, which will prevent some fields form being initialised and probably (definitely) have other performance implications
+    private SyncStatus syncStatus;
+
     // Hibernate no-args constructor requirement
     protected User() {
     }

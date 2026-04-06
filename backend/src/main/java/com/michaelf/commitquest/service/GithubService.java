@@ -1,13 +1,7 @@
 package com.michaelf.commitquest.service;
 
-import com.michaelf.commitquest.entity.GithubCommit;
-import com.michaelf.commitquest.entity.GithubRepo;
-import com.michaelf.commitquest.entity.Streak;
-import com.michaelf.commitquest.entity.User;
-import com.michaelf.commitquest.repository.GithubCommitRepository;
-import com.michaelf.commitquest.repository.GithubRepoRepository;
-import com.michaelf.commitquest.repository.StreakRepository;
-import com.michaelf.commitquest.repository.UserRepository;
+import com.michaelf.commitquest.entity.*;
+import com.michaelf.commitquest.repository.*;
 import com.michaelf.commitquest.dto.GithubCommitDetailedJsonToObj;
 import com.michaelf.commitquest.dto.GithubCommitJsonToObj;
 import com.michaelf.commitquest.dto.GithubRepoJsonToObj;
@@ -37,15 +31,17 @@ public class GithubService {
     private final GithubRepoRepository githubRepoRepository;
     private final GithubCommitRepository githubCommitRepository;
     private final StreakRepository streakRepository;
+    private final SyncStatusRepository syncStatusRepository;
     private final PointsService pointsService;
     private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
     private final RestTemplate restTemplate;
 
-    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, StreakRepository streakRepository, PointsService pointsService, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
+    public GithubService(UserRepository userRepository, GithubRepoRepository githubRepoRepository, GithubCommitRepository githubCommitRepository, StreakRepository streakRepository, SyncStatusRepository syncStatusRepository, PointsService pointsService, OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
         this.userRepository = userRepository;
         this.githubRepoRepository = githubRepoRepository;
         this.githubCommitRepository = githubCommitRepository;
         this.streakRepository = streakRepository;
+        this.syncStatusRepository = syncStatusRepository;
         this.pointsService = pointsService;
         this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
         this.restTemplate = new RestTemplate();
@@ -70,6 +66,9 @@ public class GithubService {
 
             Streak streak = new Streak(user);
             this.streakRepository.save(streak);
+
+            SyncStatus syncStatus = new SyncStatus(user);
+            this.syncStatusRepository.save(syncStatus);
         }
     }
 

@@ -50,6 +50,10 @@ export async function syncGithubData() {
     return await fetchUrl("/api/sync/sync-github-data")
 }
 
+export async function checkSyncStatus() {
+    return await fetchUrl("/api/sync/sync-status")
+}
+
 export async function getScopes() {
     return await fetchUrl("/api/scopes/get-scope")
 }
