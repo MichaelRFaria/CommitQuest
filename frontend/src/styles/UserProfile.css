@@ -27,4 +27,11 @@
     font-size: 0.8rem;
     text-decoration: 1px solid underline;
     color: #d7d7d7;
+    transition: transform 1s;
+}
+
+#userProfileContainer > p:last-child:hover {
+    color: #949494;
+    transform: scale(1.05);
+    transition: transform 1s;
 }
