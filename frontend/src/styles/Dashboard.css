@@ -1,19 +1,20 @@
 #dashboardContainer {
     display: grid;
-    grid-template-columns: 10% 60% 30%;
+    grid-template-columns: 0.6fr 3fr 1.2fr;
     grid-template-rows: 30% 70%;
 
     text-align: center;
     background-color: #282c34;
-    padding: 1vw;
+    padding: 0.5rem;
     min-height: 100vh;
+    width: auto;
+
+    gap: 0.8rem;
 }
 
 #dashboardContainer > div {
     border: 1px solid #3c434b;
-    border-radius: 2vw;
-
-    margin: 1vh;
+    border-radius: 1.5rem;
 
     background-color: #31343f;
 }
@@ -43,4 +44,25 @@
     grid-column: 2 / -1;
     grid-row: 2 / -1;
     height: 100%;
+}
+
+/* squashes grid from 2 rows into 3 rows to prevent dashboard elements from getting horizontal overflow on small screens/windows */
+@media (max-width: 1000px) {
+    #dashboardContainer {
+        grid-template-columns: 1fr 4fr;
+        grid-template-rows: 33% auto auto;
+    }
+
+    #dashboardContainer > #gameProfile {
+        grid-column: 1 / -1;
+        grid-row: 2 / 3;
+    }
+
+    #dashboardContainer > #userProfile {
+        grid-column: 2 / -1;
+    }
+
+    #dashboardContainer > #statistics, #dashboardContainer > #options {
+        grid-row: 3 / -1;
+    }
 }
