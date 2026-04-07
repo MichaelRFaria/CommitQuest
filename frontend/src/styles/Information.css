@@ -29,12 +29,13 @@
     background-color: #23272d;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 
 #informationNavbar li, #informationNavbar a {
     color: white;
-    padding: 1vw 1vh;
+    padding: 0.8rem 0.4rem;
     text-decoration: none;
 }
 
