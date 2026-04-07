@@ -45,34 +45,36 @@ export default function Leaderboard() {
 
     return (
         <div id="leaderboardContainer">
-            <table>
-                <thead>
-                <tr>
-                    <th>Position</th>
-                    <th>Username</th>
-                    <th>Points</th>
-                    <th>Number of Commits</th>
-                    <th>Current Streak</th>
-                    <th>Longest Streak</th>
-                </tr>
-                </thead>
-
-                <tbody>
-                {leaderboardData !== undefined && leaderboardData.map((ranking, index) =>
-                    <tr onClick={() => navigate("/profile", {state: {accountId: ranking.id}})}>
-                        <td>{index + 1}</td>
-                        <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl}
-                                                                                   alt="Your GitHub account's profile picture"/>
-                            {ranking.username}</td>
-                        <td>{formatNumber(ranking.points)}</td>
-                        <td>{formatNumber(ranking.numOfCommits)}</td>
-                        <td>{formatNumber(ranking.currentStreak)}</td>
-                        <td>{formatNumber(ranking.longestStreak)}</td>
+            <div id="leaderboardTableWrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Username</th>
+                        <th>Points</th>
+                        <th>Number of Commits</th>
+                        <th>Current Streak</th>
+                        <th>Longest Streak</th>
                     </tr>
-                )}
+                    </thead>
 
-                </tbody>
-            </table>
+                    <tbody>
+                    {leaderboardData !== undefined && leaderboardData.map((ranking, index) =>
+                        <tr onClick={() => navigate("/profile", {state: {accountId: ranking.id}})}>
+                            <td>{index + 1}</td>
+                            <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl}
+                                                                                       alt="Your GitHub account's profile picture"/>
+                                {ranking.username}</td>
+                            <td>{formatNumber(ranking.points)}</td>
+                            <td>{formatNumber(ranking.numOfCommits)}</td>
+                            <td>{formatNumber(ranking.currentStreak)}</td>
+                            <td>{formatNumber(ranking.longestStreak)}</td>
+                        </tr>
+                    )}
+
+                    </tbody>
+                </table>
+            </div>
             <div>
                 <p>Page {formatNumber(leaderboardOffset + 1)} out of {formatNumber(maxPages)} pages</p>
             </div>
