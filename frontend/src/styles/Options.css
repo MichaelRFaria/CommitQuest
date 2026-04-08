@@ -1,6 +1,6 @@
 #optionsContainer {
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     flex-direction: column;
 
@@ -23,7 +23,7 @@
 }
 
 #optionsContainer > div > * {
-    margin: 0.5vw;
+    margin: 0.5rem;
 }
 
 /* classes would be better for buttons */
@@ -31,7 +31,7 @@
     background-color: #526791;
     color: white;
 
-    border-radius: 0.5vw;
+    border-radius: 0.5rem;
     border: 1px solid #3c434b;
 
     width: 80%;
@@ -45,7 +45,7 @@
     background-color: #526791;
     color: white;
 
-    border-radius: 0.5vw;
+    border-radius: 0.5rem;
     border: 1px solid #3c434b;
 
     width: 80%;
@@ -63,7 +63,7 @@
     background-color: #3d5279;
     color: #40a851;
 
-    border-radius: 0.5vw;
+    border-radius: 0.5rem;
     border: 0;
 
     width: 80%;
@@ -76,18 +76,18 @@
 #optionsTimeControls > div {
     display: flex;
     flex-direction: row;
-    gap: 0.5vw;
+    gap: 0.5rem;
 }
 
 #optionsContainer > div > #deleteAndResetAccountOption {
-    color: white;
+    color: #ff3b3b;
     font-weight: bold;
 }
 
 #optionsContainer select {
     background-color: #526791;
     color: white;
-    border-radius: 0.5vw;
+    border-radius: 0.5rem;
     border: 1px solid #3c434b;
 }
 
