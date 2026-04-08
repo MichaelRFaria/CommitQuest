@@ -3,21 +3,24 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    overflow: hidden;
 
     height: 100%;
+
+    gap: 0.3rem;
 }
 
 #userProfileContainer > * {
-    margin: 0.3vh;
+    margin: 0;
 }
 
 #userProfileContainer > #username {
-    margin-bottom: 1vh;
+    margin-bottom: 1rem;
+
+    overflow-wrap: break-word;
 }
 
 #userProfileContainer > img {
-    width: 30%;
+    width: 40%;
     height: auto;
     border-radius: 1rem;
 }
