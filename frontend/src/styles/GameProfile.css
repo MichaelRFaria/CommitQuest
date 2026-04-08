@@ -31,7 +31,8 @@
     display: flex;
     justify-content: space-between;
 
-    width: 70%;
+    width: 100%;
+    max-width: 650px;
 }
 
 #levelPointsTips > p {
@@ -39,7 +40,8 @@
 }
 
 #levelProgressBar {
-    width: 70%;
+    width: 100%;
+    max-width: 650px;
     background-color: #262c36;
 }
 
@@ -49,7 +51,6 @@
 
 #gameProfileLeaderboardLink {
     cursor: pointer;
-    margin: 0 0 2vw;
     font-size: 0.8rem;
     text-decoration: 1px solid underline;
     color: #d7d7d7;
@@ -62,31 +63,31 @@
     transition: transform 1s;
 }
 
-/* chrome notification foreground */
+/* chrome progress bar foreground */
 #levelProgressBar::-webkit-progress-value {
     background-color: #526791 !important;
 }
 
-/* chrome notification background */
+/* chrome progress bar background */
 #levelProgressBar::-webkit-progress-bar {
     background-color: #262c36;
-    max-height: 1vh;
-    border-radius: 1vw;
+    height: 0.8rem;
+    border-radius: 1rem;
 }
 
-/* firefox notification foreground */
+/* firefox progress bar foreground */
 #levelProgressBar::-moz-progress-bar {
     background-color: #526791 !important;
 }
 
-/* firefox notification background */
+/* firefox progress bar background */
 #levelProgressBar {
     background-color: #262c36;
     height: 0.8rem;
-    border-radius: 1vw;
+    border-radius: 1rem;
 }
 
-/* IE notification foreground */
+/* IE progress bar foreground */
 #levelProgressBar {
     color: #526791;
 }
