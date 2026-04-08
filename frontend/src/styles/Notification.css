@@ -4,16 +4,18 @@
     top: 4%;
     right: 2%;
 
+    max-width: 300px;
+
     color: #ffffff;
 
-    padding: 1vw;
+    padding: 1rem;
     border: 1px solid #3c434b;
-    border-radius: 1vw;
+    border-radius: 1rem;
 
     opacity: 0;
     background-color: #282c34;
 
-    transform: translateX(30vw);
+    transform: translateX(100vw);
     transition: opacity 0.5s, transform 0.5s;
 
     font-weight: bold;
@@ -32,6 +34,7 @@
 
 #notification > p {
     margin-bottom: 0;
+    overflow-wrap: break-word; /* safety for horizontal text overflow on large message, very unlikely though */
 }
 
 /* chrome notification foreground */
@@ -42,8 +45,8 @@
 /* chrome notification background */
 #notificationProgressBar::-webkit-progress-bar {
     background-color: #262c36;
-    max-height: 1vh;
-    border-radius: 1vw;
+    max-height: 0.5rem;
+    border-radius: 1rem;
 }
 
 /* firefox notification foreground */
@@ -55,7 +58,7 @@
 #notificationProgressBar  {
     background-color: #262c36;
     height: 0.8rem;
-    border-radius: 1vw;
+    border-radius: 1rem;
 }
 
 /* IE notification foreground */
