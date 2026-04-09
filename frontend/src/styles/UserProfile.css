@@ -14,13 +14,13 @@
 }
 
 #userProfileContainer > #username {
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
 
     overflow-wrap: break-word;
 }
 
 #userProfileContainer > img {
-    width: 40%;
+    width: 30%;
     height: auto;
     border-radius: 1rem;
 }
