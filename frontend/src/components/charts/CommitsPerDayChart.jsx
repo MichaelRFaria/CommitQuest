@@ -16,7 +16,7 @@ export default function CommitsPerDayChart({commitsPerDay}) {
                 <CartesianGrid  strokeDasharray="3 3"/>
                 <XAxis dataKey="date" angle={-45} height={40} interval={1} tickMargin={15}/>
                 <YAxis width="auto"/>
-                <Tooltip/>
+                <Tooltip labelStyle={{color: '#526791', fontWeight: 'bold', textDecoration: '1px underline'}}/>
                 <Legend/>
                 <Bar dataKey="commits" name="Commits" fill="#526791"/>
             </BarChart>

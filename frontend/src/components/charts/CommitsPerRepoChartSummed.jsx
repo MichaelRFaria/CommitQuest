@@ -22,7 +22,7 @@ export default function CommitsPerRepoChartSummed({commitsPerRepoSummed}) {
                             label
 
                         />
-                        <Tooltip/>
+                        <Tooltip labelStyle={{color: '#526791', fontWeight: 'bold', textDecoration: '1px underline'}}/>
                     </PieChart>
                 </ResponsiveContainer>
             ) : (

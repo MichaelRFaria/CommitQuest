@@ -1,4 +1,4 @@
-import "../../styles/UserProfile.css";
+import "../../styles/Statistics.css";
 import {useEffect, useState} from "react";
 import {convertDateToReadable} from "../../utils/utilFuncs";
 import CommitsPerDayChart from "../charts/CommitsPerDayChart";
@@ -48,7 +48,7 @@ export default function Statistics({
                     </div>
                 </div>
             </div>
-            <div style={{width: '100%', height: 300, display: 'flex'}}>
+            <div style={{width: '100%', height: 300, display: 'flex', paddingBottom: '1rem'}}>
                 <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
                     <h3>Points per day:</h3>
                     <PointsPerDayChart pointsPerDay={pointsPerDay}/>

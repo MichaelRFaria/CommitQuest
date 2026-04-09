@@ -21,7 +21,7 @@ export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated}) 
                             fill="#526791"
                             label
                         />
-                        <Tooltip/>
+                        <Tooltip labelStyle={{color: '#526791', fontWeight: 'bold', textDecoration: '1px underline'}}/>
                     </PieChart>
                 </ResponsiveContainer>
             ) : (
