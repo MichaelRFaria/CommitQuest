@@ -32,28 +32,24 @@ export default function Statistics({
         <div>
             <h3>Displaying statistics
                 between {convertDateToReadable(timeframeStart)} and {convertDateToReadable(timeframeEnd)}</h3>
-            <div style={{width: '100%', height: 300, display: 'flex', gap: 20}}>
-                <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+            <div id="statisticsContainer">
+                <div>
                     <h3>Commits per day:</h3>
                     <CommitsPerDayChart commitsPerDay={commitsPerDay}/>
                 </div>
-                <div style={{width: '100%', display: 'flex'}}>
-                    <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
-                        <h3>Commits per repo truncated:</h3>
-                        <CommitsPerRepoChartTruncated commitsPerRepoTruncated={commitsPerRepoTruncated}/>
-                    </div>
-                    <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
-                        <h3>Commits per repo summed:</h3>
-                        <CommitsPerRepoChartSummed commitsPerRepoSummed={commitsPerRepoSummed}/>
-                    </div>
+                <div>
+                    <h3>Commits per repo truncated:</h3>
+                    <CommitsPerRepoChartTruncated commitsPerRepoTruncated={commitsPerRepoTruncated}/>
                 </div>
-            </div>
-            <div style={{width: '100%', height: 300, display: 'flex', paddingBottom: '1rem'}}>
-                <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                <div>
+                    <h3>Commits per repo summed:</h3>
+                    <CommitsPerRepoChartSummed commitsPerRepoSummed={commitsPerRepoSummed}/>
+                </div>
+                <div>
                     <h3>Points per day:</h3>
                     <PointsPerDayChart pointsPerDay={pointsPerDay}/>
                 </div>
-                <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column'}}>
+                <div>
                     <h3>Code per day:</h3>
                     <CodePerDayChart codePerDay={codePerDay}/>
                 </div>

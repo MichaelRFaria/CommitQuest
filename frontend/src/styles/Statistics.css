@@ -1,0 +1,34 @@
+#statisticsContainer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    text-align: center;
+    padding: 0.5rem;
+    width: auto;
+
+    gap: 2rem;
+
+    margin-bottom: 100px;
+}
+
+#statisticsContainer > div {
+    width: 100%;
+    height: 300px;
+}
+
+#statisticsContainer > div:last-child {
+    grid-column: span 2;
+}
+
+/* squashes grid from 3 columns into 1 column to prevent charts from squashing horizontally on smaller screens/windows */
+@media (max-width: 1000px) {
+    #statisticsContainer {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    }
+
+    #statisticsContainer > div:last-child {
+        grid-column: auto;
+    }
+}

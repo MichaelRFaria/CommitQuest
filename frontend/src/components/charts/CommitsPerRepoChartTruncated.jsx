@@ -8,9 +8,9 @@ export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated}) 
                     <PieChart
                         margin={{
                             top: 0,
-                            right: 20,
-                            left: 20,
-                            bottom: 0,
+                            right: 0,
+                            left: 0,
+                            bottom: 50,
                         }}
                         responsive
                     >
