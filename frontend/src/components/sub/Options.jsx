@@ -171,14 +171,14 @@ export default function Options({getStatistics}) {
                         <option value="monthly">Monthly</option>
                     </select>
                 </label>
-                <label id="optionsTimeControls">
+                <div id="optionsTimeControls">
                     <p>Timeframe offset:</p>
                     <div>
                         <button onClick={() => setStatsOffset(prevState => prevState - 1)}>←</button>
                         <button onClick={() => setStatsOffset(0)}>Reset</button>
                         <button onClick={() => setStatsOffset(prevState => prevState + 1)}>→</button>
                     </div>
-                </label>
+                </div>
                 <label title="Scoring commits are commits made only after the date you registered with CommitQuest">
                     <p>Scoring commits only:</p>
                     <input type="checkbox" checked={onlyScoring} onChange={(e) => setOnlyScoring(e.target.checked)}/>

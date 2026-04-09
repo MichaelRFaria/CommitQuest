@@ -96,3 +96,8 @@
 #optionsContainer input:checked {
     background-color: #526791;
 }
+
+#optionsContainer button:hover,
+#optionsContainer select:hover {
+    background-color: #3d5279;
+}
