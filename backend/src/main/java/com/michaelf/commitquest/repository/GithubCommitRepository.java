@@ -22,7 +22,7 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     @NativeQuery("SELECT COALESCE(SUM(additions), 0) AS additions, COALESCE(SUM(deletions), 0) AS deletions FROM commits WHERE user_id = ?")
     CodeChangesObj selectAdditionsAndDeletionsByUser(Long user_id);
 
-    @NativeQuery("SELECT c.github_commit_id, r.github_repo_name, COALESCE(SUM(c.additions), 0) AS additions, COALESCE(SUM(c.deletions), 0) AS deletions, c.points_awarded FROM commits c, repos r WHERE c.user_id = ? AND c.committed_at = CURRENT_DATE AND c.github_repo_id = r.id GROUP BY c.github_commit_id, r.github_repo_name, c.points_awarded")
+    @NativeQuery("SELECT c.github_commit_id, r.github_repo_name, CAST(COALESCE(SUM(c.additions), 0) AS BIGINT), CAST(COALESCE(SUM(c.deletions), 0) AS BIGINT), CAST(c.points_awarded AS BIGINT) FROM commits c, repos r WHERE c.user_id = ? AND c.committed_at = CURRENT_DATE AND c.github_repo_id = r.id GROUP BY c.github_commit_id, r.github_repo_name, c.points_awarded")
     List<CommitLogItemObj> selectCommitLogDataByUser(Long user_id);
 
 
