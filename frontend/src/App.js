@@ -6,6 +6,7 @@ import Information from "./components/main/Information";
 import Leaderboard from "./components/main/Leaderboard";
 import './styles/App.css';
 import Profile from "./components/main/Profile";
+import CommitLog from "./components/main/CommitLog";
 
 function App() {
     return (
@@ -17,6 +18,7 @@ function App() {
                     <Route path="/information" element={<Information/>}/>
                     <Route path="/leaderboard" element={<Leaderboard/>}/>
                     <Route path="/profile" element={<Profile/>}/>
+                    <Route path="/commit-log" element={<CommitLog/>}/>
                 </Routes>
             </BrowserRouter>
         </div>

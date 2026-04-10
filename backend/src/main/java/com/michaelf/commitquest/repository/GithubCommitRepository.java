@@ -22,6 +22,10 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     @NativeQuery("SELECT COALESCE(SUM(additions), 0) AS additions, COALESCE(SUM(deletions), 0) AS deletions FROM commits WHERE user_id = ?")
     CodeChangesObj selectAdditionsAndDeletionsByUser(Long user_id);
 
+    @NativeQuery("SELECT c.github_commit_id, r.github_repo_name, COALESCE(SUM(c.additions), 0) AS additions, COALESCE(SUM(c.deletions), 0) AS deletions, c.points_awarded FROM commits c, repos r WHERE c.user_id = ? AND c.committed_at = CURRENT_DATE AND c.github_repo_id = r.id GROUP BY c.github_commit_id, r.github_repo_name, c.points_awarded")
+    List<CommitLogItemObj> selectCommitLogDataByUser(Long user_id);
+
+
     // can't pass timeframe as a parameter into query (params not allowed within functions maybe?) so having separate queries for each timeframe (day/week/month) is the solution for now
 
     // these queries are super long and there is probably a better way to do all of these, the important bits are:

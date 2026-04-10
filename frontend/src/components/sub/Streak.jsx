@@ -6,8 +6,10 @@ import {checkIfStreakHasBroken, getStreakStartDateReadable} from "../../utils/st
 import {useEffect, useState} from "react";
 import Notification from "./Notification";
 import {resetStreak} from "../../api/api";
+import {useNavigate} from "react-router-dom";
 
 export default function Streak({user}) {
+    const navigate = useNavigate();
     const [currentUser, setCurrentUser] = useState(user);
 
     const [notificationMessage, setNotificationMessage] = useState("");
@@ -60,6 +62,10 @@ export default function Streak({user}) {
                     <div>
                         <p className="streakUnderline">Best Streak:</p>
                         <p>{formatNumber(currentUser.streak.longestStreak)}</p>
+                    </div>
+                    <div>
+                        <p id="streakCommitLogLink" onClick={() => navigate("/commit-log")}>View commits you've made
+                            today</p>
                     </div>
                 </div>
                 <Notification message={notificationMessage} isVisible={notificationVisibility}

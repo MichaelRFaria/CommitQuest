@@ -54,6 +54,11 @@ public class AnalyticsController {
         return analyticsService.getLeaderboardData(offset);
     }
 
+    @GetMapping("/commit-log-data")
+    public List<CommitLogItemObj> getCommitLogData(@AuthenticationPrincipal OAuth2User principal) {
+        return analyticsService.getCommitLogData(principal);
+    }
+
     @GetMapping("/number-of-commits")
     public Integer getCommitCountFromUser(@RequestParam Long githubId) {
         return analyticsService.getCommitCountFromUser(githubId);

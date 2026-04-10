@@ -140,6 +140,17 @@ public class AnalyticsService {
         return this.userRepository.findAllUsernamesAndPointsOrderByPoints(offset);
     }
 
+    public List<CommitLogItemObj> getCommitLogData(@AuthenticationPrincipal OAuth2User principal) {
+        User userInDb = getUser(principal);
+
+        // todo userInDb can be null, this prevents NullPointerException, but isn't a good error flow
+        if (userInDb == null) {
+            return null;
+        }
+
+        return this.githubCommitRepository.selectCommitLogDataByUser(userInDb.getId());
+    }
+
     public Integer getCommitCountFromUser(Long githubId) {
         Optional<User> optUserInDb = this.userRepository.findByGithubId(String.valueOf(githubId));
 

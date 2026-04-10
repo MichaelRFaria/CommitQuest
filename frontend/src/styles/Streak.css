@@ -19,3 +19,18 @@
     font-weight: 550;
     text-decoration: 1px white underline;
 }
+
+#streakCommitLogLink {
+    cursor: pointer;
+    padding: 0 0.8rem 0 0.8rem;
+    font-size: 0.7rem;
+    text-decoration: 1px solid underline;
+    color: #d7d7d7;
+    transition: transform 1s;
+}
+
+#streakCommitLogLink:hover {
+    color: #949494;
+    transform: scale(1.05);
+    transition: transform 1s;
+}
