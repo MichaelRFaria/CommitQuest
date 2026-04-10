@@ -37,7 +37,7 @@ export default function CommitLog() {
 
     const openCommitInBrowser = (shaHash, repoName) => {
         // links to commits look like: https://github.com/MichaelRFaria/CommitQuest/commit/4c7ffe32c9dca45bd463a562e84799eb6ff6545b
-        window.location.href = `https://github.com/${user.githubUsername}}/${repoName}/commit/${shaHash}`
+        window.location.href = `https://github.com/${user.githubUsername}/${repoName}/commit/${shaHash}`
     }
 
     if (loading) {
@@ -53,6 +53,7 @@ export default function CommitLog() {
                             <thead>
                             <tr>
                                 <th>Number</th>
+                                <th>Repository</th>
                                 <th>Additions</th>
                                 <th>Deletions</th>
                                 <th>Points Awarded</th>
@@ -63,9 +64,10 @@ export default function CommitLog() {
                             {commitLogDataForPage !== undefined && commitLogDataForPage.map((commitLog, index) =>
                                 <tr onClick={() => openCommitInBrowser(commitLog.shaHash, commitLog.repoName)}>
                                     <td>{index + 1}</td>
+                                    <td>{commitLog.repoName}</td>
                                     <td>{formatNumber(commitLog.additions)}</td>
                                     <td>{formatNumber(commitLog.deletions)}</td>
-                                    <td>{formatNumber(commitLog.points)}</td>
+                                    <td>{formatNumber(commitLog.pointsAwarded)}</td>
                                 </tr>
                             )}
                             </tbody>
