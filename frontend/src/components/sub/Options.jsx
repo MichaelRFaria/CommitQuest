@@ -6,11 +6,11 @@ import Alert from "./Alert";
 import "../../styles/Options.css"
 
 export default function Options({statsTimeframe, setStatsTimeframe, getStatistics}) {
-    const navigate = useNavigate();
-
     const [statsOffset, setStatsOffset] = useState(0);
     const [onlyScoring, setOnlyScoring] = useState(false);
+
     const refreshTimer = useRef(null);
+    const [isSyncing, setIsSyncing] = useState(false);
 
     const [privateRepoStatusGranted, setPrivateRepoStatusGranted] = useState(false);
 
@@ -47,36 +47,25 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
             clearTimeout(refreshTimer.current);
         }
         refreshTimer.current = setTimeout(() => syncDataRef.current(), 99999990000); // 90000 default todo change this back
-        console.log("refresh")
+        //console.log("refresh")
     }
 
     useEffect(() => {
         resetRefreshTimer();
     }, []);
 
-    // checks if async background data synchronisation (from successful oauth login) has completed, and re-gets data once it is completed
-    // todo (also triggers during page refresh (or navigation back from leaderboard/profile page) which isn't ideal. could fix by creating unique "login successful" page, which the oauthloginsuccesshandler redirects to instead, then only executing this if the previous location in the routing (useLocation or similar) is that page, but that's overly complicated and stupid. maybe a better way)
+    // sync on component mount, refresh, etc
+    // note: React.StrictMode in index.js causes this to be called twice, however db constraints prevent this from causing any issues as far as I can see
     useEffect(() => {
-        setNotificationVisibility(true);
-        setNotificationProgressIsRendered(false);
-        setNotificationMessage("Syncing data...")
-        const interval = setInterval(async () => {
-            const syncCompleted = await checkSyncStatus();
-            //console.log("sync status:" + syncCompleted)
-
-            if (syncCompleted) {
-                clearInterval(interval);
-                await getStatistics(statsTimeframe, statsOffset, onlyScoring);
-                displayNotification("Syncing complete!", true, 3000);
-                resetRefreshTimer();
-            }
-        }, 3000);
-
-        return () => clearInterval(interval);
+       syncData();
     }, []);
 
     const syncData = () => {
-        checkSyncStatus().then(syncComplete => { // check if there is an ongoing synchronisation
+        if (isSyncing) return; // check if there is an ongoing synchronisation (frontend)
+
+        setIsSyncing(true);
+
+        checkSyncStatus().then(syncComplete => { // check if there is an ongoing synchronisation (backend check)
             if (syncComplete) {
                 setNotificationVisibility(true);
                 setNotificationProgressIsRendered(false);
@@ -84,14 +73,17 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
                 syncGithubData().then(async () => {
                     await getStatistics(statsTimeframe, statsOffset, onlyScoring)
                     displayNotification("Syncing complete!", true, 3000);
+                    setIsSyncing(false);
                 })
                 resetRefreshTimer();
+            } else {
+                setIsSyncing(false);
             }
         })
 
     }
 
-    const syncDataRef = useRef(syncData); // needed to ensure the auto sync timer has the correct instance/values? of statsOffset and statsTimeframe
+    const syncDataRef = useRef(syncData); // needed to ensure the auto sync timer has the correct instance/values of statsOffset and statsTimeframe at the time of call
 
     useEffect(() => {
         syncDataRef.current = syncData;

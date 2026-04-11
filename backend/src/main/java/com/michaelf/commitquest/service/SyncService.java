@@ -25,22 +25,12 @@ public class SyncService {
         this.syncStatusRepository = syncStatusRepository;
     }
 
-    // async as these methods can take a long time to execute (especially when a processing a user's repos/commits for the first time)
-    // this is called on successful OAuth authentication, and we don't want our login redirect to wait for these operations
-    @Async
-    public void asyncGithubData(Authentication authentication) {
-        User user = getUser(authentication);
-        markSyncStart(user);
-        githubService.processGithubRepositories(authentication);
-        githubService.processGithubCommits(authentication);
-        markSyncFinish(user);
-    }
 
-    // synchronous version of the above method for manual refresh by the user
-    // otherwise the frontend won't rerender at the right time (technically async in frontend)
+    // method to sync the user's GitHub repositories and commits with CommitQuest
     public void syncGithubData(Authentication authentication) {
-        if (checkSyncStatus(authentication)) { // prevent manual syncing when we are already syncing
+        if (checkSyncStatus(authentication)) { // prevent syncing when we are already in the middle of a previous sync request
             User user = getUser(authentication);
+            // todo could potentially get stuck as sync in progress forever if db dies mid sync (until account reset/deleted at least) ???
             markSyncStart(user);
             githubService.processGithubRepositories(authentication);
             githubService.processGithubCommits(authentication);

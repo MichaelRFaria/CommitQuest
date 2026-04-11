@@ -16,20 +16,16 @@ import java.io.IOException;
 public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
 
     private final GithubService githubService;
-    private final SyncService syncService;
 
-    public OAuthLoginSuccessHandler(GithubService githubService, SyncService syncService) {
+    public OAuthLoginSuccessHandler(GithubService githubService) {
         this.githubService = githubService;
-        this.syncService = syncService;
     }
 
-    // On successful authentication, process the user's GitHub account, repositories and commits (last two are done in the background)
-    // and redirect them to the index page
+    // On successful authentication, process the user's GitHub account and redirect them to the index page
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();
         githubService.processGithubUser(principal);
-        syncService.asyncGithubData(authentication);
-        response.sendRedirect("http://localhost:3000"); // assuming nothing has gone wrong, the router will handle redirecting to the dashboard page
+        response.sendRedirect("http://localhost:3000/dashboard");
     }
 }
