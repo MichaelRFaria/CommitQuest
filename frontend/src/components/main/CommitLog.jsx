@@ -83,7 +83,7 @@ export default function CommitLog() {
                     </div>
                 </>
             ) : (
-                <p>No commits today! Please make some commits and ensure you have synchronised them with
+                <p>No commits made today! Please make some commits and ensure you have synchronised them with
                     CommitQuest!</p>
             )}
             <p id="commitLogLinkBack" onClick={() => navigate("/dashboard")}>Return back to dashboard</p>

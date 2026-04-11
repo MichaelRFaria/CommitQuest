@@ -33,10 +33,13 @@ export default function Information() {
                 <p>Going into my final year of university, I wanted to strengthen my programming portfolio, so I set
                     myself a simple goal: make at least one GitHub commit every day. The idea was that small, consistent
                     contributions would build up over time into meaningful projects, while also helping me regain my
-                    coding momentum after a summer of not programming.<br/>As I stuck with it, I found a new sense of
+                    coding momentum after a summer of not programming.</p>
+                <p>As I stuck with it, I found a new sense of
                     motivation. Maintaining a streak became surprisingly important to me, and GitHub's activity heatmap
-                    made my progress feel tangible. Watching my profile slowly fill with green squares gave a real sense
-                    of satisfaction and made consistency feel rewarding.<br/>Nearly seven months later, I had made over
+                    made my progress feel tangible. Watching my GitHub profile's contribution chart slowly fill with
+                    green squares gave a real sense
+                    of satisfaction and made consistency feel rewarding.</p>
+                <p>Nearly seven months later, I had made over
                     500 contributions across multiple projects, significantly improving both my skills and discipline.
                     This experience made me realise how powerful simple systems like streaks and visual progress can be;
                     not just for coding, but for building habits in general.<br/>This idea became the foundation for
@@ -51,9 +54,10 @@ export default function Information() {
                 <p>CommitQuest contains the following capabilities:</p>
                 <ul>
                     <li>GitHub OAuth login</li>
-                    <li>Automatic GitHub repository and commit syncing</li>
+                    <li>Automatic GitHub repository and commit synchronisation</li>
                     <li>Points and levelling system</li>
-                    <li>Activity charts and analytics</li>
+                    <li>User leaderboard ranking system</li>
+                    <li>Activity visualisations and analytics</li>
                     <li>Streak tracking</li>
                 </ul>
             </div>
@@ -63,8 +67,8 @@ export default function Information() {
                 <p>CommitQuest is quite simple!</p>
                 <ol>
                     <li>Log in with GitHub</li>
-                    <li>CommitQuest automatically retrieves your repositories and commits made in them</li>
-                    <li>Commits are automatically synced and analysed</li>
+                    <li>CommitQuest automatically retrieves information about your repositories and commits</li>
+                    <li>Commits are automatically synchronized and analysed</li>
                     <li>Points are calculated for each commit</li>
                     <li>Your progress appears on the dashboard</li>
                 </ol>
@@ -74,30 +78,34 @@ export default function Information() {
                 <h1 id="points-and-levelling">The points and levelling system</h1>
                 <p>A lot of thought has been put into crafting CommitQuest's points and levelling system.</p>
                 <h3>Points</h3>
-                <p>GitHub commits award you with points, based on the following factors:</p>
+                <p>CommitQuest awards your GitHub commits with points, based on the following factors:</p>
                 <h4>Base</h4>
                 <ul>
                     <li>A base amount of points are given to every commit.</li>
-                    <p>This ensures that every commit is rewarded with at least some points.</p>
+                    <p>This ensures that every commit is rewarded with at least some points.<br/>(10 base points per
+                        commit).</p>
                     <li>A bonus amount of points are given for the number of lines of code added and deleted.</li>
                     <p>Additions grant more points than deletions, encouraging commits that implement features, while
-                        also rewarding refactoring, generalisation and code cleaning.</p>
+                        also rewarding refactoring, generalisation and code cleaning.<br/>(3 points per addition, 1
+                        point per deletion).</p>
                 </ul>
                 <h4>Multipliers</h4>
                 <ul>
                     <li>Points awarded from the number of lines of code scale against the square root.</li>
                     <p>This helps encourage moderately sized commits, while still rewarding larger commits.</p>
-                    <li>A scaling factor less than 1 is applied to commits made after a certain limit per day.</li>
-                    <p>This discourages spamming commits by giving diminishing returns, while still rewarding some
-                        points.</p>
+                    <li>A bonus multiplier is applied to your first few commits made per day.</li>
+                    <p>This discourages spamming commits by giving diminishing returns on points, while still rewarding
+                        points to commits made beyond the limit.<br/>(1.2x points for first 3 commits, 1.1x points for
+                        next 5 commits, then 1.0x points for any additional commits).</p>
                     <li>A scaling factor greater than 1 is applied based on your daily commit streak.</li>
-                    <p>This encourages daily engagement and consistency.</p>
+                    <p>This encourages daily engagement and consistency.<br/>(1.1x points for a 3+ day streak, 1.25x
+                        points for a 7+ day streak, 1.5x points for a 14+ day streak)</p>
                 </ul>
                 <h3>Levelling</h3>
                 <p>The levelling system is quite simple!</p>
                 <ul>
                     <li>Your level is based on your overall account points.</li>
-                    <p>Your overall account points are the sum of all the points from all of your commits.</p>
+                    <p>Your overall account points are the sum of all the points awarded from all of your commits.</p>
                     <li>Level requirements increase quadratically.</li>
                     {/*maybe exponentially?*/}
                     <p>This provides a levelling curve, where initially it is easier to level up, but requires more
@@ -111,12 +119,14 @@ export default function Information() {
                     <p>This allows prior commits to be visualised while ensuring you start at level 1, the start of your
                         journey!</p>
                     <li>Points awarded from the number of lines of code above 500, give diminishing returns.</li>
-                    <p>This prevents scenarios such as project initialised auto-generated code (often thousands or tens
+                    <p>This prevents commits such as project initialisations with auto-generated code (often thousands
+                        or tens
                         of thousands of lines long) from granting huge amounts of points, misrepresenting progress and
                         graphs.</p>
                 </ul>
                 <p>Overall, the points and levelling system were made, trying to ensure: every commit is rewarded, more
-                    effort provides more reward, spam is discouraged, consistency is promoted, and stress is kept to a
+                    effort provides more reward, spam is discouraged, mega length commits are discouraged, consistency
+                    is promoted, and stress is kept to a
                     minimal (streak multiplier doesn't massively affect scores, so don't worry if you break your
                     streak!).</p>
             </div>
@@ -137,7 +147,8 @@ export default function Information() {
                         repositories."<br/>You should know that while this permission technically allows a wide range of
                         actions, CommitQuest will <strong>only</strong> use it to read repository and commit metadata.
                         CommitQuest will <strong>never</strong> create, modify or delete any of your repositories or
-                        code.</p>
+                        code.<br/>Finally, CommitQuest will repeat this information before you grant this permission.
+                    </p>
                     <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes">Learn
                         more about GitHub OAuth scopes here (see "read:user" and "repo" scope)</a>
                 </ol>
@@ -150,8 +161,12 @@ export default function Information() {
                 <p>CommitQuest will access the following:</p>
                 <ul>
                     <li>Public account information</li>
-                    <li>Repository information (only public repositories unless granted)</li>
-                    <li>Commit information (only made to public repositories unless granted)</li>
+                    <li>Repository information (only public repositories unless you grant access to private
+                        repositories)
+                    </li>
+                    <li>Commit information (only made to public repositories unless you grant access to private
+                        repositories)
+                    </li>
                 </ul>
                 <h3>What CommitQuest stores</h3>
                 <p>CommitQuest will store the following information in its database:</p>
@@ -181,21 +196,35 @@ export default function Information() {
                 <h1>Disclaimers</h1>
                 <p>Some additional points to note:</p>
                 <ul>
-                    <li>Commits take time to sync and may not show on your dashboard immediately, you can either:
-                        refresh the dashboard page or select the "Sync GitHub data" from the options section.
+                    <li>Commits must be synchronised with CommitQuest and may not show on your dashboard immediately,
+                        you can either:
+                        refresh the dashboard page or select the "Sync GitHub data" from the options section
+                        (additionally CommitQuest automatically synchronises your repositories and commits at set
+                        intervals).
                     </li>
                     <li>Streaks are calculated based on CommitQuest's data on your commits, this means that you must not
-                        only make a GitHub commit daily, but you must also sync this progress with CommitQuest daily, in
+                        only make a GitHub commit daily, but you must also synchronise this commit with CommitQuest
+                        daily, in
                         order for this streak to be reflected in CommitQuest.
                     </li>
-                    <li>The "commits per repo truncated" chart, shows commits per repo for the current day/week/month, this may not be obvious.</li>
-                    <li>Charts show 31 days, 16 weeks and 12 months for daily, weekly and monthly timeframes respectively.</li>
+                    <li>The "commits per repo truncated" chart, shows commits per repo for the current day/week/month
+                        (based on the timeframe option you select),
+                        this may not be obvious.
+                    </li>
+                    <li>Charts show 31 days, 16 weeks and 12 months for daily, weekly and monthly timeframes
+                        respectively.
+                    </li>
                 </ul>
             </div>
             <div>
                 <span id="the-future"></span>
                 <h1>The Future</h1>
-                <p>TBA</p>
+                <p>In the future, CommitQuest will implement:</p>
+                <ul>
+                    <li>Email and browser notifications system</li>
+                    <li>Goal management system</li>
+                    <li>Achievement system</li>
+                </ul>
             </div>
         </div>
     )

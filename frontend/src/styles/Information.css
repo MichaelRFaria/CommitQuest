@@ -40,7 +40,7 @@
 }
 
 #informationNavbar li:last-child > a {
-    color: #238636;
+    text-decoration: 1px underline white;
 }
 
 #informationNavbar li:last-child > a:hover {
@@ -82,8 +82,16 @@
     font-weight: bold;
 }
 
+/* scaling does not work for some reason on these links but that's okay */
 #privacyAndDataInfo a {
-    color: #d7d7d7;
     font-size: 0.8rem;
     text-decoration: 1px solid underline;
+    color: #d7d7d7;
+    transition: transform 1s;
+}
+
+#privacyAndDataInfo a:hover {
+    color: #949494;
+    transform: scale(1.05);
+    transition: transform 1s;
 }

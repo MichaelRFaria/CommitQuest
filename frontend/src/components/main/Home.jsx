@@ -70,9 +70,11 @@ export default function Home() {
                 <p>Your journey to consistent coding starts here.</p>
             </div>
 
-            <p id="homeDescription">CommitQuest turns your GitHub activity into a progression journey. Track commits,
+            <p id="homeDescription">CommitQuest transforms your GitHub activity into a progression-driven experience.
+                Track commits,
                 build streaks, and earn
-                points as you develop real coding habits - helping new developers stay consistent and motivated.</p>
+                points as you code - helping you stay consistent, motivated and grow professional development
+                habits.</p>
 
 
             <div id="homeNavLinksContainer">
