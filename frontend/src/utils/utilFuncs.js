@@ -41,6 +41,33 @@ export function convertChartDate(date, scale) {
     }
 }
 
+export function getDateOfStartOfNextWeek(date) {
+    let [y, m, d] = date.split('-'); // yyyy-mm-dd
+    const jsDate = new Date(y, m - 1, d); // month is zero-indexed
+
+    jsDate.setDate(jsDate.getDate() + 7); // input date is start of the week, so we just add 7 days
+
+    const stringDate = jsDate.toLocaleDateString().replaceAll("/", "-");
+    [d, m, y] = stringDate.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd, so it is the same format as Java LocalDate type, which the DB uses
+    const rearrangedDate = `${y}-${m}-${d}`;
+    return convertDateToReadable(rearrangedDate);
+}
+
+export function getDateOfStartOfNextMonth(date) {
+    let [y, m, d] = date.split('-'); // yyyy-mm-dd
+    const jsDate = new Date(y, m - 1, d); // month is zero-indexed
+    //console.log(jsDate)
+
+    jsDate.setMonth(jsDate.getMonth() + 1); // input date is start of the month, so we just add 1 month
+    //console.log(jsDate)
+
+    const stringDate = jsDate.toLocaleDateString().replaceAll("/", "-");
+    [d, m, y] = stringDate.split('-'); // date is dd-mm-yyyy, we want to convert this into yyyy-mm-dd, so it is the same format as Java LocalDate type, which the DB uses
+    const rearrangedDate = `${y}-${m}-${d}`;
+    //console.log(rearrangedDate);
+    return convertDateToReadable(rearrangedDate);
+}
+
 // helper function to format a number with commas, increasing readability of large numbers
 // e.g. 1000000 -> 1,000,000
 export function formatNumber(num) {

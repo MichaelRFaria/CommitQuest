@@ -1,6 +1,11 @@
 import "../../styles/Statistics.css";
 import {useEffect, useState} from "react";
-import {convertDateToReadable} from "../../utils/utilFuncs";
+import {
+    convertDateToReadable,
+    getDateOfStartOfNextMonth,
+    getDateOfStartOfNextWeek,
+    getFirstDayOfNextWeek
+} from "../../utils/utilFuncs";
 import CommitsPerDayChart from "../charts/CommitsPerDayChart";
 import CommitsPerRepoChartTruncated from "../charts/CommitsPerRepoChartTruncated";
 import PointsPerDayChart from "../charts/PointsPerDayChart";
@@ -40,6 +45,11 @@ export default function Statistics({ statsTimeframe,
         }
     }, [statsTimeframe]);
 
+    useEffect(() => {
+        console.log("timeframe start: " + timeframeStart);
+        console.log("timeframe end: " + timeframeEnd);
+    }, [timeframeStart, timeframeEnd]);
+
     const commitsPerRepoTruncatedTimeframe = () => {
         switch (statsTimeframe) {
             case "daily":
@@ -51,6 +61,20 @@ export default function Statistics({ statsTimeframe,
         }
     }
 
+    // function to get the correctly truncated timeframe end date
+    // timeframe end is always the truncated version of the timeframe (today, start of this week, start of the month)
+        // specifically for the week and month we need to get the next week/month, not this the start of this week/month
+    const displayedTimeframeEnd = () => {
+        switch (statsTimeframe) {
+            case "daily":
+                return convertDateToReadable(timeframeEnd);
+            case "weekly":
+                return getDateOfStartOfNextWeek(timeframeEnd);
+            case "monthly":
+                return getDateOfStartOfNextMonth(timeframeEnd)
+        }
+    }
+
     if (loading) {
         return <p>Loading</p>
     }
@@ -58,7 +82,7 @@ export default function Statistics({ statsTimeframe,
     return (
         <div>
             <h3>Displaying statistics
-                between {convertDateToReadable(timeframeStart)} and {convertDateToReadable(timeframeEnd)}</h3>
+                between {convertDateToReadable(timeframeStart)} and {displayedTimeframeEnd()}</h3>
             <div id="statisticsContainer">
                 <div>
                     <h3>Commits per {displayedTimeframe}:</h3>
