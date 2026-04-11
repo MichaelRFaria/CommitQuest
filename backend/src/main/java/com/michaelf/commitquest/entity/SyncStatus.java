@@ -21,7 +21,7 @@ public class SyncStatus {
 
     public SyncStatus(User user) {
         this.user = user;
-        this.syncCompleted = false;
+        this.syncCompleted = true;
     }
 
     public Boolean getSyncCompleted() {

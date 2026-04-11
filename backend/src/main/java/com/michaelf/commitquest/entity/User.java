@@ -104,4 +104,8 @@ public class User {
     public Streak getStreak() {
         return streak;
     }
+
+    public SyncStatus getSyncStatus() {
+        return syncStatus;
+    }
 }

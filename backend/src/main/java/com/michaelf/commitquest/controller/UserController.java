@@ -88,6 +88,7 @@ public class UserController {
             user.setTotalPoints(0);
             user.getStreak().setLongestStreak(0);
             user.getStreak().resetCurrentStreak();
+            user.getSyncStatus().setSyncCompleted(true);
             githubRepoRepository.deleteAllByUserId(user.getId());
             userRepository.save(user);
 
