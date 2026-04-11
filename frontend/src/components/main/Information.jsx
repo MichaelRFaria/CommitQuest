@@ -208,6 +208,11 @@ export default function Information() {
                         daily, in
                         order for this streak to be reflected in CommitQuest.
                     </li>
+                    <li>For database consistency and streak logic purposes, following account creation, your streak and
+                        last
+                        commit date will appear as the day before your account creation. This will correct itself as
+                        soon as you synchronise your first scoring commit.
+                    </li>
                     <li>Charts show 31 days, 16 weeks and 12 months for daily, weekly and monthly timeframes
                         respectively.
                     </li>
