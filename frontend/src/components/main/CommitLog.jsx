@@ -34,14 +34,14 @@ export default function CommitLog() {
 
             if (commitLogData !== undefined && commitLogData.length > 0) {
                 setMaxPages(Math.ceil(commitLogData.length / 10));
-                setCommitLogDataForPage(commitLogData.copyWithin(currPage * 10, (currPage - 1) * 10));
+                setCommitLogDataForPage(commitLogData.slice((currPage - 1) * 10, currPage * 10));
             }
             setLoading(false);
         })
     }, []);
 
     useEffect(() => {
-        setCommitLogDataForPage(commitLogData.copyWithin(currPage * 10, (currPage - 1) * 10));
+        setCommitLogDataForPage(commitLogData.slice((currPage - 1) * 10, currPage * 10));
     }, [currPage]);
 
     const openCommitInBrowser = (shaHash, repoName) => {
@@ -72,7 +72,7 @@ export default function CommitLog() {
                             <tbody>
                             {commitLogDataForPage !== undefined && commitLogDataForPage.map((commitLog, index) =>
                                 <tr onClick={() => openCommitInBrowser(commitLog.shaHash, commitLog.repoName)}>
-                                    <td>{index + 1}</td>
+                                    <td>{((currPage - 1) * 10 ) + index + 1}</td>
                                     <td>{commitLog.repoName}</td>
                                     <td>{formatNumber(commitLog.additions)}</td>
                                     <td>{formatNumber(commitLog.deletions)}</td>
@@ -86,8 +86,8 @@ export default function CommitLog() {
                         <p>Page {formatNumber(currPage)} out of {formatNumber(maxPages)} pages</p>
                     </div>
                     <div id="commitLogControls">
-                        <button onClick={() => setCurrPage(prevState => Math.max(prevState - 1, 0))}>←</button>
-                        <button onClick={() => setCurrPage(prevState => Math.min(prevState + 1, maxPages - 1))}>→
+                        <button onClick={() => setCurrPage(prevState => Math.max(prevState - 1, 1))}>←</button>
+                        <button onClick={() => setCurrPage(prevState => Math.min(prevState + 1, maxPages))}>→
                         </button>
                     </div>
                 </>
