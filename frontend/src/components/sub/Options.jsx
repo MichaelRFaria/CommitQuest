@@ -76,14 +76,19 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
     }, []);
 
     const syncData = () => {
-        setNotificationVisibility(true);
-        setNotificationProgressIsRendered(false);
-        setNotificationMessage("Syncing data...")
-        syncGithubData().then(async () => {
-            await getStatistics(statsTimeframe, statsOffset, onlyScoring)
-            displayNotification("Syncing complete!", true, 3000);
+        checkSyncStatus().then(syncComplete => { // check if there is an ongoing synchronisation
+            if (syncComplete) {
+                setNotificationVisibility(true);
+                setNotificationProgressIsRendered(false);
+                setNotificationMessage("Syncing data...")
+                syncGithubData().then(async () => {
+                    await getStatistics(statsTimeframe, statsOffset, onlyScoring)
+                    displayNotification("Syncing complete!", true, 3000);
+                })
+                resetRefreshTimer();
+            }
         })
-        resetRefreshTimer();
+
     }
 
     const syncDataRef = useRef(syncData); // needed to ensure the auto sync timer has the correct instance/values? of statsOffset and statsTimeframe
@@ -110,7 +115,7 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
             "This option will not delete your account. " +
             "This option should be used in order to fix any discrepancies in CommitQuest's data about your GitHub activity. " +
             "Your account must be re-synced before your activity is shown again. " +
-            "Additionally, your points per commit, and by extension your total points, may be slightly lower as re-syncing your account will not take into account your past streaks."
+            "Additionally, your points per commit, and by extension your total points, may be slightly lower as re-syncing your account will not take into account your past streaks and multipliers."
         const callResetAccount = async () => {
             setNotificationVisibility(true);
             setNotificationProgressIsRendered(false);
@@ -118,6 +123,9 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
             setAlertVisibility(false);
             await resetAccount(); // add alt message based on result
             displayNotification("Account reset complete!", true, 3000);
+            setInterval(() => {
+                logout();
+            },3000);
         }
         displayAlert(message, callResetAccount, () => setAlertVisibility(false));
     }
@@ -130,9 +138,17 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
             setNotificationMessage("Deleting account...")
             setAlertVisibility(false);
             await deleteAccount(); // add alt message based on result
-            navigate("/", {state: {message: "Account deleted!"}}); // not ideal, but deleting user obj in dashboard or similar causes temporary loop between home and dashboard when logging in
+
+            displayNotification("Account deletion complete!", true, 3000);
+            setInterval(() => {
+                logout();
+            },3000);
         }
         displayAlert(message, callDeleteAccount, () => setAlertVisibility(false));
+    }
+
+    const logout = () => {
+        window.location.href = "http://localhost:8080/logout";
     }
 
     useEffect(() => {
@@ -185,7 +201,7 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
             </div>
             <div>
                 <h3>Account Options:</h3>
-                <button onClick={() => window.location.href = "http://localhost:8080/logout"}>Log Out</button>
+                <button onClick={logout}>Log Out</button>
                 <button id="deleteAndResetAccountOption" onClick={startResettingAccount}>Reset Account</button>
                 <button id="deleteAndResetAccountOption" onClick={startDeletingAccount}>Delete Account</button>
             </div>
