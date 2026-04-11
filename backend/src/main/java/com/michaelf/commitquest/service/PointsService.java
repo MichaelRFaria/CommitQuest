@@ -86,12 +86,12 @@ public class PointsService {
     private double calculateDailyScaling(User currentUser) {
         int commitsToday = githubCommitRepository.countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate.now(), currentUser);
 
-        if (commitsToday <= 5) {
-            return 1;
-        } else if (commitsToday <= 10) {
-            return 0.5;
+        if (commitsToday <= 3) {
+            return 1.2;
+        } else if (commitsToday <= 8) {
+            return 1.1;
         } else {
-            return 0.1;
+            return 1;
         }
     }
 }
