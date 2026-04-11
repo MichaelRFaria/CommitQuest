@@ -1,6 +1,6 @@
 import {Pie, PieChart, ResponsiveContainer, Tooltip} from "recharts";
 
-export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated}) {
+export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated, commitsPerRepoTruncatedTimeframe}) {
     return (
         <>
             {(commitsPerRepoTruncated.length > 0) ? (
@@ -32,7 +32,7 @@ export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated}) 
                     justifyContent: 'center',
                     flexDirection: 'column'
                 }}>
-                    <p>No commits made this day/week/month!</p>
+                    <p>No commits made {commitsPerRepoTruncatedTimeframe.toLowerCase().substring(0, commitsPerRepoTruncatedTimeframe.length - 2)}!</p> {/* lowercase for grammar and removing "'s" */}
                     <p>Try changing the statistics timeframe or making some commits to view this pie chart!</p>
                 </div>
             )}

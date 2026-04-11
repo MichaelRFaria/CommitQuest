@@ -5,10 +5,9 @@ import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
 
-export default function Options({getStatistics}) {
+export default function Options({statsTimeframe, setStatsTimeframe, getStatistics}) {
     const navigate = useNavigate();
 
-    const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [statsOffset, setStatsOffset] = useState(0);
     const [onlyScoring, setOnlyScoring] = useState(false);
     const refreshTimer = useRef(null);

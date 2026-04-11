@@ -208,10 +208,6 @@ export default function Information() {
                         daily, in
                         order for this streak to be reflected in CommitQuest.
                     </li>
-                    <li>The "commits per repo truncated" chart, shows commits per repo for the current day/week/month
-                        (based on the timeframe option you select),
-                        this may not be obvious.
-                    </li>
                     <li>Charts show 31 days, 16 weeks and 12 months for daily, weekly and monthly timeframes
                         respectively.
                     </li>

@@ -27,6 +27,7 @@ export default function Dashboard() {
     const [pointsPerDay, setPointsPerDay] = useState([]);
     const [codePerDay, setCodePerDay] = useState([]);
 
+    const [statsTimeframe, setStatsTimeframe] = useState("daily");
     const [timeframeStart, setTimeframeStart] = useState("");
     const [timeframeEnd, setTimeframeEnd] = useState("");
 
@@ -95,10 +96,10 @@ export default function Dashboard() {
                 <UserProfile user={user}/>
             </div>
             <div id="options">
-                <Options getStatistics={getStatistics}/>
+                <Options statsTimeframe={statsTimeframe} setStatsTimeframe={setStatsTimeframe} getStatistics={getStatistics}/>
             </div>
             <div id="statistics">
-                <Statistics timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}
+                <Statistics statsTimeframe={statsTimeframe} timeframeStart={timeframeStart} timeframeEnd={timeframeEnd}
                             commitsPerDay={commitsPerDay} commitsPerRepoTruncated={commitsPerRepoTruncated}
                             commitsPerRepoSummed={commitsPerRepoSummed}
                             pointsPerDay={pointsPerDay} codePerDay={codePerDay}/>
