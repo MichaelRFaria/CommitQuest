@@ -16,6 +16,15 @@ export default function CommitLog() {
 
     useEffect(() => {
         setLoading(true);
+
+        getCurrentUser().then(user => {
+            if (!user) {
+                navigate("/", {state: {message: "Please log in again"}});
+            } else {
+                setUser(user);
+                setLoading(false);
+            }
+        })
         getCurrentUser().then(retrievedUser => {
             setUser(retrievedUser);
         })

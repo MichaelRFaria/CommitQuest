@@ -71,8 +71,7 @@ export default function Dashboard() {
     useEffect(() => {
         getCurrentUser().then(user => {
             if (!user) {
-                navigate("/");
-                // todo add error message, need to login etc
+                navigate("/", {state: {message: "Please log in again"}});
             } else {
                 setUser(user);
                 setLoading(false);
