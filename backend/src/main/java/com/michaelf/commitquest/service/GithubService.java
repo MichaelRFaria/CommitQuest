@@ -199,7 +199,7 @@ public class GithubService {
         Integer pointsAwarded = pointsService.calculateCommitPoints(currentUser, additions, deletions);
         String commitDateStr = jsonCommit.getCommit().getCommitter().getCommittedAt();
         LocalDate commitDateLD = LocalDate.parse(commitDateStr.substring(0, 10));
-        Boolean isScoring = commitDateLD.isAfter(currentUser.getCreatedAt());
+        Boolean isScoring = commitDateLD.isAfter(currentUser.getCreatedAt().minusDays(1));
 
         if (isScoring) {
             currentUser.addTotalPoints(pointsAwarded);
