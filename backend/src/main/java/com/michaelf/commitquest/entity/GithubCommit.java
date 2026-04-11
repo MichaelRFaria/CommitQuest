@@ -14,6 +14,7 @@ public class GithubCommit {
     private Long id;
 
     // SHA hash for the commit
+    @Column(unique=true)
     private String githubCommitId;
 
     private Integer additions;

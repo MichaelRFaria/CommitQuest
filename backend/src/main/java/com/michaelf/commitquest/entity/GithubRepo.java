@@ -15,6 +15,7 @@ public class GithubRepo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique=true)
     private String githubRepoId;
 
     private String githubRepoName;
