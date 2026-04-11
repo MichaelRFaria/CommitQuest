@@ -145,7 +145,8 @@ export default function Information() {
                     <p>You can optionally grant CommitQuest access to your private repositories in order to include them
                         in your analytics.<br/>This uses GitHub's "repo" scope, labelled as "Full control of private
                         repositories."<br/>You should know that while this permission technically allows a wide range of
-                        actions, CommitQuest will <strong>only</strong> use it to read repository and commit metadata.
+                        actions, CommitQuest will <strong>only</strong> use it to read private repository metadata and
+                        metadata of commits stored in private repositories.
                         CommitQuest will <strong>never</strong> create, modify or delete any of your repositories or
                         code.<br/>Finally, CommitQuest will repeat this information before you grant this permission.
                     </p>

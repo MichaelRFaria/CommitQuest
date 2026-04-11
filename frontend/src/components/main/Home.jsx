@@ -38,10 +38,10 @@ export default function Home() {
 
     // helper method as parameters are lengthy
     const grantPrivateRepoAccess = () => {
-        const message = "Warning: CommitQuest will request \"repo\" scope on your account, this is required in order for CommitQuest to read commits made in your private repositories. " +
-            "CommitQuest will only use this permission to store information about commits (commit date, lines of code added/removed, repository ID, etc). " +
-            "CommitQuest will not utilise any additional privileges, however you should know that this scope, does provide FULL access (read and write) to all of your repositories. " +
-            "If you are not comfortable with this, please do not continue with granting CommitQuest this permission.";
+        const message = "Warning: This uses GitHub's \"repo\" scope, labelled as \"Full control of private repositories.\" " +
+            "You should know that while this permission technically allows a wide range of actions, CommitQuest will only use it to read private repository metadata and metadata of commits stored in private repositories. " +
+            "CommitQuest will never create, modify or delete any of your repositories or code. " +
+            "If you are not comfortable with CommitQuest being granted this permission, please cancel this action.";
         const getGitHubPermissions = () => {
             window.location.href = "http://localhost:8080/oauth2/authorization/github-repo"
         }
