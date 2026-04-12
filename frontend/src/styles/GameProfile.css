@@ -15,6 +15,7 @@
     margin: 0;
 }
 
+/* styling of dashboard level number */
 #gameProfileLevelContainer > h1 {
     background-image: linear-gradient(to bottom right, darkgoldenrod, gold);
     color: transparent;
@@ -39,16 +40,11 @@
     margin: 0;
 }
 
-#levelProgressBar {
-    width: 100%;
-    max-width: 650px;
-    background-color: #262c36;
-}
-
 #gameProfilePointsAndRank > p:not(:first-child) {
     margin: 0;
 }
 
+/* styling of links */
 #gameProfileLeaderboardLink {
     cursor: pointer;
     font-size: 0.8rem;
@@ -61,6 +57,13 @@
     color: #949494;
     transform: scale(1.05);
     transition: transform 1s;
+}
+
+/* styling of progress bar */
+#levelProgressBar {
+    width: 100%;
+    max-width: 650px;
+    background-color: #262c36;
 }
 
 /* chrome progress bar foreground */

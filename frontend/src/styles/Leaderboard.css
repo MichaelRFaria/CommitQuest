@@ -17,6 +17,7 @@
     overflow-x: auto; /* allows horizontal scrolling of table when it overflows the page. this is not perfect but helps (will still cut off left side) */
 }
 
+/* styling of table */
 #leaderboardContainer > div > table {
     border-collapse: separate;
     width: 100%;
@@ -25,6 +26,7 @@
     max-width: 800px;
 }
 
+/* styling of table rows */
 #leaderboardContainer > div > table > tbody > tr {
     transition: transform 1s;
 }
@@ -35,7 +37,7 @@
     transition: transform 1s;
 }
 
-
+/* styling of table eolumns */
 #leaderboardContainer > div > table > tbody > tr > td {
     padding: 0.8rem 1rem;
 
@@ -43,17 +45,17 @@
     background-color: #31343f;
 }
 
-/* not the end columns */
+/* styling of all columns except the end columns */
 #leaderboardContainer > div > table > tbody > tr > td:not(:first-child):not(:last-child) {
     border-radius: 0;
 }
 
-/* first column */
+/* styling of the first column */
 #leaderboardContainer > div > table > tbody > tr > td:first-child {
     border-radius: 1rem 0 0 1rem;
 }
 
-/* last column */
+/* styling of the last column */
 #leaderboardContainer > div > table > tbody > tr > td:last-child {
     border-radius: 0 1rem 1rem 0;
 }
@@ -74,6 +76,7 @@
     flex-shrink: 0;
 }
 
+/* styling of the buttons */
 #leaderboardControls > button {
     background-color: #526791;
     color: white;
@@ -96,6 +99,7 @@
     gap: 0.5rem;
 }
 
+/* styling of the links */
 #leaderboardLinkBack {
     cursor: pointer;
     margin: 0.8rem 0 0;

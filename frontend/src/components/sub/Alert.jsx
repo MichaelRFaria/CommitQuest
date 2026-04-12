@@ -1,5 +1,6 @@
 import "../../styles/Alert.css"
 
+// component that displays an alert with a message and some selectable options
 export default function Alert({message, isVisible, action1, action2, onClick}) {
 
     return (

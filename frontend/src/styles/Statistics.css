@@ -1,3 +1,4 @@
+/* arranging charts in a grid */
 #statisticsContainer {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -17,6 +18,7 @@
     height: 300px;
 }
 
+/* ensuring the code per day chart stretch across the rest of the grid */
 #statisticsContainer > div:last-child {
     grid-column: span 2;
 }

@@ -1,8 +1,11 @@
 import {Pie, PieChart, ResponsiveContainer, Tooltip} from "recharts";
 
+// ReChart's chart showing number of commits per repo in a given timeframe
 export default function CommitsPerRepoChartSummed({commitsPerRepoSummed}) {
     return (
         <>
+            {/* Pie charts are invisible if given empty data (unlike bar charts) so we check if there is data to be displayed,
+             if there is then we display the pie chart, otherwise we display an appropriate mess */}
             {(commitsPerRepoSummed.length > 0) ? (
                 <ResponsiveContainer>
                     <PieChart

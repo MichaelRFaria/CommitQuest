@@ -4,6 +4,7 @@ import {getCurrentUser, getLeaderboardData, getTotalNumberOfUsers} from "../../a
 import {useNavigate} from "react-router-dom";
 import {formatNumber} from "../../utils/utilFuncs";
 
+// leaderboard page
 export default function Leaderboard() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
@@ -13,22 +14,29 @@ export default function Leaderboard() {
     const [leaderboardOffset, setLeaderboardOffset] = useState(0);
     const [maxPages, setMaxPages] = useState(1);
 
+    // on component mount, check if the user is logged in, then get the leaderboard data and calculate the max number of pages
     useEffect(() => {
+        // check is user is logged in
         getCurrentUser().then(user => {
             if (user) {
                 setLoggedIn(true)
             }
         })
+
+        // get leaderboard data
         getLeaderboardData(leaderboardOffset).then(leaderboardData => {
-            console.log(leaderboardData)
+            //console.log(leaderboardData)
             setLeaderboardData(leaderboardData);
             setLoading(false);
         })
+
+        // get total number of user's registered to CommitQuest and calculate the max pages for the leaderboard
         getTotalNumberOfUsers().then(numOfUsers => {
             setMaxPages(Math.ceil(numOfUsers / 10));
         })
     }, []);
 
+    // if the leaderboard offset (current page) changes then get the appropriate leaderboard for the next page
     useEffect(() => {
         setLoading(true);
         getLeaderboardData(leaderboardOffset).then(leaderboardData => {
@@ -39,12 +47,14 @@ export default function Leaderboard() {
         })
     }, [leaderboardOffset]);
 
+    // if we are loading, then display a loading message
     if (loading) {
         return <p>Loading</p>
     }
 
     return (
         <div id="leaderboardContainer">
+            {/* guard against no user's being registered to CommitQuest (edge case) */}
             {(leaderboardData !== undefined && leaderboardData.length > 0) ? (
                 <>
                     <div id="leaderboardTableWrapper">
@@ -88,6 +98,8 @@ export default function Leaderboard() {
                             onClick={() => setLeaderboardOffset(prevState => Math.min(prevState + 1, maxPages - 1))}>→
                         </button>
                     </div>
+
+                    {/* if the user is logged in then we provide a link to navigate to the dashboard, otherwise provide a link to the home page */}
                     {(loggedIn) ? (
                         <p id="leaderboardLinkBack" onClick={() => navigate("/dashboard")}>Return back to dashboard</p>
                     ) : (
@@ -96,7 +108,7 @@ export default function Leaderboard() {
                     )}
                 </>
             ) : (
-                <p>No data retrieved from CommitQuest's database!</p>
+                <p>No users registered to CommitQuest!</p>
             )}
         </div>)
 }

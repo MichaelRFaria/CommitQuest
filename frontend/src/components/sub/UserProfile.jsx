@@ -2,6 +2,7 @@ import "../../styles/UserProfile.css";
 import {convertDateToReadable} from "../../utils/utilFuncs";
 import {useNavigate} from "react-router-dom";
 
+// component to display the user's general profile information
 export default function UserProfile({user}) {
     const navigate = useNavigate();
 

@@ -5,20 +5,24 @@ import "../../styles/Home.css";
 import Notification from "../sub/Notification";
 import Alert from "../sub/Alert";
 
+// home page
 export default function Home() {
     const navigate = useNavigate();
-    const navPassedState = useLocation();
+    const navPassedState = useLocation(); // state passed from navigation to this page
 
+    // notification controls
     const [notificationMessage, setNotificationMessage] = useState("");
     const [notificationVisibility, setNotificationVisibility] = useState(false);
     const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
     const [notificationTimer, setNotificationTimer] = useState(0);
 
+    // alert controls
     const [alertMessage, setAlertMessage] = useState("");
     const [alertVisibility, setAlertVisibility] = useState(false);
     const [alertAction1, setAlertAction1] = useState();
     const [alertAction2, setAlertAction2] = useState();
 
+    // helper method to display a notification given a message and timer
     const displayNotification = (message, renderProgress, time) => {
         setNotificationMessage(message);
         setNotificationProgressIsRendered(renderProgress);
@@ -29,6 +33,7 @@ export default function Home() {
         }, time);
     }
 
+    // helper method to display an alert given a message and actions
     const displayAlert = (message, action1, action2) => {
         setAlertMessage(message);
         setAlertAction1(() => action1);
@@ -36,7 +41,7 @@ export default function Home() {
         setAlertVisibility(true);
     }
 
-    // helper method as parameters are lengthy
+    // helper method to display alert when selecting "grant private repos" as parameters are lengthy
     const grantPrivateRepoAccess = () => {
         const message = "Warning: This uses GitHub's \"repo\" scope, labelled as \"Full control of private repositories.\" " +
             "You should know that while this permission technically allows a wide range of actions, CommitQuest will only use it to read private repository metadata and metadata of commits stored in private repositories. " +
@@ -48,14 +53,16 @@ export default function Home() {
         displayAlert(message, getGitHubPermissions, () => setAlertVisibility(false));
     }
 
+    // on component mount, if the user is already logged-in, re-direct them to the dashboard
     useEffect(() => {
         getCurrentUser().then(user => {
             if (user) {
-                navigate("/dashboard");
+                navigate("/dashboard"); // re-direct to dashboard
             }
         })
     }, []);
 
+    // if the router has redirected the user to this page, check for a message, if there is a message then display it as a notification
     useEffect(() => {
         if (navPassedState.state !== null) {
             displayNotification(navPassedState.state.message, true, 3000);
@@ -100,9 +107,11 @@ export default function Home() {
                 <a href="https://github.com/settings/connections/applications/Ov23li7Vx86kyTsFDhpz"
                    id="homeReviewAccessLink">Review and revoke GitHub app access</a>
             </div>
+
             <Notification message={notificationMessage} isVisible={notificationVisibility}
                           progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
                           onClick={() => setNotificationVisibility(false)}/>
+
             <Alert message={alertMessage} isVisible={alertVisibility} action1={alertAction1}
                    action2={alertAction2} onClick={() => setAlertVisibility(false)}/>
         </div>

@@ -17,6 +17,7 @@
     overflow-x: auto; /* allows horizontal scrolling of table when it overflows the page. this is not perfect but helps (will still cut off left side) */
 }
 
+/* table styling */
 #commitLogContainer > div > table {
     border-collapse: separate;
     width: 100%;
@@ -25,6 +26,7 @@
     max-width: 800px;
 }
 
+/* table row styling */
 #commitLogContainer > div > table > tbody > tr {
     transition: transform 1s;
 }
@@ -35,28 +37,37 @@
     transition: transform 1s;
 }
 
-
+/* table data styling */
 #commitLogContainer > div > table > tbody > tr > td {
     padding: 0.8rem 1rem;
 
     background-color: #31343f;
 }
 
-/* not the end columns */
+/* styling of all table data not at the end columns */
 #commitLogContainer > div > table > tbody > tr > td:not(:first-child):not(:last-child) {
     border-radius: 0;
 }
 
-/* first column */
+/* styling of all table data in the first column */
 #commitLogContainer > div > table > tbody > tr > td:first-child {
     border-radius: 1rem 0 0 1rem;
 }
 
-/* last column */
+/* styling of all table data in the last column */
 #commitLogContainer > div > table > tbody > tr > td:last-child {
     border-radius: 0 1rem 1rem 0;
 }
 
+#commitLogControls {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* styling of buttons */
 #commitLogControls > button {
     background-color: #526791;
     color: white;
@@ -71,14 +82,7 @@
     font-size: 1rem;
 }
 
-#commitLogControls {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-}
-
+/* styling of links */
 #commitLogLinkBack {
     cursor: pointer;
     margin: 0.8rem 0 0;

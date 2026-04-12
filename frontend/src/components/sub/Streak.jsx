@@ -8,15 +8,18 @@ import Notification from "./Notification";
 import {resetStreak} from "../../api/api";
 import {useNavigate} from "react-router-dom";
 
+// component that shows the user's commit streak information
 export default function Streak({user}) {
     const navigate = useNavigate();
     const [currentUser, setCurrentUser] = useState(user);
 
+    // notification controls
     const [notificationMessage, setNotificationMessage] = useState("");
     const [notificationVisibility, setNotificationVisibility] = useState(false);
     const [notificationProgressIsRendered, setNotificationProgressIsRendered] = useState(false);
     const [notificationTimer, setNotificationTimer] = useState(0);
 
+    // helper method to display notification
     const displayNotification = (message, renderProgress, time) => {
         setNotificationMessage(message);
         setNotificationProgressIsRendered(renderProgress);
@@ -27,12 +30,16 @@ export default function Streak({user}) {
         }, time);
     }
 
+    // on component mount, check if the user's streak hsa been broken. if it has then reset user's streak and get the updated user
     useEffect(() => {
         //console.log("last commit date " + currentUser.streak.lastCommitDate);
+
+        // check if streak has been broken
         const streakBroken = checkIfStreakHasBroken(currentUser.streak.lastCommitDate, currentUser.streak.currentStreak);
 
+        // if streak has been broken, display appropriate message, and reset user's streak
         if (streakBroken) {
-            displayNotification("Commit streak lost!", true, 3000);
+            displayNotification("Commit streak broken!", true, 3000);
 
             resetStreak().then(updatedUser => {
                 setCurrentUser(updatedUser);
@@ -40,6 +47,7 @@ export default function Streak({user}) {
         }
     }, []);
 
+    // if the user passed to this component as a prop changes (user), we update this components version user state (currentUser)
     useEffect(() => {
         setCurrentUser(user);
     }, [user])
@@ -68,6 +76,7 @@ export default function Streak({user}) {
                             today</p>
                     </div>
                 </div>
+
                 <Notification message={notificationMessage} isVisible={notificationVisibility}
                               progressIsRendered={notificationProgressIsRendered} time={notificationTimer}
                               onClick={() => setNotificationVisibility(false)}/>

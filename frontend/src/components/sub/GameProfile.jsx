@@ -11,17 +11,19 @@ import {getTotalNumberOfUsers, getUserRanking} from "../../api/api";
 import {useNavigate} from "react-router-dom";
 import {formatNumber} from "../../utils/utilFuncs";
 
+// component that displays the user's "game profile"
 export default function GameProfile({user}) {
     const navigate = useNavigate();
     const [userRanking, setUserRanking] = useState(1);
     const [numberOfUsers, setNumberOfUsers] = useState(1);
 
-
+    // on component mount, get user's ranking on the leaderboard and total number of users (to calculate leaderboard percentile)
     useEffect(() => {
         getUserRanking(user.githubId).then(userRanking => {
             //console.log(userRanking)
             setUserRanking(userRanking)
         })
+
         getTotalNumberOfUsers().then(numberOfUsers => {
             //console.log(numberOfUsers)
             setNumberOfUsers(numberOfUsers)

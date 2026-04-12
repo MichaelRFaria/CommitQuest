@@ -1,5 +1,4 @@
-// simple helper function to convert a string from the yyyy-mm-dd date format to a human-readable format
-// 2025-01-23 -> "23 January 2025"
+// helper dictionary to convert a month given as a number to the word
 const monthNumToWord = {
     "01": "January",
     "02": "February",
@@ -15,7 +14,10 @@ const monthNumToWord = {
     "12": "December"
 }
 
+// simple helper function to convert a string from the yyyy-mm-dd date format to a human-readable format
+// 2025-01-23 -> "23 January 2025"
 export function convertDateToReadable(date) {
+    // extract year, month and day from String/LocalDate date
     let [y, m, d] = date.split('-');
 
     if (d !== undefined && d.startsWith('0')) { // stripping preceding 0 from day. e.g "09 March 2026" should be "9 March 2026"
@@ -25,12 +27,15 @@ export function convertDateToReadable(date) {
     return `${d} ${monthNumToWord[m]}, ${y}`;
 }
 
+// function to convert the date associated with an item in the array of chart data,
+// to display either the day and month (e.g "28 Mar") or just the month (e.g. "Mar") based on the scale
 export function convertChartDate(date, scale) {
+    // extract year, month and day from String/LocalDate date
     let [y, m, d] = date.split('-'); // yyyy-mm-dd
 
     switch (scale) {
         case "daily":
-        case "weekly": // todo weekly should have some sort of unique format but everything seems to long
+        case "weekly":
             if (d !== undefined && d.startsWith('0')) { // stripping preceding 0 from day. e.g "09 March 2026" should be "9 March 2026"
                 d = d.charAt(1);
             }
@@ -41,6 +46,7 @@ export function convertChartDate(date, scale) {
     }
 }
 
+// function to get the start of next week to correctly show the weekly timeframe end date
 export function getDateOfStartOfNextWeek(date) {
     let [y, m, d] = date.split('-'); // yyyy-mm-dd
     const jsDate = new Date(y, m - 1, d); // month is zero-indexed
@@ -53,6 +59,7 @@ export function getDateOfStartOfNextWeek(date) {
     return convertDateToReadable(rearrangedDate);
 }
 
+// function to get the start of next week to correctly show the monthly timeframe end date
 export function getDateOfStartOfNextMonth(date) {
     let [y, m, d] = date.split('-'); // yyyy-mm-dd
     const jsDate = new Date(y, m - 1, d); // month is zero-indexed

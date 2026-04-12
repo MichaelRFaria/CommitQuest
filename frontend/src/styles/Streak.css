@@ -20,6 +20,7 @@
     text-decoration: 1px white underline;
 }
 
+/* styling of link to commit log */
 #streakCommitLogLink {
     cursor: pointer;
     padding: 0 0.8rem 0 0.8rem;

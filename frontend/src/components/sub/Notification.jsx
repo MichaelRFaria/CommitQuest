@@ -1,23 +1,24 @@
 import "../../styles/Notification.css"
 import {useEffect, useState} from "react";
 
+// component to display a notification on the screen with a message. hides after a given time
 export default function Notification({message, isVisible, progressIsRendered, time, onClick}) {
     const [progress, setProgress] = useState(0);
 
     // handles animating the progress bar indicating the timeout of the notification
     useEffect(() => {
-        // if the notification is no longer visible then, we reset the progress after a 500ms delay, which is how long the notification takes to move off the screen
+        // if the notification is no longer visible then, we reset the progress after a 500ms delay, which is how long the notification takes to move off the screen (CSS transition time)
         if (!isVisible) {
             setTimeout(() => {
                 setProgress(0);
             }, 500);
             return;
         }
-        console.log("updating");
+        //console.log("updating");
 
         const startTime = performance.now();
 
-        // request update call on next before browser repaint
+        // request update call on next frame, before browser repaint
         requestAnimationFrame(update);
 
         function update(now) { // now = performance.now()
@@ -31,7 +32,7 @@ export default function Notification({message, isVisible, progressIsRendered, ti
                 requestAnimationFrame(update);
             }
         }
-    }, [isVisible, time, progressIsRendered]); // progressIsRendered if statement?
+    }, [isVisible, time, progressIsRendered]);
 
 
     return (

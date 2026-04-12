@@ -25,6 +25,7 @@
     border-radius: 1rem;
 }
 
+/* styling of link to profile page */
 #userProfileContainer > p:last-child {
     cursor: pointer;
     font-size: 0.8rem;

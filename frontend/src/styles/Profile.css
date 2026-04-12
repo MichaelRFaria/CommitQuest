@@ -22,13 +22,14 @@
 
     background-color: #31343f;
 
-    overflow-y: auto;
+    overflow-y: auto; /* allows vertical scrolling for smaller screens */
 }
 
 #profileContainer p {
     margin: 0;
 }
 
+/* styling of link to return */
 #profileLinkBack {
     position: fixed;
     top: 0.5rem;

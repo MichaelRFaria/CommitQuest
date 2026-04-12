@@ -1,12 +1,12 @@
 import React from "react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import Dashboard from "./components/main/Dashboard";
-import Home from "./components/main/Home";
-import Information from "./components/main/Information";
-import Leaderboard from "./components/main/Leaderboard";
+import Dashboard from "./components/pages/Dashboard";
+import Home from "./components/pages/Home";
+import Information from "./components/pages/Information";
+import Leaderboard from "./components/pages/Leaderboard";
 import './styles/App.css';
-import Profile from "./components/main/Profile";
-import CommitLog from "./components/main/CommitLog";
+import Profile from "./components/pages/Profile";
+import CommitLog from "./components/pages/CommitLog";
 
 function App() {
     return (

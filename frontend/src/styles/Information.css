@@ -82,7 +82,6 @@
     font-weight: bold;
 }
 
-/* scaling does not work for some reason on these links but that's okay */
 #privacyAndDataInfo a {
     font-size: 0.8rem;
     text-decoration: 1px solid underline;

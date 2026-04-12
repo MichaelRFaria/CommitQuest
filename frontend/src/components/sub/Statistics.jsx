@@ -3,8 +3,7 @@ import {useEffect, useState} from "react";
 import {
     convertDateToReadable,
     getDateOfStartOfNextMonth,
-    getDateOfStartOfNextWeek,
-    getFirstDayOfNextWeek
+    getDateOfStartOfNextWeek
 } from "../../utils/utilFuncs";
 import CommitsPerDayChart from "../charts/CommitsPerDayChart";
 import CommitsPerRepoChartTruncated from "../charts/CommitsPerRepoChartTruncated";
@@ -12,8 +11,7 @@ import PointsPerDayChart from "../charts/PointsPerDayChart";
 import CodePerDayChart from "../charts/CodePerDayChart";
 import CommitsPerRepoChartSummed from "../charts/CommitsPerRepoChartSummed";
 
-// ReChart graphs should use inline styling to prevent issues rendering (DOM issue)
-// could technically do some external styling, but it would lead to two sources of styling (more convoluted)
+// component that shows the user's statistics in the form of various graphs
 export default function Statistics({ statsTimeframe,
                                        timeframeStart,
                                        timeframeEnd,
@@ -24,13 +22,10 @@ export default function Statistics({ statsTimeframe,
                                        codePerDay
                                    }) {
 
-    const [loading, setLoading] = useState(true);
     const [displayedTimeframe, setDisplayedTimeframe] = useState("day");
 
-    useEffect(() => {
-        setLoading(false);
-    }, []);
-
+    // if the statistics timeframe changes, we change the displayed timeframe,
+    // which is used to calculate the end date of the statistics timeframe range
     useEffect(() => {
         switch (statsTimeframe) {
             case "daily":
@@ -45,11 +40,7 @@ export default function Statistics({ statsTimeframe,
         }
     }, [statsTimeframe]);
 
-    useEffect(() => {
-        console.log("timeframe start: " + timeframeStart);
-        console.log("timeframe end: " + timeframeEnd);
-    }, [timeframeStart, timeframeEnd]);
-
+    // calculating correct phrase to use for the commits per repo (today/this week/this month) pie chart title
     const commitsPerRepoTruncatedTimeframe = () => {
         switch (statsTimeframe) {
             case "daily":
@@ -62,8 +53,8 @@ export default function Statistics({ statsTimeframe,
     }
 
     // function to get the correctly truncated timeframe end date
-    // timeframe end is always the truncated version of the timeframe (today, start of this week, start of the month)
-        // specifically for the week and month we need to get the next week/month, not this the start of this week/month
+    // timeframeEnd is always the truncated version of the timeframe (today, start of this week, start of the month)
+        // specifically for the week and month we need to get the next week/month, not this the start of this week/month as this week/month are included in the displayed data
     const displayedTimeframeEnd = () => {
         switch (statsTimeframe) {
             case "daily":
@@ -73,10 +64,6 @@ export default function Statistics({ statsTimeframe,
             case "monthly":
                 return getDateOfStartOfNextMonth(timeframeEnd)
         }
-    }
-
-    if (loading) {
-        return <p>Loading</p>
     }
 
     return (

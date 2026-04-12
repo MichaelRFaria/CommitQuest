@@ -1,5 +1,6 @@
 import {CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
 
+// ReChart's chart showing accumulated points in a given timeframe
 export default function PointsPerDayChart({pointsPerDay}) {
     return (
         <ResponsiveContainer>

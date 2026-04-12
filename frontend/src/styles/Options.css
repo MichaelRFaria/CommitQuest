@@ -26,7 +26,7 @@
     margin: 0.5rem;
 }
 
-/* classes would be better for buttons */
+/* styling of buttons */
 #optionsContainer > div > button {
     background-color: #526791;
     color: white;
@@ -59,6 +59,7 @@
     margin: 0;
 }
 
+/* disabling the "grant private repo" option (once granted) */
 #privateRepoAccessGrantedMessage {
     background-color: #3d5279;
     color: #40a851;

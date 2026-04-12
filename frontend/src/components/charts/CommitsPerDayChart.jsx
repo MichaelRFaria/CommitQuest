@@ -1,5 +1,6 @@
 import {Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
 
+// ReChart's chart showing number of commits in a given timeframe
 export default function CommitsPerDayChart({commitsPerDay}) {
     return (
         <ResponsiveContainer>

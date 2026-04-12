@@ -27,7 +27,7 @@
 
     font-weight: bold;
 
-    /* recharts chart render over alert, z-index is not good but okay for now */
+    /* to prevent the recharts charts from rendering on top of the alert */
     z-index: 1;
 }
 

@@ -27,12 +27,14 @@
     max-width: 300px;
 }
 
+/* styling of home page links */
 #homeSignInLink {
     width: 100%;
     text-decoration: none;
     margin: 0.2rem;
 }
 
+/* styling of home page login buttons */
 #homeSignInLink button {
     display: flex;
     justify-content: center;
@@ -75,6 +77,7 @@
     margin: 1rem 0 5rem 0;
 }
 
+/* styling of links to leaderboard and information page */
 #homeNavLink {
     display: flex;
     justify-content: center;
@@ -105,6 +108,7 @@
     background-color: #3d5279;
 }
 
+/* styling of permissions revoke link */
 #homeReviewAccessLink {
     color: #d7d7d7;
     font-size: 0.8rem;

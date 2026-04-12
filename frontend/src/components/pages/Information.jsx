@@ -1,6 +1,7 @@
 import "../../styles/Information.css"
 import {useNavigate} from "react-router-dom";
 
+// information page
 export default function Information() {
     const navigate = useNavigate();
 

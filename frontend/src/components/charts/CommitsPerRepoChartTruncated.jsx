@@ -1,8 +1,11 @@
 import {Pie, PieChart, ResponsiveContainer, Tooltip} from "recharts";
 
+// ReChart's chart showing number of commits per repo in a given timeframe (today/this week/this month)
 export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated, commitsPerRepoTruncatedTimeframe}) {
     return (
         <>
+            {/* Pie charts are invisible if given empty data (unlike bar charts) so we check if there is data to be displayed,
+             if there is then we display the pie chart, otherwise we display an appropriate mess */}
             {(commitsPerRepoTruncated.length > 0) ? (
                 <ResponsiveContainer>
                     <PieChart
@@ -32,7 +35,7 @@ export default function CommitsPerRepoChartTruncated({commitsPerRepoTruncated, c
                     justifyContent: 'center',
                     flexDirection: 'column'
                 }}>
-                    <p>No commits made {commitsPerRepoTruncatedTimeframe.toLowerCase().substring(0, commitsPerRepoTruncatedTimeframe.length - 2)}!</p> {/* lowercase for grammar and removing "'s" */}
+                    <p>No commits made {commitsPerRepoTruncatedTimeframe.toLowerCase().substring(0, commitsPerRepoTruncatedTimeframe.length - 2)}!</p> {/* formatting timeframe to be grammatically correct for this sentence */}
                     <p>Try changing the statistics timeframe or making some commits to view this pie chart!</p>
                 </div>
             )}

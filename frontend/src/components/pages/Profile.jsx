@@ -15,41 +15,49 @@ import {
 } from "../../utils/gameProfileFuncs";
 import {useLocation, useNavigate} from "react-router-dom";
 
+// profile page
 export default function Profile() {
     const navigate = useNavigate();
-    const navPassedState = useLocation();
+    const navPassedState = useLocation();  // state passed from navigation to this page
     const [loading, setLoading] = useState(true);
 
     const [user, setUser] = useState(null);
 
+    // user's statistics
     const [userRanking, setUserRanking] = useState(1);
     const [numberOfUsers, setNumberOfUsers] = useState(1);
     const [totalCommits, setTotalCommits] = useState(0);
     const [codeChanges, setCodeChanges] = useState({additions: 0, deletions: 0});
 
 
+    // get user (to retrieve user's profile data) and total number of users (to calculate their position on the leaderboard)
     useEffect(() => {
         // console.log("getting user")
-        // navPassedState.state is not null when you navigate to this page by clicking on one of the users on the leaderboard
+
+        // if navPassedState.state is not null then we must have navigated to this page by clicking on one of the users on the leaderboard
         if (navPassedState.state !== null) {
+            // get user, if they don't exist, then navigate to the home page
             getUser(navPassedState.state.accountId).then(retrievedUser => {
                 if (!retrievedUser) {
-                    navigate("/", {state: {message: "User does not exist!"}});
+                    navigate("/", {state: {message: "User does not exist!"}}); // re-direct to home page
                 } else {
                     setUser(retrievedUser)
                 }
             })
-        } else { // otherwise we must get the logged-in user
+        } else { // otherwise we the user must be logged-in and trying to get view their own profile
+            // get user, if user is null, then their session must have expired, they must log in again
             getCurrentUser().then(retrievedUser => {
                 // console.log("retrieved user: " + retrievedUser)
                 if (!retrievedUser) {
-                    navigate("/", {state: {message: "Please log in again"}});
+                    navigate("/", {state: {message: "Please log in again"}}); // re-direct to home page
                 } else {
                     setUser(retrievedUser)
                 }
                 // console.log("user in state: " + user)
             })
         }
+
+        // get total number of users registered to CommitQuest to calculate the user's ranking on the leaderboard
         getTotalNumberOfUsers().then(numberOfUsers => {
             //console.log(numberOfUsers)
             setNumberOfUsers(numberOfUsers)
@@ -57,15 +65,21 @@ export default function Profile() {
         setLoading(false);
     }, []);
 
+    // when user changes (user has been retrieved and saved the state) then we can attempt to retrieve the user's profile data
     useEffect(() => {
         if (user !== null) {
+            // get user's ranking on the leaderboard
             getUserRanking(user.githubId).then(userRanking => {
                 //console.log(userRanking)
                 setUserRanking(userRanking)
             })
+
+            // get user's total number of commits
             getCommitCountFromUser(user.githubId).then(commitCount => {
                 setTotalCommits(commitCount);
             })
+
+            // get user's total number of code changes
             getCodeChangeCountFromUser(user.githubId).then(codeChanges => {
                 setCodeChanges(codeChanges);
             })
@@ -74,12 +88,15 @@ export default function Profile() {
         setLoading(false);
     }, [user]);
 
-    if (loading || user === null || codeChanges === null) {
+    // if we are loading, user has not been retrieved yet, or their profile stats haven't been retrieved yet, then display a loading message
+    if (loading || user === null || codeChanges === null || totalCommits === null) {
         return <p>Loading</p>
     }
 
     return (
         <>
+            {/* if we don't have a state passed into this component via navigation, then we must have came to this page via the dashboard, therefore we create a link back to the dashboard,
+             otherwise we must have come from the leaderboard (which passes a state) therefore create a link back to the leaderboard */}
             {(navPassedState.state === null) ? (
                 <p id="profileLinkBack" onClick={() => navigate("/dashboard")}>Return to dashboard</p>
             ) : (

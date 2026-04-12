@@ -16,11 +16,13 @@ import Streak from "../sub/Streak";
 import "../../styles/Dashboard.css";
 import {convertChartDate} from "../../utils/utilFuncs";
 
+// dashboard page
 export default function Dashboard() {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    // array of data for each chart
     const [commitsPerDay, setCommitsPerDay] = useState([]);
     const [commitsPerRepoTruncated, setCommitsPerRepoTruncated] = useState([]);
     const [commitsPerRepoSummed, setCommitsPerRepoSummed] = useState([]);
@@ -28,50 +30,60 @@ export default function Dashboard() {
     const [codePerDay, setCodePerDay] = useState([]);
 
     const [statsTimeframe, setStatsTimeframe] = useState("daily");
+
     const [timeframeStart, setTimeframeStart] = useState("");
     const [timeframeEnd, setTimeframeEnd] = useState("");
 
+    // method to get the analytics data from the database given the timeframe, we also get the user
     const getStatistics = useCallback((statsTimeframe, statsOffset, onlyScoring) => {
+        // getting appropriate data for each chart
         getCommitsPerDay(statsTimeframe, statsOffset, onlyScoring).then(commitsPerDay => {
             setCommitsPerDay(commitsPerDay.map(item => ({
                 ...item, date: convertChartDate(item.date, statsTimeframe)
             })))
 
-            // we do this here as opposed to in Statistics.jsx, to ensure that commitsPerDay is not empty
+            // we get the timeframe according to the retrieved data
             // commitsPerDay is ordered so index 0, is the earliest date, and index length-1 is the latest date
             setTimeframeStart(commitsPerDay[0].date);
             setTimeframeEnd(commitsPerDay[commitsPerDay.length - 1].date);
             //console.log(commitsPerDay)
         })
+
         getCommitsPerRepoTruncated(statsTimeframe, onlyScoring).then(commitsPerRepoTruncated => {
             setCommitsPerRepoTruncated(commitsPerRepoTruncated);
             //console.log(commitsPerRepoTruncated)
         })
+
         getCommitsPerRepoSummed(statsTimeframe, statsOffset, onlyScoring).then(commitsPerRepoSummed => {
             setCommitsPerRepoSummed(commitsPerRepoSummed)
-            console.log(commitsPerRepoSummed)
+            //console.log(commitsPerRepoSummed)
         })
+
         getPointsPerDay(statsTimeframe, statsOffset, onlyScoring).then(pointsPerDay => {
             setPointsPerDay(pointsPerDay.map(item => ({
                 ...item, date: convertChartDate(item.date, statsTimeframe)
             })))
             //console.log(pointsPerDay)
         })
+
         getCodePerDay(statsTimeframe, statsOffset, onlyScoring).then(codePerDay => {
             setCodePerDay(codePerDay.map(item => ({
                 ...item, date: convertChartDate(item.date, statsTimeframe)
             })))
             //console.log(codePerDay)
         })
+
+        // get the user for the Streak, GameProfile and UserProfile components
         getCurrentUser().then(user => {
             setUser(user)
         })
     }, [])
 
+    // on component mount, check if user is logged-in, if not then re-direct to home page, otherwise save user
     useEffect(() => {
         getCurrentUser().then(user => {
             if (!user) {
-                navigate("/", {state: {message: "Please log in again"}});
+                navigate("/", {state: {message: "Please log in again"}}); // re-direct to home page
             } else {
                 setUser(user);
                 setLoading(false);
@@ -79,6 +91,7 @@ export default function Dashboard() {
         })
     }, []);
 
+    // if loading, display loading message
     if (loading) {
         return <p>Loading</p>
     }
