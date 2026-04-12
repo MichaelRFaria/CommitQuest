@@ -33,12 +33,20 @@ export default function Profile() {
         // navPassedState.state is not null when you navigate to this page by clicking on one of the users on the leaderboard
         if (navPassedState.state !== null) {
             getUser(navPassedState.state.accountId).then(retrievedUser => {
-                setUser(retrievedUser)
+                if (!retrievedUser) {
+                    navigate("/", {state: {message: "User does not exist!"}});
+                } else {
+                    setUser(retrievedUser)
+                }
             })
         } else { // otherwise we must get the logged-in user
             getCurrentUser().then(retrievedUser => {
                 // console.log("retrieved user: " + retrievedUser)
-                setUser(retrievedUser);
+                if (!retrievedUser) {
+                    navigate("/", {state: {message: "Please log in again"}});
+                } else {
+                    setUser(retrievedUser)
+                }
                 // console.log("user in state: " + user)
             })
         }

@@ -45,51 +45,58 @@ export default function Leaderboard() {
 
     return (
         <div id="leaderboardContainer">
-            <div id="leaderboardTableWrapper">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Position</th>
-                        <th>Username</th>
-                        <th>Points</th>
-                        <th>Number of Commits</th>
-                        <th>Current Streak</th>
-                        <th>Longest Streak</th>
-                    </tr>
-                    </thead>
+            {(leaderboardData !== undefined && leaderboardData.length > 0) ? (
+                <>
+                    <div id="leaderboardTableWrapper">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Username</th>
+                                <th>Points</th>
+                                <th>Number of Commits</th>
+                                <th>Current Streak</th>
+                                <th>Longest Streak</th>
+                            </tr>
+                            </thead>
 
-                    <tbody>
-                    {leaderboardData !== undefined && leaderboardData.map((ranking, index) =>
-                        <tr onClick={() => navigate("/profile", {state: {accountId: ranking.id}})}>
-                            <td>{index + 1}</td>
-                            <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl}
-                                                                                       alt="Your GitHub account's profile picture"/>
-                                {ranking.username}</td>
-                            <td>{formatNumber(ranking.points)}</td>
-                            <td>{formatNumber(ranking.numOfCommits)}</td>
-                            <td>{formatNumber(ranking.currentStreak)}</td>
-                            <td>{formatNumber(ranking.longestStreak)}</td>
-                        </tr>
+                            <tbody>
+                            {leaderboardData.map((ranking, index) =>
+                                <tr onClick={() => navigate("/profile", {state: {accountId: ranking.id}})}>
+                                    <td>{index + 1}</td>
+                                    <td className="leaderboardUsernameAndAvatarContainer"><img src={ranking.avatarUrl}
+                                                                                               alt="Your GitHub account's profile picture"/>
+                                        {ranking.username}</td>
+                                    <td>{formatNumber(ranking.points)}</td>
+                                    <td>{formatNumber(ranking.numOfCommits)}</td>
+                                    <td>{formatNumber(ranking.currentStreak)}</td>
+                                    <td>{formatNumber(ranking.longestStreak)}</td>
+                                </tr>
+                            )}
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <p>Page {formatNumber(leaderboardOffset + 1)} out of {formatNumber(maxPages)} pages</p>
+                    </div>
+                    <div id="leaderboardControls">
+                        <button onClick={() => setLeaderboardOffset(prevState => Math.max(prevState - 1, 0))}>←</button>
+                        <button onClick={() => setLeaderboardOffset(0)}>Reset</button>
+                        <button
+                            onClick={() => setLeaderboardOffset(prevState => Math.min(prevState + 1, maxPages - 1))}>→
+                        </button>
+                    </div>
+                    {(loggedIn) ? (
+                        <p id="leaderboardLinkBack" onClick={() => navigate("/dashboard")}>Return back to dashboard</p>
+                    ) : (
+                        <p id="leaderboardLinkBack" onClick={() => navigate("/")}>
+                            Return back to home page</p>
                     )}
-
-                    </tbody>
-                </table>
-            </div>
-            <div>
-                <p>Page {formatNumber(leaderboardOffset + 1)} out of {formatNumber(maxPages)} pages</p>
-            </div>
-            <div id="leaderboardControls">
-                <button onClick={() => setLeaderboardOffset(prevState => Math.max(prevState - 1, 0))}>←</button>
-                <button onClick={() => setLeaderboardOffset(0)}>Reset</button>
-                <button onClick={() => setLeaderboardOffset(prevState => Math.min(prevState + 1, maxPages - 1))}>→
-                </button>
-            </div>
-            {(loggedIn) ? (
-                <p id="leaderboardLinkBack" onClick={() => navigate("/dashboard")}>Return back to dashboard</p>
+                </>
             ) : (
-                <p id="leaderboardLinkBack" onClick={() => navigate("/")}>
-                    Return back to home page</p>
+                <p>No data retrieved from CommitQuest's database!</p>
             )}
-        </div>
-    )
+        </div>)
 }
