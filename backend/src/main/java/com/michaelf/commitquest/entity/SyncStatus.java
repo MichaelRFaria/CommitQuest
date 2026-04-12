@@ -2,6 +2,7 @@ package com.michaelf.commitquest.entity;
 
 import jakarta.persistence.*;
 
+// database entity for a user's synchronisation status
 @Entity
 @Table(name = "sync_status")
 public class SyncStatus {

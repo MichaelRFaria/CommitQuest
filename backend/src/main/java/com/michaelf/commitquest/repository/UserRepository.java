@@ -14,6 +14,10 @@ public interface UserRepository extends CrudRepository<User, Long> {
 
     Integer countAllByTotalPointsGreaterThan(Integer points);
 
-    @NativeQuery("SELECT u.id, u.github_username, u.avatar_url, u.total_points, COUNT(c.id), s.current_streak, s.longest_streak FROM users u, commits c, streaks s WHERE u.id = c.user_id AND u.id = s.user_id GROUP BY u.id, u.github_username, u.avatar_url, u.total_points, s.current_streak, s.longest_streak ORDER BY total_points DESC LIMIT 10 OFFSET (?*10)")
+    // retrieving user information in order of total account points, to create the leaderboard
+    @NativeQuery("SELECT u.id, u.github_username, u.avatar_url, u.total_points, COUNT(c.id), s.current_streak, s.longest_streak" +
+            " FROM users u, commits c, streaks s" +
+            " WHERE u.id = c.user_id AND u.id = s.user_id" +
+            " GROUP BY u.id, u.github_username, u.avatar_url, u.total_points, s.current_streak, s.longest_streak ORDER BY total_points DESC LIMIT 10 OFFSET (?*10)")
     List<LeaderboardItemObj> findAllUsernamesAndPointsOrderByPoints(Integer offset);
 }

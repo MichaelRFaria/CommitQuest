@@ -2,7 +2,7 @@ package com.michaelf.commitquest.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-// Intermediary class to map GitHub API JSON data, from fetching a user's repository, to an object, before mapping it to the entity.
+// helper object that maps the raw GitHub API JSON data, retrieved from fetching a repository, to an object
 public class GithubRepoJsonToObj {
     @JsonProperty("id")
     private String githubRepoId;

@@ -8,7 +8,7 @@ import java.util.List;
 
 // database entity for a user
 @Entity
-// user is a reserved name
+// note: user is a reserved name
 @Table(name = "users")
 public class User {
 

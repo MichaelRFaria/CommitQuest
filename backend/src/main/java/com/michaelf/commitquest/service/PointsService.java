@@ -19,17 +19,7 @@ public class PointsService {
         this.streakRepository = streakRepository;
     }
 
-    /*
-     * 5 additions + 2 deletions = ~50 points
-     * 30 additions + 10 deletions = ~110 points
-     * 120 additions + 40 deletions = 210 points
-     * 300 additions + 100 deletions = ~320 points
-     * 1000 additions + 300 deletions = ~517 points
-     * 10000 additions + 0 deletions = ~633 points
-     * 20 additions + 200 deletions = ~170 points
-     * 0 additions + 500 deletions = ~230 points
-     * */
-
+    // calculates the points to award a commit
     public int calculateCommitPoints(User currentUser, Integer additions, Integer deletions) {
         int tuningConstant = 10;
 
@@ -38,10 +28,10 @@ public class PointsService {
         double streakMultiplier = calculateStreak(currentUser);
 
         double weightedTotalChanges = (additions * 3) + (deletions);
-        int activityPoints = (int) Math.sqrt(weightedTotalChanges) * tuningConstant; // square root to introduce non-linearity and help discourage huge commits, and curb auto-generated code
+        int activityPoints = (int) Math.sqrt(weightedTotalChanges) * tuningConstant; // square root to introduce non-linearity (important for charts on dashboard to not all look the same) and help discourage huge commits explained in information page
 
-        // soft cap to curb huge commits (like copy pasting and auto-generated project initialisation) from being awarded huge points
-        // 500 points is equivalent of 750 additions and 250 deletions
+        // soft cap to curb huge commits from being awarded huge points explained in information page
+        // 500 points is equivalent to 750 additions and 250 deletions
         if (activityPoints > 500) {
             activityPoints = 500 + ((activityPoints - 500) / 10);
         }
@@ -49,8 +39,9 @@ public class PointsService {
         return (int) Math.floor((baseCommitPoints + activityPoints) * dailyScaling * streakMultiplier);
     }
 
-    // method to check if the user still has a streak of committing, and returns the appropriate multiplier based on the streak length
+    // method to check if the user still has a commit streak, and returns the appropriate multiplier based on the streak length
     private double calculateStreak(User currentUser) {
+        // get user streak
         Streak streak = streakRepository.findStreakByUser(currentUser);
 
         // first we check if the streak needs to be incremented or reset
@@ -58,13 +49,14 @@ public class PointsService {
 
         if (lastCommitDate.plusDays(1).equals(LocalDate.now())) { // if last commit date was yesterday, increment streak counter
             streak.incrementCurrentStreak();
-            if (streak.getCurrentStreak() > streak.getLongestStreak()) { // if current streak is greater than the longest streak, set the longest streak to the current streak
+            if (streak.getCurrentStreak() > streak.getLongestStreak()) { // if current streak is greater than the longest streak, update the longest streak
                 streak.setLongestStreak(streak.getCurrentStreak());
             }
             streakRepository.save(streak);
-            // we use else if, instead of else, as if the lastCommitDate is today, we don't increment or reset the streak.
-        } else if (lastCommitDate.isBefore(LocalDate.now())) { // otherwise if the last commit date is any other day before today (any day before yesterday) reset the streak
-            streak.resetCurrentStreak();
+            // we use else if, instead of else, as if the lastCommitDate is today, we don't increment or reset the streak (as we already would have incremented or reset it)
+        } else if (lastCommitDate.isBefore(LocalDate.now())) { // otherwise if the last commit date is any other day before today (or yesterday due to the if block), we reset the streak
+            streak.setCurrentStreak(1);
+            streak.setLastCommitDate(LocalDate.now());
             streakRepository.save(streak);
         }
 
@@ -82,7 +74,7 @@ public class PointsService {
         }
     }
 
-    // method to check the amount of commits the user has made today, and return an appropriate multiplier
+    // method to check the amount of commits the user has made today, and return an appropriate multiplier, explained in information page
     private double calculateDailyScaling(User currentUser) {
         int commitsToday = githubCommitRepository.countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate.now(), currentUser);
 

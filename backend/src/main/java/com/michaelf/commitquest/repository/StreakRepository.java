@@ -6,6 +6,5 @@ import org.springframework.data.repository.CrudRepository;
 
 // repository that handles database access with the GithubCommit entity
 public interface StreakRepository extends CrudRepository<Streak, Long> {
-
     Streak findStreakByUser(User user);
 }

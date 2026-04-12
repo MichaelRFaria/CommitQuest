@@ -17,8 +17,10 @@ public class GithubCommit {
     @Column(unique=true)
     private String githubCommitId;
 
+    // lines of code added in a commit
     private Integer additions;
 
+    // lines of code deleted in a commit
     private Integer deletions;
 
     private Integer pointsAwarded;

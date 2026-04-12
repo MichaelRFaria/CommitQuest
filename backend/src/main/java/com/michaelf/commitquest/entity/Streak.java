@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
-// database entity for a streak
+// database entity for a user's commit streak
 @Entity
 @Table(name = "streaks")
 public class Streak {
@@ -32,7 +32,7 @@ public class Streak {
     public Streak(User user) {
         this.currentStreak = 0;
         this.longestStreak = 0;
-        this.lastCommitDate = LocalDate.now().minusDays(1); // technically should initialise as null, but this works with all cases of incrementing a streak
+        this.lastCommitDate = LocalDate.now().minusDays(1); // technically should initialise as null, but this is the best for all cases of handling a streak (also null will cause the incorrect date to be displayed in the frontend anyway)
         this.user = user;
     }
 
@@ -45,8 +45,7 @@ public class Streak {
     }
 
     public void resetCurrentStreak() {
-        this.currentStreak = 1; // resets to one as we check on making a commit
-        this.lastCommitDate = LocalDate.now();
+        this.currentStreak = 0;
     }
 
     public void incrementCurrentStreak() {

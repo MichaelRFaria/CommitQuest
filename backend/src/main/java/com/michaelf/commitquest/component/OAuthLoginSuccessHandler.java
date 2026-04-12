@@ -1,6 +1,5 @@
 package com.michaelf.commitquest.component;
 
-import com.michaelf.commitquest.service.SyncService;
 import com.michaelf.commitquest.service.GithubService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,7 +20,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
         this.githubService = githubService;
     }
 
-    // On successful authentication, process the user's GitHub account and redirect them to the index page
+    // On successful authentication, process the user's GitHub account, then redirect them to the dashboard page.
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();

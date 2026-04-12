@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Objects;
 import java.util.Optional;
 
-// controller for handle HTTP requests for users
+// REST controller for handling all API requests for user data
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -25,16 +25,13 @@ public class UserController {
         this.githubRepoRepository = githubRepoRepository;
     }
 
-    @GetMapping
-    public Iterable<User> getAllUsers() {
-        return this.userRepository.findAll();
-    }
-
+    // request for getting amount of users in registered to CommitQuest
     @GetMapping("/number-of-users")
     public Long getNumberOfUsers() {
         return this.userRepository.count();
     }
 
+    // request for getting a specific user
     @GetMapping("/{id}")
     public ResponseEntity<User> getUser(@PathVariable Long id) {
         Optional<User> optUserInDb = this.userRepository.findById(id);
@@ -46,6 +43,7 @@ public class UserController {
         }
     }
 
+    // request for getting the logged in user
     @GetMapping("/me")
     public ResponseEntity<User> getCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
@@ -74,6 +72,7 @@ public class UserController {
         }
     }
 
+    // request for resetting the logged-in user's account
     @GetMapping("/reset/me")
     public ResponseEntity<String> resetCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
@@ -98,6 +97,7 @@ public class UserController {
         }
     }
 
+    // request for deleting the logged-in user's account
     @GetMapping("/delete/me")
     public ResponseEntity<String> deleteCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
@@ -114,36 +114,6 @@ public class UserController {
             return ResponseEntity.ok().build();
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found.");
-        }
-    }
-
-    @PostMapping
-    public ResponseEntity<User> addUser(@RequestBody User user) {
-        // No conditional as failing to save causes a runtime exception, which Spring catches and handles (throws HTTP 500 code).
-        return ResponseEntity.status(HttpStatus.CREATED).body(this.userRepository.save(user));
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User newUser) {
-        Optional<User> optUserInDb = this.userRepository.findById(id);
-
-        if (optUserInDb.isPresent()) {
-            User userInDb = optUserInDb.get();
-            userInDb.setGithubUsername(newUser.getGithubUsername());
-            userInDb.setAvatarUrl(newUser.getAvatarUrl());
-            return ResponseEntity.ok(this.userRepository.save(userInDb));
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
-        if (this.userRepository.existsById(id)) {
-            this.userRepository.deleteById(id);
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
         }
     }
 }

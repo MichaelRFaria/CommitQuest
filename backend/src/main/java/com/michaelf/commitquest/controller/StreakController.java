@@ -10,9 +10,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Objects;
 import java.util.Optional;
 
+// REST controller for handling all API requests for streak data
 @RestController
 @RequestMapping("/api/streaks")
 public class StreakController {
@@ -23,6 +23,7 @@ public class StreakController {
         this.userRepository = userRepository;
     }
 
+    // request for resetting the user's current streak
     @GetMapping("/reset/me")
     public ResponseEntity<User> resetStreak(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {

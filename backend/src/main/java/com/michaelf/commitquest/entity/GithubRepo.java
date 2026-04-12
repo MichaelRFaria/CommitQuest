@@ -27,7 +27,6 @@ public class GithubRepo {
 
     private LocalDate createdAt;
 
-    // orphanRemoval attribute instead of cascade? (or combined)
     @OneToMany(mappedBy = "repo", cascade = CascadeType.REMOVE) // cascade used to delete all commits related to a repo, when a repo is deleted (prevents foreign key constraint error)
     private List<GithubCommit> commits;
 
@@ -39,7 +38,7 @@ public class GithubRepo {
         this.githubRepoId = githubRepoId;
         this.githubRepoName = githubRepoName;
         this.user = user;
-        this.createdAt = LocalDate.parse(createdAt.substring(0, 10));
+        this.createdAt = LocalDate.parse(createdAt.substring(0, 10)); // converting String date to Java LocalDate object
     }
 
 

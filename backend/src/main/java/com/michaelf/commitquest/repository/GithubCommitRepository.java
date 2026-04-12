@@ -19,20 +19,32 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     // given a date and a user, finds the number of commits by that user on that day
     Integer countGithubCommitsByCommittedAtEqualsAndUserEquals(LocalDate date, User user);
 
-    @NativeQuery("SELECT COALESCE(SUM(additions), 0) AS additions, COALESCE(SUM(deletions), 0) AS deletions FROM commits WHERE user_id = ?")
+    // given a user, find how many lines of code they have added and removed
+    @NativeQuery("SELECT COALESCE(SUM(additions), 0) AS additions, COALESCE(SUM(deletions), 0)" +
+            " AS deletions FROM commits WHERE user_id = ?")
     CodeChangesObj selectAdditionsAndDeletionsByUser(Long user_id);
 
-    @NativeQuery("SELECT c.github_commit_id, r.github_repo_name, CAST(COALESCE(SUM(c.additions), 0) AS BIGINT), CAST(COALESCE(SUM(c.deletions), 0) AS BIGINT), CAST(c.points_awarded AS BIGINT) FROM commits c, repos r WHERE c.user_id = ? AND c.committed_at = CURRENT_DATE AND c.github_repo_id = r.id GROUP BY c.github_commit_id, r.github_repo_name, c.points_awarded")
+    // given a user, find information on the commits they have made today
+    @NativeQuery("SELECT c.github_commit_id, r.github_repo_name, CAST(COALESCE(SUM(c.additions), 0) AS BIGINT), CAST(COALESCE(SUM(c.deletions), 0) AS BIGINT), CAST(c.points_awarded AS BIGINT)" +
+            " FROM commits c, repos r" +
+            " WHERE c.user_id = ? AND c.committed_at = CURRENT_DATE AND c.github_repo_id = r.id" +
+            " GROUP BY c.github_commit_id, r.github_repo_name, c.points_awarded")
     List<CommitLogItemObj> selectCommitLogDataByUser(Long user_id);
 
 
-    // can't pass timeframe as a parameter into query (params not allowed within functions maybe?) so having separate queries for each timeframe (day/week/month) is the solution for now
-
-    // these queries are super long and there is probably a better way to do all of these, the important bits are:
-    // generate a table of the last x (for now 31/16/12) days/weeks/months and left join these to our data, this allows us to get dates that may not exist in the table - generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days', DATE_TRUNC('day', CURRENT_DATE), INTERVAL '1 day') as days(day) LEFT JOIN commits c ON DATE_TRUNC('day', c.committed_at) = days.day
-    //          (e.g. we don't store that on 12/03/2026 the user made 0 commits, yet we need to show that on the 12/03/2026 the user made 0 commits)
-    // if a date in the generated table has NULL values (there is no matching date in our db) then must set the values to 0 - COALESCE(COUNT(c.id), 0)
-    // p.s technically there is no need to truncate the dates (for the daily versions) as it's all LocalDate (day is the smallest time unit), but it helps keep the queries similar
+    //
+    //  all the methods below, retrieve the total number of commits (findGithubCommitByUserGroupBy...),
+    //  commits per repository (findGithubCommitByUserGroupByRepoAnd...Summed),
+    //  total points (findPointsAwardedByUserGroupBy...),
+    //  and total code changes (findAdditionsAndDeletionsAwardedByUserGroupBy...)
+    //      for a given timeframe (last 31 days, last 16 weeks, last 12 months - inclusive of the current day/week/month respectively_
+    //  there is also a method for retrieving commits per repository specifically just made today, this week, or this month (findGithubCommitByUserGroupByRepo...)
+    //
+    //  they all work the same way generate a list of the past 31 days/16 weeks/12 months (based on the specific timeframe)
+    //  then match truncated dates from the database to this series (effectively selecting the last 31 days/16 weeks/12 months)
+    //  (truncating in this case will convert the date to the earliest in the timeframe e.g. for a monthly timeframe, any commit made March such as 12-03-2026, will be shortened to 01-03-2026
+    //  if there is no match between the series and the database, then set the appropriate values (number of commits, points, total changes, etc.) to 0
+    //
     @NativeQuery("SELECT (days.day)::DATE, COALESCE(COUNT(c.id), 0)" +
             " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days'), " +
             "DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days'), INTERVAL '1 day') " +
