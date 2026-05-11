@@ -65,7 +65,7 @@ export async function getCodeChangeCountFromUser(githubId) {
 
 // function to start synchronising the logged-in user's GitHub data with CommitQuest's database
 export async function syncGithubData() {
-    return await fetchUrl("/api/sync/sync-github-data")
+    return await fetchUrl("/api/sync/sync-github-data", "PUT")
 }
 
 // function to check if the logged-in user's GitHub data is currently being synchronised
@@ -80,23 +80,23 @@ export async function getScopes() {
 
 // function to start resetting the logged-in user's account
 export async function resetAccount() {
-    return await fetchUrl("/api/users/reset/me")
+    return await fetchUrl("/api/users/reset/me", "PUT")
 }
 
 // function to start deleting the logged-in user's account
 export async function deleteAccount() {
-    return await fetchUrl("/api/users/delete/me")
+    return await fetchUrl("/api/users/delete/me", "DELETE")
 }
 
 // function to start resetting the logged-in user's commit streak
 export async function resetStreak() {
-    return await fetchUrl("/api/streaks/reset/me")
+    return await fetchUrl("/api/streaks/reset/me", "PUT")
 }
 
 // helper function to make HTTP calls
-async function fetchUrl(url) {
+async function fetchUrl(url, method = "GET") {
     try {
-        const response = await fetch(url, {credentials: "include"});
+        const response = await fetch(url, {method: method, credentials: "include"});
         if (!response.ok) {
             console.error(`Response status: ${response.status}`);
             return null;

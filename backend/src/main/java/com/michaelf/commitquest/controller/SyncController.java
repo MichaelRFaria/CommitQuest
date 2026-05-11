@@ -2,6 +2,8 @@ package com.michaelf.commitquest.controller;
 
 import com.michaelf.commitquest.service.SyncService;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,13 +18,13 @@ public class SyncController {
     }
 
     // request for synchronising the user's GitHub commits with CommitQuest's database
-    @RequestMapping("/sync-github-data")
+    @PutMapping("/sync-github-data")
     public void syncGithubData(Authentication authentication) {
         this.syncService.syncGithubData(authentication);
     }
 
     // request for checking if the user's GitHub commits are currently synchronizing
-    @RequestMapping("/sync-status")
+    @GetMapping("/sync-status")
     public Boolean checkSyncStatus(Authentication authentication) {
         return this.syncService.checkSyncStatus(authentication);
     }

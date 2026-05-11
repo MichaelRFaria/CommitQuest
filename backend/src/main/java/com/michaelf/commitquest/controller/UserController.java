@@ -73,7 +73,7 @@ public class UserController {
     }
 
     // request for resetting the logged-in user's account
-    @GetMapping("/reset/me")
+    @PutMapping("/reset/me")
     public ResponseEntity<String> resetCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -98,7 +98,7 @@ public class UserController {
     }
 
     // request for deleting the logged-in user's account
-    @GetMapping("/delete/me")
+    @DeleteMapping("/delete/me")
     public ResponseEntity<String> deleteCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
