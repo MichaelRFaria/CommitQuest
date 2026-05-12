@@ -3,6 +3,7 @@ import {getScopes, syncGithubData, resetAccount, deleteAccount, checkSyncStatus}
 import Notification from "./Notification";
 import Alert from "./Alert";
 import "../../styles/Options.css"
+import {timeFrequencyToTimeUnit} from "../../utils/utilFuncs";
 
 // component that provides several options to modify statistics shown and make some changes to your account
 export default function Options({statsTimeframe, setStatsTimeframe, getStatistics}) {
@@ -155,7 +156,6 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
         const message = "This option will delete all information stored on CommitQuest's database about your user, repositories and commits.";
 
         // method to start resetting account
-
         const callDeleteAccount = async () => {
             // display account deletion in progress notification
             setNotificationVisibility(true);
@@ -226,6 +226,7 @@ export default function Options({statsTimeframe, setStatsTimeframe, getStatistic
                         <button onClick={() => setStatsOffset(0)}>Reset</button>
                         <button onClick={() => setStatsOffset(prevState => prevState + 1)}>→</button>
                     </div>
+                    <p>Offset = {timeFrequencyToTimeUnit(statsOffset, statsTimeframe)}</p>
                 </div>
                 <label title="Scoring commits are commits made only after the date you registered with CommitQuest">
                     <p>Scoring commits only:</p>

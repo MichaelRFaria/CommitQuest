@@ -80,3 +80,18 @@ export function getDateOfStartOfNextMonth(date) {
 export function formatNumber(num) {
     return new Intl.NumberFormat('en-GB').format(num);
 }
+
+// helper function to give the current stats offset, given the timescale frequency and timescale offset
+// give better name
+export function timeFrequencyToTimeUnit(offset, scale) {
+    let sign = offset >= 0 ? "+" : "";
+
+    switch (scale) {
+        case "daily":
+            return sign + (offset * 31) + " days"
+        case "weekly":
+            return sign + (offset * 16) + " weeks"
+        case "monthly":
+            return sign + (offset * 12) + " months"
+    }
+}
