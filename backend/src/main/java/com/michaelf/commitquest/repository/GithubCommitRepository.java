@@ -37,7 +37,7 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     //  commits per repository (findGithubCommitByUserGroupByRepoAnd...Summed),
     //  total points (findPointsAwardedByUserGroupBy...),
     //  and total code changes (findAdditionsAndDeletionsAwardedByUserGroupBy...)
-    //      for a given timeframe (last 31 days, last 16 weeks, last 12 months - inclusive of the current day/week/month respectively_
+    //      for a given timeframe (last 30 days, last 16 weeks, last 12 months - inclusive of the current day/week/month respectively_
     //  there is also a method for retrieving commits per repository specifically just made today, this week, or this month (findGithubCommitByUserGroupByRepo...)
     //
     //  they all work the same way generate a list of the past 31 days/16 weeks/12 months (based on the specific timeframe)
@@ -46,8 +46,8 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     //  if there is no match between the series and the database, then set the appropriate values (number of commits, points, total changes, etc.) to 0
     //
     @NativeQuery("SELECT (days.day)::DATE, COALESCE(COUNT(c.id), 0)" +
-            " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days'), " +
-            "DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days'), INTERVAL '1 day') " +
+            " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '30 days' + (?2 * INTERVAL '30 days'), " +
+            "DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '30 days'), INTERVAL '1 day') " +
             "as days(day) LEFT JOIN commits c ON DATE_TRUNC('day', c.committed_at) = days.day AND user_id = ?1 AND (?3 = FALSE OR c.is_scoring = TRUE) " +
             "GROUP BY days.day ORDER BY days.day")
     List<CommitsPerDayObj> findGithubCommitByUserGroupByDay(Long user_id, Integer offset, Boolean onlyScoring);
@@ -86,8 +86,8 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
 
     @NativeQuery("SELECT r.github_repo_name, COUNT(*)" +
             " FROM repos r, commits c " +
-            "WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) BETWEEN (DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days'))" +
-            " AND (DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days')) AND c.user_id = ?1 AND (?3 = FALSE OR c.is_scoring = TRUE)" +
+            "WHERE r.id = c.github_repo_id AND DATE_TRUNC('day', c.committed_at) BETWEEN (DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '30 days' + (?2 * INTERVAL '30 days'))" +
+            " AND (DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '30 days')) AND c.user_id = ?1 AND (?3 = FALSE OR c.is_scoring = TRUE)" +
             " GROUP BY r.github_repo_name ORDER BY r.github_repo_name")
     List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndDaySummed(Long user_id, Integer offset, Boolean onlyScoring);
 
@@ -106,8 +106,8 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     List<CommitsPerRepoObj> findGithubCommitByUserGroupByRepoAndMonthSummed(Long user_id, Integer offset, Boolean onlyScoring);
 
     @NativeQuery("SELECT (days.day)::DATE, COALESCE(SUM(c.points_awarded), 0)" +
-            " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days')," +
-            " DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days'), INTERVAL '1 day')" +
+            " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '30 days' + (?2 * INTERVAL '30 days')," +
+            " DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '30 days'), INTERVAL '1 day')" +
             " as days(day) LEFT JOIN commits c ON DATE_TRUNC('day', c.committed_at) = days.day AND user_id = ?1 AND (?3 = FALSE OR c.is_scoring = TRUE)" +
             " GROUP BY days.day ORDER BY days.day")
     List<PointsPerDayObj> findPointsAwardedByUserGroupByDay(Long user_id, Integer offset, Boolean onlyScoring);
@@ -127,8 +127,8 @@ public interface GithubCommitRepository extends CrudRepository<GithubCommit, Lon
     List<PointsPerDayObj> findPointsAwardedByUserGroupByMonth(Long user_id, Integer offset, Boolean onlyScoring);
 
     @NativeQuery("SELECT (days.day)::DATE, COALESCE(SUM(c.additions), 0), COALESCE(SUM(c.deletions), 0)" +
-            " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '31 days' + (?2 * INTERVAL '31 days')," +
-            " DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '31 days'), INTERVAL '1 day')" +
+            " FROM generate_series(DATE_TRUNC('day', CURRENT_DATE) - INTERVAL '30 days' + (?2 * INTERVAL '30 days')," +
+            " DATE_TRUNC('day', CURRENT_DATE) + (?2 * INTERVAL '30 days'), INTERVAL '1 day')" +
             " as days(day) LEFT JOIN commits c ON DATE_TRUNC('day', c.committed_at) = days.day AND user_id = ?1 AND (?3 = FALSE OR c.is_scoring = TRUE)" +
             " GROUP BY days.day ORDER BY days.day")
     List<CodePerDayObj> findAdditionsAndDeletionsAwardedByUserGroupByDay(Long user_id, Integer offset, Boolean onlyScoring);

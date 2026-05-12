@@ -46,7 +46,7 @@ export default function Dashboard() {
             // commitsPerDay is ordered so index 0, is the earliest date, and index length-1 is the latest date
             setTimeframeStart(commitsPerDay[0].date);
             setTimeframeEnd(commitsPerDay[commitsPerDay.length - 1].date);
-            //console.log(commitsPerDay)
+            //console.log(commitsPerDay.length)
         })
 
         getCommitsPerRepoTruncated(statsTimeframe, onlyScoring).then(commitsPerRepoTruncated => {
@@ -63,14 +63,14 @@ export default function Dashboard() {
             setPointsPerDay(pointsPerDay.map(item => ({
                 ...item, date: convertChartDate(item.date, statsTimeframe)
             })))
-            //console.log(pointsPerDay)
+            //console.log(pointsPerDay.length)
         })
 
         getCodePerDay(statsTimeframe, statsOffset, onlyScoring).then(codePerDay => {
             setCodePerDay(codePerDay.map(item => ({
                 ...item, date: convertChartDate(item.date, statsTimeframe)
             })))
-            //console.log(codePerDay)
+            //console.log(codePerDay.length)
         })
 
         // get the user for the Streak, GameProfile and UserProfile components
