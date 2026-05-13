@@ -1,5 +1,51 @@
 # CommitQuest
-CommitQuest is a web app that gamifies your GitHub activity contribution by awarding points for making commits, in addition it provides charts and statistics to help visualise your GitHub activity, with the goal of promoting productivity and consistent engagement in programming. 
+CommitQuest is a web app that gamifies your GitHub activity contribution by awarding points for making commits, in addition it provides charts and statistics to help visualise your GitHub activity, with the goal of promoting productivity and consistent engagement in programming.
+
+## Features
+- GitHub OAuth login system
+- Dashboard page for activity visualisation and analytics
+- Points and levelling system tied to GitHub commits
+- Profile system for viewing other user's activity
+- Leaderboard system
+- More!
+
+## Gallery
+<p align="center">
+ <img width="640" height="360" alt="home" src="https://github.com/user-attachments/assets/839bf05c-6f96-4e4c-ba21-703b8ac568e6" />
+ <br>
+ <em>Home page</em>
+</p>
+<hr/>
+<p align="center">
+ <img width="640" height="360" alt="dashboard" src="https://github.com/user-attachments/assets/2103d59b-acd8-4ef7-93ec-adf87eb46d88" />
+ <br>
+ <em>Dashboard page</em>
+</p>
+<hr/>
+<p align="center">
+ <img width="640" height="360" alt="profile" src="https://github.com/user-attachments/assets/5891dc21-2290-4b86-83a6-44b55e8e80ab" />
+ <br>
+ <em>Profile page</em>
+</p>
+<hr/>
+<p align="center">
+ <img width="640" height="360" alt="information" src="https://github.com/user-attachments/assets/1aa61b77-d99f-4a05-96c9-9688a6773343" />
+ <br>
+ <em>Information page</em>
+</p>
+<hr/>
+<p align="center">
+ <img width="640" height="360" alt="commit-log" src="https://github.com/user-attachments/assets/343402ab-0d56-4dc0-9694-6bc44aceabff" />
+ <br>
+ <em>Commit log page</em>
+</p>
+<hr/>
+<p align="center">
+ <img width="640" height="360" alt="leaderboard" src="https://github.com/user-attachments/assets/e46ad1da-41ff-4072-987c-5e0d82d3c1cc" />
+ <br>
+ <em>Leaderboard Page</em>
+</p>
+
 
 ## Folder structure
  - `\backend\` - Spring Boot application (backend)
