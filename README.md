@@ -1,6 +1,8 @@
 # CommitQuest
 CommitQuest is a web app that gamifies your GitHub activity contribution by awarding points for making commits, in addition it provides charts and statistics to help visualise your GitHub activity, with the goal of promoting productivity and consistent engagement in programming.
 
+Created as part of my "Individual Project" university module. I recieved 73 out of 100 marks on this coursework.
+
 ## Features
 - GitHub OAuth login system
 - Dashboard page for activity visualisation and analytics
