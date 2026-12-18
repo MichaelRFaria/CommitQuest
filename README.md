@@ -4,12 +4,24 @@ CommitQuest is a web app that gamifies your GitHub activity contribution by awar
 Created as part of my "Individual Project" university module. I recieved 73 out of 100 marks on this coursework.
 
 ## Features
-- GitHub OAuth login system
-- Dashboard page for activity visualisation and analytics
-- Points and levelling system tied to GitHub commits
-- Profile system for viewing other user's activity
-- Leaderboard system
-- More!
+- **GitHub OAuth Authentication** – Securely authenticate using your GitHub account.
+- **GitHub Integration** – Retrieve repository and commit data directly from the GitHub API.
+- **Private Repository Support** – Optionally grant access to private repositories to include them in your statistics.
+- **Gamified Points System** – Earn points for commits and code additions, with a bonus system to reward consistent activity.
+- **Streak Tracking** – Track consecutive days of coding activity, including current and longest streaks.
+- **User Levels** – Progress through levels based on accumulated points.
+- **Interactive Analytics Dashboard** – Visualise GitHub activity through interactive charts, including:
+  - Commits per repository.
+  - Commits per day.
+  - Points earned over time.
+  - Code additions and deletions over time.
+- **Customisable Statistics** – View activity across daily, weekly and monthly timeframes, with the ability to navigate between periods.
+- **Scoring Filters** – Toggle between all recorded commits and commits eligible for points.
+- **Leaderboard** – Compare total points and rankings against other CommitQuest users.
+- **User Profiles** – View user statistics, GitHub information and contribution activity.
+- **Commit History** – Browse recorded commits and their associated statistics and points.
+- **Account Management** – Manually synchronise GitHub data, reset account statistics and delete your account.
+- **Responsive Automatic Data Synchronisation** – Automatically retrieves repository and commit information from GitHub and updates the dashboard with the latest available data.
 
 ## Gallery
 <p align="center">
